@@ -1,0 +1,3149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <meta name="apple-mobile-web-app-title" content="Điểm Danh 2027" />
+  <meta name="application-name" content="Điểm Danh 2027" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0b0c'/%3E%3Crect x='5' y='5' width='54' height='54' rx='7' fill='none' stroke='%23d11936' stroke-width='3' stroke-dasharray='5 3'/%3E%3Cpath d='M18 33l9 9 19-21' fill='none' stroke='%2322c55e' stroke-width='6.5' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230b0b0c'/%3E%3Crect x='14' y='14' width='152' height='152' rx='24' fill='none' stroke='%23d11936' stroke-width='6' stroke-dasharray='12 8'/%3E%3Cpath d='M48 94l26 26 58-62' fill='none' stroke='%2322c55e' stroke-width='18' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <title>Dylan松阳 — Điểm Danh 2026–2027</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+SC:wght@600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Firebase Compat SDKs (App degrades gracefully offline) -->
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js" defer></script>
+
+  <style>
+    :root {
+      --paper-bg: #ebe9e2;
+      --paper-top: #f3f1eb;
+      --paper-bottom: #e7e4dc;
+      --card-bg: #ffffff;
+      --ink: #0b0b0c;
+      --ink-body: #18181b;
+      --muted: #52525b;
+      --neutral: #f4f4f5;
+      --crimson: #d11936;
+      --crimson-bright: #e11d48;
+      --green: #15803d;
+      --green-bright: #22c55e;
+
+      --tag-lime: #b5e066;
+      --tag-amber: #fcd34d;
+      --tag-crimson: #fca5a5;
+      --tag-sky: #93c5fd;
+
+      --font-display: 'Oswald', 'Barlow Condensed', Impact, sans-serif;
+      --font-sub: 'Barlow Condensed', 'Be Vietnam Pro', sans-serif;
+      --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-hanzi: 'Noto Serif SC', 'Songti SC', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      color: var(--ink-body);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(rgba(11, 11, 12, 0.085) 1px, transparent 1px),
+        linear-gradient(180deg, var(--paper-top) 0%, var(--paper-bottom) 100%);
+      background-size: 9px 9px, 100% 100%;
+      background-attachment: fixed;
+      border-top: 6px solid var(--ink);
+      padding: calc(16px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .app-shell.fx-shake {
+      animation: fxRecoilShake 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fxRecoilShake {
+      0% { transform: translate(0, 0); }
+      18% { transform: translate(-4px, 4px); }
+      38% { transform: translate(4px, -3px); }
+      58% { transform: translate(-3px, 2px); }
+      78% { transform: translate(2px, -1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    /* ================= MASTHEAD ================= */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px 20px;
+      padding-bottom: 16px;
+      border-bottom: 3px solid var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .masthead-title {
+      font-family: var(--font-display), var(--font-hanzi);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      text-shadow: 3px 3px 0 rgba(209, 25, 54, 0.22);
+    }
+
+    .masthead-tag {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+      background: var(--card-bg);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .sync-pill:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .sync-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 1.5px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    .sync-dot.online { background: var(--green-bright); }
+    .sync-dot.warn { background: var(--crimson-bright); }
+
+    /* ================= BUTTONS & INPUTS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 7px 13px;
+      font-family: var(--font-sub);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+      background: var(--card-bg);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+      background: var(--neutral);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: 3px 3px 0 var(--crimson);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--crimson);
+      color: #ffffff;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .btn-danger {
+      background: #fff1f2;
+      color: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--crimson);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .input-ctrl, .textarea-ctrl {
+      width: 100%;
+      padding: 9px 11px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+      outline: none;
+    }
+
+    .textarea-ctrl {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      resize: vertical;
+    }
+
+    .input-ctrl:focus, .textarea-ctrl:focus {
+      border-color: var(--crimson);
+      box-shadow: 3px 3px 0 rgba(209, 25, 54, 0.25);
+    }
+
+    .btn:focus-visible, .sync-pill:focus-visible, .month-tab:focus-visible, .hm-cell:focus-visible, .cal-day:focus-visible, .cal-task-pill:focus-visible {
+      outline: 2.5px solid var(--crimson);
+      outline-offset: 2px;
+    }
+
+    /* ================= ALERT BANNER ================= */
+    .alert-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      background: #fff1f2;
+      border: 2.5px solid var(--ink);
+      border-left: 6px solid var(--crimson);
+      border-radius: 4px;
+      box-shadow: 4px 4px 0 var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .alert-banner.visible { display: flex; }
+
+    /* ================= PANELS ================= */
+    .panel {
+      min-width: 0;
+      max-width: 100%;
+      background: var(--card-bg);
+      border: 2.5px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    /* ================= TOP DASHBOARD ================= */
+    .top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .top-grid > *, .bottom-grid > *, .inspector-stack > * {
+      min-width: 0;
+    }
+
+    .centerpiece {
+      min-width: 0;
+      max-width: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background:
+        radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(180deg, #111114 0%, #09090b 100%);
+      background-size: 8px 8px, 100% 100%;
+      color: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 6px 6px 0 var(--crimson);
+      padding: 18px 18px 20px;
+    }
+
+    .centerpiece::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .cp-top {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cp-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+    }
+
+    .cp-date {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .cp-day-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 2px;
+      color: #f4f4f5;
+    }
+
+    .cp-ring-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+    }
+
+    .cp-ring-wrap svg {
+      width: 96px;
+      height: 96px;
+      transform: rotate(-90deg);
+    }
+
+    .cp-ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.16);
+      stroke-width: 8;
+    }
+
+    .cp-ring-fill {
+      fill: none;
+      stroke: var(--crimson-bright);
+      stroke-width: 8;
+      stroke-linecap: butt;
+      transition: stroke-dashoffset 0.35s ease, stroke 0.25s ease;
+      filter: drop-shadow(0 0 6px rgba(225, 29, 72, 0.45));
+    }
+
+    .centerpiece.checked .cp-ring-fill {
+      stroke: var(--green-bright);
+      filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.45));
+    }
+
+    .cp-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .cp-ring-pct {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .cp-ring-sub {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: #a1a1aa;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .cp-form {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cp-note-input {
+      width: 100%;
+      padding: 9px 11px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 3px;
+      outline: none;
+    }
+
+    .cp-note-input::placeholder { color: #a1a1aa; }
+    .cp-note-input:focus { border-color: #ffffff; background: rgba(255, 255, 255, 0.13); }
+
+    .cp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-stamp {
+      flex: 1;
+      min-width: 175px;
+      min-height: 44px;
+      padding: 10px 14px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--crimson);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 3px;
+      box-shadow: 4px 4px 0 #ffffff;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+
+    .btn-stamp:hover:not(:disabled) {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--crimson);
+      box-shadow: 4px 4px 0 var(--crimson);
+      transform: translate(-1px, -1px);
+    }
+
+    .centerpiece.checked .btn-stamp {
+      background: var(--green);
+      border-color: #ffffff;
+      box-shadow: 4px 4px 0 #ffffff;
+    }
+
+    .centerpiece.checked .btn-stamp:hover:not(:disabled) {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--green);
+      box-shadow: 4px 4px 0 var(--green);
+    }
+
+    .btn-ghost-dark {
+      min-height: 44px;
+      padding: 9px 11px;
+      font-family: var(--font-sub);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #18181b;
+      color: #f4f4f5;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .btn-ghost-dark:hover:not(:disabled) {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    /* 2x2 Editorial Stat Blocks */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--card-bg);
+      border: 2.5px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 14px 16px;
+      overflow: hidden;
+    }
+
+    .stat-num-bg {
+      position: absolute;
+      top: 6px;
+      right: 12px;
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+      opacity: 0.12;
+      user-select: none;
+    }
+
+    .stat-label {
+      font-family: var(--font-sub);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      margin: 6px 0 4px;
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ================= CAMPAIGN HEATMAP ================= */
+    .heatmap-panel {
+      margin-bottom: 20px;
+    }
+
+    .month-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .month-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--neutral);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .month-tab:hover {
+      transform: translate(-1px, -1px);
+      background: #ffffff;
+    }
+
+    .month-tab.active {
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: 2px 2px 0 var(--crimson);
+    }
+
+    .month-tab .mt-count {
+      opacity: 0.78;
+      font-size: 0.68rem;
+    }
+
+    .heatmap-months {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: flex-start;
+    }
+
+    .hm-month-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px 8px;
+      background: var(--neutral);
+      border: 1.5px solid rgba(11, 11, 12, 0.22);
+      border-radius: 3px;
+    }
+
+    .hm-month-group.active-month {
+      border-color: var(--ink);
+      background: #ffffff;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .hm-month-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hm-cells {
+      display: grid;
+      grid-template-columns: repeat(7, 12px);
+      gap: 3px;
+    }
+
+    .hm-cell {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      border: 1px solid rgba(11, 11, 12, 0.35);
+      background: #ffffff;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .hm-cell.checked { background: var(--ink); border-color: var(--ink); }
+    .hm-cell.checked.has-note { background: var(--green); border-color: var(--ink); }
+    .hm-cell.missed {
+      background: repeating-linear-gradient(-45deg, #f4f4f5, #f4f4f5 2px, #d4d4d8 2px, #d4d4d8 4px);
+    }
+    .hm-cell.future { background: #ffffff; opacity: 0.58; }
+    .hm-cell.has-tasks:not(.checked) { box-shadow: inset 0 -3px 0 var(--green-bright); }
+    .hm-cell.is-today { border: 2px solid var(--crimson); opacity: 1; }
+    .hm-cell.is-selected { box-shadow: 0 0 0 2px var(--crimson); }
+
+    .hm-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hm-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .hm-swatch { width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--ink); display: inline-block; }
+
+    /* ================= LOWER GOOGLE-CALENDAR + INSPECTOR ================= */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .cal-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .cal-day {
+      position: relative;
+      min-height: 94px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      padding: 5px;
+      font-family: var(--font-body);
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      cursor: pointer;
+      min-width: 0;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .cal-day:hover:not(.out-range):not(.empty) {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border: none;
+      cursor: default;
+      min-height: 0;
+    }
+
+    .cal-day.out-range {
+      background: var(--neutral);
+      border-color: rgba(11, 11, 12, 0.2);
+      color: #a1a1aa;
+      cursor: not-allowed;
+    }
+
+    .cal-day.missed {
+      background: repeating-linear-gradient(-45deg, #ffffff, #ffffff 6px, #f1f1f3 6px, #f1f1f3 10px);
+    }
+
+    .cal-day.future {
+      background: #fafafa;
+      border-style: dashed;
+      color: var(--muted);
+    }
+
+    .cal-day.checked {
+      background: #f0fdf4;
+      border-color: var(--ink);
+      box-shadow: inset 0 3px 0 var(--green-bright);
+    }
+
+    .cal-day.is-today {
+      border: 2.5px solid var(--crimson);
+    }
+
+    .cal-day.is-selected {
+      box-shadow: 4px 4px 0 var(--crimson);
+      transform: translate(-1px, -1px);
+    }
+
+    .cal-day-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .cal-day-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .cal-day.is-today .cal-day-num {
+      background: var(--crimson);
+      color: #ffffff;
+      padding: 2px 5px;
+      border-radius: 2px;
+    }
+
+    .cal-check-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 5px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--green-bright);
+      border-radius: 2px;
+      line-height: 1.2;
+    }
+
+    .cal-note-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--crimson);
+      flex-shrink: 0;
+    }
+
+    .cal-task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .cal-task-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+      padding: 2px 5px;
+      border: 1px solid rgba(11, 11, 12, 0.35);
+      border-radius: 4px;
+      background: var(--tag-lime);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.69rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .cal-task-pill[data-color="amber"] { background: var(--tag-amber); }
+    .cal-task-pill[data-color="crimson"] { background: var(--tag-crimson); }
+    .cal-task-pill[data-color="sky"] { background: var(--tag-sky); }
+
+    .cal-task-pill.done {
+      opacity: 0.62;
+      text-decoration: line-through;
+    }
+
+    .cal-task-circle {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.55rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .cal-task-pill.done .cal-task-circle {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .cal-task-txt {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cal-task-more {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding-left: 2px;
+    }
+
+    /* Inspector Stack */
+    .inspector-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .day-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      background: var(--neutral);
+      color: var(--ink);
+    }
+
+    .day-badge.done { background: var(--green); color: #ffffff; }
+    .day-badge.locked { background: #fef2f2; color: var(--crimson); }
+
+    .inspector-form {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed rgba(11, 11, 12, 0.25);
+    }
+
+    .inspector-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .task-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .task-add-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .swatch-radio {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .swatch-radio input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      display: inline-block;
+      transition: transform 0.12s ease;
+    }
+
+    .swatch-radio input:checked + .swatch-dot {
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--ink);
+      transform: scale(1.1);
+    }
+
+    .swatch-radio input:focus-visible + .swatch-dot {
+      outline: 2px solid var(--crimson);
+      outline-offset: 3px;
+    }
+
+    .task-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .task-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      background: var(--tag-lime);
+    }
+
+    .task-detail-item[data-color="amber"] { background: var(--tag-amber); }
+    .task-detail-item[data-color="crimson"] { background: var(--tag-crimson); }
+    .task-detail-item[data-color="sky"] { background: var(--tag-sky); }
+
+    .task-detail-item.done { opacity: 0.65; }
+    .task-detail-item.done .task-detail-text { text-decoration: line-through; }
+
+    .task-toggle-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.75rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .task-detail-item.done .task-toggle-btn {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .task-detail-text {
+      flex: 1;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .task-del-btn {
+      width: 26px;
+      height: 26px;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-del-btn:hover { background: var(--crimson); color: #ffffff; }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .log-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      background: var(--neutral);
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .log-item:hover { background: #ffffff; box-shadow: 2px 2px 0 var(--ink); }
+
+    .log-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .log-item-note { font-size: 0.82rem; color: var(--ink-body); word-break: break-word; }
+    .empty-msg { font-size: 0.82rem; color: var(--muted); padding: 6px 0; }
+
+    /* ================= CLOUD SYNC MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(11, 11, 12, 0.65);
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 7px 7px 0 var(--crimson);
+      padding: 18px;
+    }
+
+    .sync-box {
+      padding: 12px;
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+      background: #f0fdf4;
+      margin-bottom: 12px;
+    }
+
+    .rules-alert-box {
+      display: none;
+      padding: 10px 12px;
+      margin-top: 10px;
+      background: #fff1f2;
+      border: 2px solid var(--crimson);
+      border-radius: 3px;
+      font-size: 0.82rem;
+    }
+
+    .form-group { margin-bottom: 10px; }
+    .form-label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; font-family: var(--font-mono); }
+
+    /* ================= PUNK-MANGA CHECK-IN CELEBRATION STAGE ================= */
+    .fx-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .fx-stage.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .fx-speedlines {
+      position: absolute;
+      inset: -20%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(11, 11, 12, 0.08) 0deg 3deg,
+        transparent 3deg 11deg
+      );
+      opacity: 0;
+    }
+
+    .fx-stage.active .fx-speedlines {
+      animation: fxFlashOut 1.4s ease-out forwards;
+    }
+
+    @keyframes fxFlashOut {
+      0% { opacity: 0.9; transform: scale(0.92) rotate(0deg); }
+      35% { opacity: 0.65; transform: scale(1.06) rotate(8deg); }
+      100% { opacity: 0; transform: scale(1.16) rotate(14deg); }
+    }
+
+    .fx-cutin {
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      top: 50%;
+      transform: translateY(-50%) rotate(-3.5deg) translateX(-110%);
+      padding: 14px 24px;
+      background: var(--ink);
+      color: #ffffff;
+      border-top: 4px solid var(--crimson-bright);
+      border-bottom: 4px solid var(--crimson-bright);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .fx-stage.active .fx-cutin {
+      animation: fxCutinSlash 1.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fxCutinSlash {
+      0% { transform: translateY(-50%) rotate(-3.5deg) translateX(-110%); opacity: 0; }
+      15% { transform: translateY(-50%) rotate(-3.5deg) translateX(0%); opacity: 1; }
+      78% { transform: translateY(-50%) rotate(-3.5deg) translateX(0%); opacity: 1; }
+      100% { transform: translateY(-50%) rotate(-3.5deg) translateX(110%); opacity: 0; }
+    }
+
+    .fx-cutin-tag {
+      padding: 3px 9px;
+      background: var(--crimson-bright);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .fx-cutin-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .fx-stamp {
+      position: absolute;
+      left: 50%;
+      top: 34%;
+      transform: translate(-50%, -50%) scale(2.6) rotate(-14deg);
+      padding: 10px 22px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--crimson);
+      border: 5px solid var(--crimson);
+      border-radius: 6px;
+      box-shadow: 6px 6px 0 var(--ink);
+      text-align: center;
+      opacity: 0;
+    }
+
+    .fx-stage.active .fx-stamp {
+      animation: fxStampSlam 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fxStampSlam {
+      0% { transform: translate(-50%, -50%) scale(2.6) rotate(-16deg); opacity: 0; }
+      16% { transform: translate(-50%, -50%) scale(0.92) rotate(-7deg); opacity: 1; }
+      24% { transform: translate(-50%, -50%) scale(1.04) rotate(-8deg); opacity: 1; }
+      32% { transform: translate(-50%, -50%) scale(1) rotate(-8deg); opacity: 1; }
+      80% { transform: translate(-50%, -50%) scale(1) rotate(-8deg); opacity: 1; }
+      100% { transform: translate(-50%, -58%) scale(0.95) rotate(-8deg); opacity: 0; }
+    }
+
+    .fx-stamp-main {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 4vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .fx-stamp-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.12em;
+      margin-top: 3px;
+    }
+
+    #selfTestResult {
+      display: none;
+      margin-top: 16px;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 2px solid var(--ink);
+      background: #ffffff;
+    }
+
+    @media (max-width: 920px) {
+      .top-grid, .bottom-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 780px) {
+      body { padding: calc(12px + env(safe-area-inset-top)) 12px calc(32px + env(safe-area-inset-bottom)); }
+      .input-ctrl, .cp-note-input, .textarea-ctrl { font-size: 16px; }
+      .month-tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+      .cal-day { min-height: 74px; padding: 4px; }
+      .cal-task-pill { font-size: 0.65rem; padding: 2px 3px; }
+    }
+
+    @media (max-width: 540px) {
+      .stats-grid { grid-template-columns: minmax(0, 1fr); }
+      .cp-ring-wrap, .cp-ring-wrap svg { width: 78px; height: 78px; }
+      .cp-date { font-size: 1.28rem; }
+      .cp-kicker { letter-spacing: 0.06em; }
+      .btn-stamp { min-width: 0; flex-basis: 100%; }
+      .cal-grid { gap: 4px; }
+      .cal-weekdays { gap: 4px; }
+      .cal-day { min-height: 68px; }
+      .cal-check-badge { padding: 1px 3px; font-size: 0.6rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="masthead">
+      <div>
+        <h1 class="masthead-title">Dylan松阳</h1>
+        <div class="masthead-tag">ĐIỂM DANH · 07/12/2026 — 31/12/2027</div>
+      </div>
+      <div class="masthead-actions">
+        <button type="button" class="sync-pill" id="syncOpenBtn" title="Mở đồng bộ đám mây Firebase & dữ liệu cục bộ">
+          <span class="sync-dot" id="storageDot"></span>
+          <span id="storagePillText">Lưu cục bộ · Đám mây</span>
+        </button>
+        <button type="button" class="btn btn-sm" id="exportBtn">Xuất JSON</button>
+        <button type="button" class="btn btn-sm" id="importBtn">Nhập JSON</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+      </div>
+    </header>
+
+    <div class="alert-banner" id="alertBanner" role="alert">
+      <span id="alertText"></span>
+      <button type="button" class="btn btn-sm" id="alertCloseBtn">Đóng</button>
+    </div>
+
+    <section class="top-grid" aria-label="Tổng quan điểm danh">
+      <article class="centerpiece" id="heroTicket">
+        <div class="cp-top">
+          <div>
+            <div class="cp-kicker">THẺ ĐIỂM DANH HÔM NAY</div>
+            <div class="cp-date" id="heroDateText">—</div>
+            <span class="cp-day-pill" id="heroCampaignDay">—</span>
+          </div>
+          <div class="cp-ring-wrap" aria-label="Tỷ lệ điểm danh cả kỳ">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="cp-ring-track" cx="50" cy="50" r="40"></circle>
+              <circle class="cp-ring-fill" id="heroRingFill" cx="50" cy="50" r="40" stroke-dasharray="251.33" stroke-dashoffset="251.33"></circle>
+            </svg>
+            <div class="cp-ring-center">
+              <span class="cp-ring-pct" id="heroRingPct">0%</span>
+              <span class="cp-ring-sub">Kỳ 2027</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="cp-form" id="heroForm">
+          <label for="heroNoteInput" class="cp-kicker" style="color:#d4d4d8;">Ghi chú hôm nay (tùy chọn, tối đa 160 ký tự)</label>
+          <input id="heroNoteInput" class="cp-note-input" type="text" maxlength="160" placeholder="Ví dụ: Hoàn thành ca làm / học xong 50 từ..." />
+          <div class="cp-actions">
+            <button type="submit" class="btn-stamp" id="heroStampBtn">ĐIỂM DANH HÔM NAY</button>
+            <button type="button" class="btn-ghost-dark" id="fxPreviewBtn" title="Xem thử hiệu ứng điểm danh">⚡ Xem hiệu ứng</button>
+            <button type="button" class="btn-ghost-dark" id="heroUndoBtn" hidden>Hủy hôm nay</button>
+          </div>
+        </form>
+      </article>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num-bg">01</span>
+          <div class="stat-label">Đã điểm danh</div>
+          <div class="stat-value" id="statChecked">0 / 390</div>
+          <div class="stat-sub" id="statRate">0% ngày đã qua</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num-bg">02</span>
+          <div class="stat-label">Chuỗi hiện tại</div>
+          <div class="stat-value" id="statCurrentStreak">0 ngày</div>
+          <div class="stat-sub" id="statStreakHint">Bắt đầu chuỗi mới hôm nay</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num-bg">03</span>
+          <div class="stat-label">Chuỗi dài nhất</div>
+          <div class="stat-value" id="statBestStreak">0 ngày</div>
+          <div class="stat-sub">Kỷ lục giai đoạn 2026–2027</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num-bg">04</span>
+          <div class="stat-label">Đếm ngược 2027</div>
+          <div class="stat-value" id="statCountdown">390 ngày</div>
+          <div class="stat-sub">Đến hết 31/12/2027</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel heatmap-panel" aria-label="Bản đồ 390 ngày">
+      <div class="panel-head">
+        <h2 class="panel-title">Toàn kỳ 390 ngày (12/2026 → 12/2027)</h2>
+        <span class="masthead-tag" id="heatmapSummary">0 / 390 ngày</span>
+      </div>
+      <div class="month-tabs" id="monthTabs" role="tablist" aria-label="Chọn tháng"></div>
+      <div class="heatmap-months" id="heatmapMonths"></div>
+      <div class="hm-legend">
+        <span class="hm-legend-item"><span class="hm-swatch" style="background:#0b0b0c;"></span> Đã điểm danh</span>
+        <span class="hm-legend-item"><span class="hm-swatch" style="background:#15803d;"></span> Có ghi chú</span>
+        <span class="hm-legend-item"><span class="hm-swatch" style="background:repeating-linear-gradient(-45deg,#f4f4f5,#f4f4f5 2px,#d4d4d8 2px,#d4d4d8 4px);"></span> Bỏ lỡ</span>
+        <span class="hm-legend-item"><span class="hm-swatch" style="background:#ffffff;border:2px solid #d11936;"></span> Hôm nay</span>
+        <span class="hm-legend-item"><span class="hm-swatch" style="background:#ffffff;box-shadow:inset 0 -3px 0 #22c55e;"></span> Có lịch/việc</span>
+      </div>
+    </section>
+
+    <section class="bottom-grid" aria-label="Lịch tháng và chi tiết ngày">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title" id="calMonthTitle">Tháng 12 / 2026</h2>
+          <div class="cal-controls">
+            <button type="button" class="btn btn-sm" id="prevMonthBtn" aria-label="Tháng trước">←</button>
+            <button type="button" class="btn btn-sm" id="todayBtn">Hôm nay</button>
+            <button type="button" class="btn btn-sm" id="nextMonthBtn" aria-label="Tháng sau">→</button>
+          </div>
+        </div>
+        <div class="cal-weekdays" aria-hidden="true">
+          <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="inspector-stack">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title" id="inspectorDateTitle">Chi tiết ngày</h2>
+            <span class="day-badge" id="inspectorBadge">—</span>
+          </div>
+
+          <form class="inspector-form" id="inspectorForm">
+            <span class="masthead-tag" id="inspectorTimeLabel">Chưa điểm danh</span>
+            <input id="inspectorNoteInput" class="input-ctrl" type="text" maxlength="160" placeholder="Ghi chú điểm danh ngày này..." />
+            <div class="inspector-actions">
+              <button type="submit" class="btn btn-primary" id="inspectorSaveBtn">Điểm danh ngày này</button>
+              <button type="button" class="btn" id="inspectorUncheckBtn" hidden>Bỏ điểm danh</button>
+            </div>
+          </form>
+
+          <div>
+            <div class="task-section-head">
+              <h3 class="panel-title" style="font-size:0.98rem;">Việc cần làm &amp; Đánh dấu</h3>
+              <span class="masthead-tag" id="taskCountBadge">0 việc</span>
+            </div>
+            <form id="taskAddForm">
+              <div class="task-add-row">
+                <input id="taskTextInput" class="input-ctrl" type="text" maxlength="120" placeholder="VD: Giục xuất hàng và check hàng..." />
+                <button type="submit" class="btn btn-primary btn-sm">+ Thêm</button>
+              </div>
+              <div class="color-swatches" role="radiogroup" aria-label="Chọn màu nhãn">
+                <span class="masthead-tag" style="margin:0;">Màu:</span>
+                <label class="swatch-radio" title="Xanh lá">
+                  <input type="radio" name="taskColor" value="lime" checked />
+                  <span class="swatch-dot" style="background:var(--tag-lime);"></span>
+                </label>
+                <label class="swatch-radio" title="Vàng">
+                  <input type="radio" name="taskColor" value="amber" />
+                  <span class="swatch-dot" style="background:var(--tag-amber);"></span>
+                </label>
+                <label class="swatch-radio" title="Đỏ hồng">
+                  <input type="radio" name="taskColor" value="crimson" />
+                  <span class="swatch-dot" style="background:var(--tag-crimson);"></span>
+                </label>
+                <label class="swatch-radio" title="Xanh dương">
+                  <input type="radio" name="taskColor" value="sky" />
+                  <span class="swatch-dot" style="background:var(--tag-sky);"></span>
+                </label>
+              </div>
+            </form>
+            <div class="task-detail-list" id="taskDetailList"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Nhật ký tháng</h2>
+            <span class="masthead-tag" id="monthLogCount">0 mục</span>
+          </div>
+          <div class="log-list" id="monthLogList"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="selfTestResult" role="status"></div>
+  </div>
+
+  <!-- CLOUD SYNC MODAL -->
+  <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-box">
+      <div class="panel-head">
+        <h2 class="panel-title" id="syncModalTitle">Đồng bộ đám mây (Firebase)</h2>
+        <button type="button" class="btn btn-sm" id="syncCloseBtn">Đóng</button>
+      </div>
+
+      <div id="syncLoggedOutBox">
+        <p style="font-size:0.84rem;margin-bottom:10px;color:var(--muted);">
+          Đăng nhập tài khoản Firebase của bạn (dự án <strong>dang-7e8e7</strong>) để đồng bộ điểm danh &amp; ghi chú giữa máy tính và điện thoại.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="authEmail">Email</label>
+          <input type="email" class="input-ctrl" id="authEmail" placeholder="email@example.com" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="authPassword">Mật khẩu</label>
+          <input type="password" class="input-ctrl" id="authPassword" placeholder="Tối thiểu 6 ký tự" autocomplete="current-password" />
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <button type="button" class="btn btn-primary btn-sm" id="fbLoginBtn">Đăng nhập</button>
+          <button type="button" class="btn btn-sm" id="fbRegisterBtn">Tạo tài khoản</button>
+          <button type="button" class="btn btn-sm" id="fbGoogleBtn">Đăng nhập Google</button>
+        </div>
+      </div>
+
+      <div id="syncLoggedInBox" class="sync-box" hidden>
+        <div style="font-weight:700;color:var(--green);margin-bottom:4px;">✓ Đang đồng bộ thời gian thực (diem_danh_users)</div>
+        <div style="font-size:0.84rem;margin-bottom:10px;">Tài khoản: <strong id="loggedInEmail"></strong></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn btn-sm" id="fbSyncNowBtn">Đồng bộ ngay</button>
+          <button type="button" class="btn btn-danger btn-sm" id="fbLogoutBtn">Đăng xuất</button>
+        </div>
+        <div id="guestMergeBox" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(21,128,61,0.4);font-size:0.82rem;">
+          <div style="margin-bottom:6px;">Máy này có <strong id="guestMergeCount">0</strong> ngày/mục đang lưu ở chế độ Khách.</div>
+          <button type="button" class="btn btn-sm" id="mergeGuestBtn">Chuyển dữ liệu cục bộ vào tài khoản</button>
+        </div>
+      </div>
+
+      <div class="rules-alert-box" id="firestoreRulesAlert">
+        <div style="margin-bottom:6px;"><strong>⚠ Cần mở quyền collection <code>diem_danh_users</code> trong Firestore Rules:</strong></div>
+        <button type="button" class="btn btn-primary btn-sm" id="copyRulesBtn">📋 Sao chép Firestore Rules chuẩn</button>
+      </div>
+
+      <details style="margin-top:12px;">
+        <summary style="cursor:pointer;font-weight:700;font-size:0.84rem;color:var(--crimson);">⚙ Cấu hình Firebase (mặc định: dang-7e8e7)</summary>
+        <div class="form-group" style="margin-top:8px;">
+          <label class="form-label" for="firebaseConfigInput">Firebase Config (JSON)</label>
+          <textarea class="textarea-ctrl" id="firebaseConfigInput" rows="6"></textarea>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="saveFbCfgBtn">Lưu &amp; Kết nối</button>
+          <button type="button" class="btn btn-sm" id="resetFbCfgBtn">Khôi phục mặc định (dang-7e8e7)</button>
+          <button type="button" class="btn btn-sm" id="copyRulesBtn2">📋 Sao chép Rules</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- CHECK-IN CELEBRATION STAGE -->
+  <div class="fx-stage" id="fxStage" aria-hidden="true">
+    <div class="fx-speedlines"></div>
+    <canvas class="fx-canvas" id="fxCanvas"></canvas>
+    <div class="fx-cutin">
+      <span class="fx-cutin-tag">CHECK-IN CONFIRMED</span>
+      <span class="fx-cutin-text" id="fxCutinText">NGÀY 1 / 390 · CHUỖI 1 NGÀY</span>
+    </div>
+    <div class="fx-stamp">
+      <div class="fx-stamp-main">ĐÃ ĐIỂM DANH ✓</div>
+      <div class="fx-stamp-sub">DYLAN · 2027 CAMPAIGN</div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const START_DATE = '2026-12-07';
+      const END_DATE = '2027-12-31';
+      const STORAGE_KEY_V1 = 'dylan_checkin_2027_v1';
+      const STORAGE_KEY = 'dylan_checkin_2027_v2';
+      const FB_CFG_KEY = 'dylan_checkin_2027_fb_cfg';
+      const MAX_NOTE_LEN = 160;
+      const MAX_TASK_LEN = 120;
+      const DANGEROUS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+      const VALID_COLORS = new Set(['lime', 'amber', 'crimson', 'sky']);
+      const DAY_NAMES_VI = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 40;
+
+      const DEFAULT_FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBt9hAKxr9z8bnrAEI0aduvDohG26EwxJQ",
+        authDomain: "dang-7e8e7.firebaseapp.com",
+        projectId: "dang-7e8e7",
+        storageBucket: "dang-7e8e7.firebasestorage.app",
+        messagingSenderId: "966449266570",
+        appId: "1:966449266570:web:5a4fee6c6682218d4ad273",
+        measurementId: "G-CFLE1JRXVT"
+      };
+
+      function pad2(n) { return String(n).padStart(2, '0'); }
+
+      function toKey(date) {
+        return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+      }
+
+      function parseKey(key) {
+        if (typeof key !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(key)) return null;
+        const [y, m, d] = key.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+        return dt;
+      }
+
+      function addDays(key, n) {
+        const dt = parseKey(key);
+        if (!dt) return null;
+        dt.setDate(dt.getDate() + n);
+        return toKey(dt);
+      }
+
+      function diffDays(aKey, bKey) {
+        const a = parseKey(aKey);
+        const b = parseKey(bKey);
+        if (!a || !b) return 0;
+        return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000);
+      }
+
+      function isInRange(key) {
+        return Boolean(parseKey(key)) && key >= START_DATE && key <= END_DATE;
+      }
+
+      function formatDisplayDate(key) {
+        const dt = parseKey(key);
+        if (!dt) return key;
+        return `${DAY_NAMES_VI[dt.getDay()]}, ${pad2(dt.getDate())}/${pad2(dt.getMonth() + 1)}/${dt.getFullYear()}`;
+      }
+
+      function listAllDates() {
+        const out = [];
+        let cur = START_DATE;
+        while (cur && cur <= END_DATE) {
+          out.push(cur);
+          cur = addDays(cur, 1);
+        }
+        return out;
+      }
+
+      function listCampaignMonths() {
+        const months = [{ year: 2026, month: 12, ym: '2026-12', label: '12/26' }];
+        for (let m = 1; m <= 12; m += 1) {
+          months.push({ year: 2027, month: m, ym: `2027-${pad2(m)}`, label: `${pad2(m)}/27` });
+        }
+        return months;
+      }
+
+      function createMap() { return Object.create(null); }
+
+      function makeEmptyDoc() {
+        return {
+          version: 2,
+          entries: createMap(),
+          deletedEntries: createMap(),
+          tasks: createMap(),
+          deletedTaskIds: createMap(),
+          updatedAt: 0,
+        };
+      }
+
+      function validatePayload(raw, strict = false) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+          if (strict) throw new Error('Tệp JSON không đúng định dạng đối tượng gốc.');
+          return makeEmptyDoc();
+        }
+        if (strict && (!raw.entries || typeof raw.entries !== 'object' || Array.isArray(raw.entries))) {
+          throw new Error('Tệp JSON thiếu trường "entries" hợp lệ.');
+        }
+
+        const doc = makeEmptyDoc();
+        doc.updatedAt = Number(raw.updatedAt) > 0 ? Number(raw.updatedAt) : 0;
+
+        const srcEntries = raw.entries && typeof raw.entries === 'object' && !Array.isArray(raw.entries) ? raw.entries : {};
+        for (const [k, v] of Object.entries(srcEntries)) {
+          if (DANGEROUS_KEYS.has(k) || !isInRange(k) || !v || typeof v !== 'object' || Array.isArray(v)) continue;
+          const at = typeof v.at === 'string' ? v.at.trim().slice(0, 10) : '';
+          const note = typeof v.note === 'string' ? v.note.trim().slice(0, MAX_NOTE_LEN) : '';
+          const updatedAt = Number(v.updatedAt) > 0 ? Number(v.updatedAt) : (doc.updatedAt || 1);
+          doc.entries[k] = { at, note, updatedAt };
+        }
+
+        const srcDelEntries = raw.deletedEntries && typeof raw.deletedEntries === 'object' && !Array.isArray(raw.deletedEntries) ? raw.deletedEntries : {};
+        for (const [k, ts] of Object.entries(srcDelEntries)) {
+          if (DANGEROUS_KEYS.has(k) || !isInRange(k)) continue;
+          if (Number(ts) > 0) doc.deletedEntries[k] = Number(ts);
+        }
+
+        const srcTasks = raw.tasks && typeof raw.tasks === 'object' && !Array.isArray(raw.tasks) ? raw.tasks : {};
+        for (const [k, list] of Object.entries(srcTasks)) {
+          if (DANGEROUS_KEYS.has(k) || !isInRange(k) || !Array.isArray(list)) continue;
+          const cleanList = [];
+          for (const item of list) {
+            if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+            const id = typeof item.id === 'string' && item.id.trim() ? item.id.trim().slice(0, 64) : '';
+            const text = typeof item.text === 'string' ? item.text.trim().slice(0, MAX_TASK_LEN) : '';
+            if (!id || !text || DANGEROUS_KEYS.has(id)) continue;
+            const color = VALID_COLORS.has(item.color) ? item.color : 'lime';
+            const updatedAt = Number(item.updatedAt) > 0 ? Number(item.updatedAt) : (doc.updatedAt || 1);
+            cleanList.push({ id, text, done: Boolean(item.done), color, updatedAt });
+          }
+          if (cleanList.length > 0) doc.tasks[k] = cleanList;
+        }
+
+        const srcDelTasks = raw.deletedTaskIds && typeof raw.deletedTaskIds === 'object' && !Array.isArray(raw.deletedTaskIds) ? raw.deletedTaskIds : {};
+        for (const [id, ts] of Object.entries(srcDelTasks)) {
+          if (DANGEROUS_KEYS.has(id) || typeof id !== 'string' || !id) continue;
+          if (Number(ts) > 0) doc.deletedTaskIds[id] = Number(ts);
+        }
+
+        return doc;
+      }
+
+      function mergeStates(localRaw, remoteRaw) {
+        const local = validatePayload(localRaw, false);
+        const remote = validatePayload(remoteRaw, false);
+        const out = makeEmptyDoc();
+
+        const allEntryKeys = new Set([
+          ...Object.keys(local.entries),
+          ...Object.keys(remote.entries),
+          ...Object.keys(local.deletedEntries),
+          ...Object.keys(remote.deletedEntries),
+        ]);
+
+        for (const k of allEntryKeys) {
+          const le = Object.hasOwn(local.entries, k) ? local.entries[k] : null;
+          const re = Object.hasOwn(remote.entries, k) ? remote.entries[k] : null;
+          const ld = Object.hasOwn(local.deletedEntries, k) ? local.deletedEntries[k] : 0;
+          const rd = Object.hasOwn(remote.deletedEntries, k) ? remote.deletedEntries[k] : 0;
+          const maxDel = Math.max(ld, rd);
+          const lTs = le ? (le.updatedAt || 0) : 0;
+          const rTs = re ? (re.updatedAt || 0) : 0;
+          const maxLive = Math.max(lTs, rTs);
+
+          if (maxDel > maxLive) {
+            out.deletedEntries[k] = maxDel;
+          } else if (le || re) {
+            out.entries[k] = rTs > lTs ? { ...re } : (lTs > rTs ? { ...le } : { ...(re || le) });
+          }
+        }
+
+        const allDelTaskIds = new Set([
+          ...Object.keys(local.deletedTaskIds),
+          ...Object.keys(remote.deletedTaskIds),
+        ]);
+        for (const id of allDelTaskIds) {
+          out.deletedTaskIds[id] = Math.max(
+            Object.hasOwn(local.deletedTaskIds, id) ? local.deletedTaskIds[id] : 0,
+            Object.hasOwn(remote.deletedTaskIds, id) ? remote.deletedTaskIds[id] : 0
+          );
+        }
+
+        const allTaskDates = new Set([...Object.keys(local.tasks), ...Object.keys(remote.tasks)]);
+        for (const d of allTaskDates) {
+          const byId = createMap();
+          const lList = Object.hasOwn(local.tasks, d) ? local.tasks[d] : [];
+          const rList = Object.hasOwn(remote.tasks, d) ? remote.tasks[d] : [];
+          for (const t of [...lList, ...rList]) {
+            const delTs = Object.hasOwn(out.deletedTaskIds, t.id) ? out.deletedTaskIds[t.id] : 0;
+            if (delTs > (t.updatedAt || 0)) continue;
+            if (!Object.hasOwn(byId, t.id) || (t.updatedAt || 0) >= (byId[t.id].updatedAt || 0)) {
+              byId[t.id] = { ...t };
+            }
+          }
+          const arr = Object.values(byId);
+          if (arr.length > 0) out.tasks[d] = arr;
+        }
+
+        out.updatedAt = Math.max(local.updatedAt || 0, remote.updatedAt || 0);
+        return out;
+      }
+
+      function computeStats(entries, todayKey) {
+        const allDates = listAllDates();
+        const totalDays = allDates.length;
+        const clampedToday = todayKey < START_DATE ? null : (todayKey > END_DATE ? END_DATE : todayKey);
+        const elapsedDays = todayKey < START_DATE ? 0 : (todayKey > END_DATE ? totalDays : diffDays(START_DATE, todayKey) + 1);
+        const remainingDays = todayKey < START_DATE ? totalDays : (todayKey > END_DATE ? 0 : diffDays(todayKey, END_DATE));
+
+        let checkedCount = 0;
+        let checkedUpToToday = 0;
+        let bestStreak = 0;
+        let running = 0;
+
+        for (const d of allDates) {
+          if (Object.hasOwn(entries, d)) {
+            checkedCount += 1;
+            if (clampedToday && d <= clampedToday) checkedUpToToday += 1;
+            running += 1;
+            if (running > bestStreak) bestStreak = running;
+          } else {
+            running = 0;
+          }
+        }
+
+        let currentStreak = 0;
+        let anchor = clampedToday;
+        if (anchor && !Object.hasOwn(entries, anchor)) {
+          const prev = addDays(anchor, -1);
+          anchor = prev && isInRange(prev) && Object.hasOwn(entries, prev) ? prev : null;
+        }
+        while (anchor && isInRange(anchor) && Object.hasOwn(entries, anchor)) {
+          currentStreak += 1;
+          anchor = addDays(anchor, -1);
+        }
+
+        const rateElapsed = elapsedDays > 0 ? Math.round((checkedUpToToday / elapsedDays) * 100) : 0;
+        const rateTotal = Math.round((checkedCount / totalDays) * 100);
+        return { totalDays, elapsedDays, remainingDays, checkedCount, checkedUpToToday, rateElapsed, rateTotal, currentStreak, bestStreak };
+      }
+
+      function toPlainJson(doc) {
+        const entries = {};
+        const deletedEntries = {};
+        const tasks = {};
+        const deletedTaskIds = {};
+        for (const d of ALL_DATES) {
+          if (Object.hasOwn(doc.entries, d)) entries[d] = doc.entries[d];
+          if (Object.hasOwn(doc.deletedEntries, d)) deletedEntries[d] = doc.deletedEntries[d];
+          if (Object.hasOwn(doc.tasks, d) && doc.tasks[d].length > 0) tasks[d] = doc.tasks[d];
+        }
+        for (const [id, ts] of Object.entries(doc.deletedTaskIds)) {
+          deletedTaskIds[id] = ts;
+        }
+        return { version: 2, updatedAt: doc.updatedAt || Date.now(), entries, deletedEntries, tasks, deletedTaskIds };
+      }
+
+      function docsContentEqual(a, b) {
+        const pa = toPlainJson(a);
+        const pb = toPlainJson(b);
+        return JSON.stringify({
+          entries: pa.entries,
+          deletedEntries: pa.deletedEntries,
+          tasks: pa.tasks,
+          deletedTaskIds: pa.deletedTaskIds,
+        }) === JSON.stringify({
+          entries: pb.entries,
+          deletedEntries: pb.deletedEntries,
+          tasks: pb.tasks,
+          deletedTaskIds: pb.deletedTaskIds,
+        });
+      }
+
+      const ALL_DATES = listAllDates();
+      const MONTHS = listCampaignMonths();
+
+      const state = {
+        doc: makeEmptyDoc(),
+        todayKey: toKey(new Date()),
+        activeYm: '2026-12',
+        selectedKey: START_DATE,
+        storageOk: true,
+        activeUid: null,
+        fbApp: null,
+        fbAuth: null,
+        fbDb: null,
+        fbUser: null,
+        fbUnsub: null,
+        fbInitDone: false,
+        cloudOnline: false,
+        cloudPushTimer: null,
+        rulesBlocked: false,
+        cloudError: '',
+      };
+
+      const el = {
+        appShell: document.getElementById('appShell'),
+        storageDot: document.getElementById('storageDot'),
+        storagePillText: document.getElementById('storagePillText'),
+        syncOpenBtn: document.getElementById('syncOpenBtn'),
+        alertBanner: document.getElementById('alertBanner'),
+        alertText: document.getElementById('alertText'),
+        alertCloseBtn: document.getElementById('alertCloseBtn'),
+        exportBtn: document.getElementById('exportBtn'),
+        importBtn: document.getElementById('importBtn'),
+        importFile: document.getElementById('importFile'),
+
+        heroTicket: document.getElementById('heroTicket'),
+        heroDateText: document.getElementById('heroDateText'),
+        heroCampaignDay: document.getElementById('heroCampaignDay'),
+        heroRingFill: document.getElementById('heroRingFill'),
+        heroRingPct: document.getElementById('heroRingPct'),
+        heroForm: document.getElementById('heroForm'),
+        heroNoteInput: document.getElementById('heroNoteInput'),
+        heroStampBtn: document.getElementById('heroStampBtn'),
+        fxPreviewBtn: document.getElementById('fxPreviewBtn'),
+        heroUndoBtn: document.getElementById('heroUndoBtn'),
+
+        statChecked: document.getElementById('statChecked'),
+        statRate: document.getElementById('statRate'),
+        statCurrentStreak: document.getElementById('statCurrentStreak'),
+        statStreakHint: document.getElementById('statStreakHint'),
+        statBestStreak: document.getElementById('statBestStreak'),
+        statCountdown: document.getElementById('statCountdown'),
+
+        heatmapSummary: document.getElementById('heatmapSummary'),
+        monthTabs: document.getElementById('monthTabs'),
+        heatmapMonths: document.getElementById('heatmapMonths'),
+
+        calMonthTitle: document.getElementById('calMonthTitle'),
+        prevMonthBtn: document.getElementById('prevMonthBtn'),
+        todayBtn: document.getElementById('todayBtn'),
+        nextMonthBtn: document.getElementById('nextMonthBtn'),
+        calGrid: document.getElementById('calGrid'),
+
+        inspectorDateTitle: document.getElementById('inspectorDateTitle'),
+        inspectorBadge: document.getElementById('inspectorBadge'),
+        inspectorTimeLabel: document.getElementById('inspectorTimeLabel'),
+        inspectorForm: document.getElementById('inspectorForm'),
+        inspectorNoteInput: document.getElementById('inspectorNoteInput'),
+        inspectorSaveBtn: document.getElementById('inspectorSaveBtn'),
+        inspectorUncheckBtn: document.getElementById('inspectorUncheckBtn'),
+        taskCountBadge: document.getElementById('taskCountBadge'),
+        taskAddForm: document.getElementById('taskAddForm'),
+        taskTextInput: document.getElementById('taskTextInput'),
+        taskDetailList: document.getElementById('taskDetailList'),
+        monthLogCount: document.getElementById('monthLogCount'),
+        monthLogList: document.getElementById('monthLogList'),
+
+        syncModal: document.getElementById('syncModal'),
+        syncCloseBtn: document.getElementById('syncCloseBtn'),
+        syncLoggedOutBox: document.getElementById('syncLoggedOutBox'),
+        syncLoggedInBox: document.getElementById('syncLoggedInBox'),
+        authEmail: document.getElementById('authEmail'),
+        authPassword: document.getElementById('authPassword'),
+        fbLoginBtn: document.getElementById('fbLoginBtn'),
+        fbRegisterBtn: document.getElementById('fbRegisterBtn'),
+        fbGoogleBtn: document.getElementById('fbGoogleBtn'),
+        loggedInEmail: document.getElementById('loggedInEmail'),
+        fbSyncNowBtn: document.getElementById('fbSyncNowBtn'),
+        fbLogoutBtn: document.getElementById('fbLogoutBtn'),
+        guestMergeBox: document.getElementById('guestMergeBox'),
+        guestMergeCount: document.getElementById('guestMergeCount'),
+        mergeGuestBtn: document.getElementById('mergeGuestBtn'),
+        firestoreRulesAlert: document.getElementById('firestoreRulesAlert'),
+        copyRulesBtn: document.getElementById('copyRulesBtn'),
+        copyRulesBtn2: document.getElementById('copyRulesBtn2'),
+        firebaseConfigInput: document.getElementById('firebaseConfigInput'),
+        saveFbCfgBtn: document.getElementById('saveFbCfgBtn'),
+        resetFbCfgBtn: document.getElementById('resetFbCfgBtn'),
+
+        fxStage: document.getElementById('fxStage'),
+        fxCanvas: document.getElementById('fxCanvas'),
+        fxCutinText: document.getElementById('fxCutinText'),
+        selfTestResult: document.getElementById('selfTestResult'),
+      };
+
+      function showAlert(msg) {
+        el.alertText.textContent = msg;
+        el.alertBanner.classList.add('visible');
+      }
+
+      function hideAlert() {
+        el.alertBanner.classList.remove('visible');
+      }
+
+      function getStorageKeyForUid(uid) {
+        return uid ? `${STORAGE_KEY}_uid_${uid}` : STORAGE_KEY;
+      }
+
+      function readFromStorageKey(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return null;
+          return validatePayload(JSON.parse(raw), false);
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function writeToStorageKey(key, doc) {
+        try {
+          localStorage.setItem(key, JSON.stringify(toPlainJson(doc)));
+          state.storageOk = true;
+          return true;
+        } catch (_) {
+          state.storageOk = false;
+          showAlert('Không thể lưu vào bộ nhớ trình duyệt. Hãy xuất JSON dự phòng.');
+          return false;
+        }
+      }
+
+      function loadInitialLocalState() {
+        let doc = readFromStorageKey(STORAGE_KEY);
+        if (!doc) {
+          const v1 = readFromStorageKey(STORAGE_KEY_V1);
+          if (v1) {
+            doc = v1;
+            writeToStorageKey(STORAGE_KEY, doc);
+          }
+        }
+        state.doc = doc || makeEmptyDoc();
+      }
+
+      function saveLocalAndQueueCloud() {
+        state.doc.updatedAt = Date.now();
+        writeToStorageKey(getStorageKeyForUid(state.activeUid), state.doc);
+        renderStorageUI();
+        scheduleCloudPush();
+      }
+
+      function maxCheckableKey() {
+        return state.todayKey < END_DATE ? state.todayKey : END_DATE;
+      }
+
+      function canEditKey(key) {
+        return isInRange(key) && key <= maxCheckableKey();
+      }
+
+      function setCheckIn(key, note) {
+        if (!canEditKey(key)) return false;
+        const now = new Date();
+        const existing = Object.hasOwn(state.doc.entries, key) ? state.doc.entries[key] : null;
+        const cleanNote = typeof note === 'string' ? note.trim().slice(0, MAX_NOTE_LEN) : '';
+        const at = existing && existing.at ? existing.at : `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+        state.doc.entries[key] = { at, note: cleanNote, updatedAt: Date.now() };
+        delete state.doc.deletedEntries[key];
+        saveLocalAndQueueCloud();
+        return !existing;
+      }
+
+      function removeCheckIn(key) {
+        if (!Object.hasOwn(state.doc.entries, key)) return;
+        delete state.doc.entries[key];
+        state.doc.deletedEntries[key] = Date.now();
+        saveLocalAndQueueCloud();
+      }
+
+      function addTask(dateKey, text, color = 'lime') {
+        if (!isInRange(dateKey)) return null;
+        const clean = typeof text === 'string' ? text.trim().slice(0, MAX_TASK_LEN) : '';
+        if (!clean) return null;
+        const safeColor = VALID_COLORS.has(color) ? color : 'lime';
+        const task = {
+          id: `t_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+          text: clean,
+          done: false,
+          color: safeColor,
+          updatedAt: Date.now(),
+        };
+        if (!Object.hasOwn(state.doc.tasks, dateKey)) state.doc.tasks[dateKey] = [];
+        state.doc.tasks[dateKey].push(task);
+        saveLocalAndQueueCloud();
+        return task;
+      }
+
+      function toggleTask(dateKey, taskId) {
+        const list = Object.hasOwn(state.doc.tasks, dateKey) ? state.doc.tasks[dateKey] : null;
+        if (!list) return;
+        const item = list.find((t) => t.id === taskId);
+        if (!item) return;
+        item.done = !item.done;
+        item.updatedAt = Date.now();
+        saveLocalAndQueueCloud();
+      }
+
+      function deleteTask(dateKey, taskId) {
+        const list = Object.hasOwn(state.doc.tasks, dateKey) ? state.doc.tasks[dateKey] : null;
+        if (!list) return;
+        state.doc.tasks[dateKey] = list.filter((t) => t.id !== taskId);
+        if (state.doc.tasks[dateKey].length === 0) delete state.doc.tasks[dateKey];
+        state.doc.deletedTaskIds[taskId] = Date.now();
+        saveLocalAndQueueCloud();
+      }
+
+      /* ================= CELEBRATION FX (PUNK-MANGA STAMP + PARTICLES) ================= */
+      let fxTimer = null;
+      let fxAnimFrame = null;
+
+      function playStampSound() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+
+          const thump = ctx.createOscillator();
+          const thumpGain = ctx.createGain();
+          thump.type = 'triangle';
+          thump.frequency.setValueAtTime(160, now);
+          thump.frequency.exponentialRampToValueAtTime(48, now + 0.13);
+          thumpGain.gain.setValueAtTime(0.24, now);
+          thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          thump.connect(thumpGain).connect(ctx.destination);
+          thump.start(now);
+          thump.stop(now + 0.15);
+
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + 0.08 + i * 0.055);
+            gain.gain.setValueAtTime(0.08, now + 0.08 + i * 0.055);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36 + i * 0.055);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now + 0.08 + i * 0.055);
+            osc.stop(now + 0.38 + i * 0.055);
+          });
+          setTimeout(() => ctx.close().catch(() => {}), 900);
+        } catch (_) {}
+      }
+
+      function triggerCheckInFX(elapsedDay, streak, withSound = false) {
+        if (fxTimer) { clearTimeout(fxTimer); fxTimer = null; }
+        if (fxAnimFrame) { cancelAnimationFrame(fxAnimFrame); fxAnimFrame = null; }
+
+        el.fxCutinText.textContent = `NGÀY ${elapsedDay} / 390 · CHUỖI ${streak} NGÀY`;
+        el.fxStage.classList.remove('active');
+        void el.fxStage.offsetWidth;
+        el.fxStage.classList.add('active');
+
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced) {
+          el.appShell.classList.remove('fx-shake');
+          void el.appShell.offsetWidth;
+          el.appShell.classList.add('fx-shake');
+        }
+        if (withSound) playStampSound();
+
+        const canvas = el.fxCanvas;
+        const ctx = canvas.getContext && canvas.getContext('2d');
+        if (ctx && !reduced) {
+          const w = window.innerWidth || 1024;
+          const h = window.innerHeight || 768;
+          canvas.width = w;
+          canvas.height = h;
+          const cx = w * 0.5;
+          const cy = h * 0.38;
+          const palette = ['#e11d48', '#0b0b0c', '#22c55e', '#facc15', '#ffffff'];
+          const particles = Array.from({ length: 72 }, (_, idx) => {
+            const angle = (Math.PI * 2 * idx) / 72 + (Math.random() - 0.5) * 0.25;
+            const speed = 5 + Math.random() * 11;
+            return {
+              x: cx,
+              y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 3,
+              size: 5 + Math.random() * 7,
+              rot: Math.random() * Math.PI,
+              vrot: (Math.random() - 0.5) * 0.25,
+              color: palette[idx % palette.length],
+              isStar: idx % 3 === 0,
+              life: 1,
+            };
+          });
+
+          const step = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let alive = false;
+            for (const p of particles) {
+              p.x += p.vx;
+              p.y += p.vy;
+              p.vy += 0.28;
+              p.vx *= 0.985;
+              p.rot += p.vrot;
+              p.life -= 0.014;
+              if (p.life <= 0) continue;
+              alive = true;
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, p.life);
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = p.color;
+              ctx.strokeStyle = '#0b0b0c';
+              ctx.lineWidth = 1.2;
+              if (p.isStar) {
+                ctx.beginPath();
+                for (let s = 0; s < 4; s += 1) {
+                  const a = (s * Math.PI) / 2;
+                  ctx.lineTo(Math.cos(a) * p.size, Math.sin(a) * p.size);
+                  ctx.lineTo(Math.cos(a + Math.PI / 4) * (p.size * 0.38), Math.sin(a + Math.PI / 4) * (p.size * 0.38));
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+              } else {
+                ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+                ctx.strokeRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+              }
+              ctx.restore();
+            }
+            if (alive) {
+              fxAnimFrame = requestAnimationFrame(step);
+            } else {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+          };
+          fxAnimFrame = requestAnimationFrame(step);
+        }
+
+        fxTimer = setTimeout(() => {
+          el.fxStage.classList.remove('active');
+          el.appShell.classList.remove('fx-shake');
+          if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }, 1950);
+      }
+
+      /* ================= FIREBASE CLOUD SYNC ================= */
+      function getActiveFirebaseConfig() {
+        try {
+          const raw = localStorage.getItem(FB_CFG_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && (parsed.projectId === 'rat-tiec' || parsed.apiKey === 'AIzaSyBt9hAKxr9z8bnrAEI0aduvUonG26EwxJQ')) {
+              localStorage.removeItem(FB_CFG_KEY);
+              return DEFAULT_FIREBASE_CONFIG;
+            }
+            if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+          }
+        } catch (_) {}
+        return DEFAULT_FIREBASE_CONFIG;
+      }
+
+      function copyRecommendedFirestoreRules() {
+        const rules = [
+          'rules_version = "2";',
+          'service cloud.firestore {',
+          '  match /databases/{database}/documents {',
+          '    match /diem_danh_users/{userId} {',
+          '      allow read, write: if request.auth != null && request.auth.uid == userId;',
+          '    }',
+          '  }',
+          '}'
+        ].join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(rules)
+            .then(() => showAlert('Đã sao chép Firestore Rules chuẩn cho dự án dang-7e8e7 (diem_danh_users).'))
+            .catch(() => window.prompt('Sao chép Firestore Rules bên dưới:', rules));
+        } else {
+          window.prompt('Sao chép Firestore Rules bên dưới:', rules);
+        }
+      }
+
+      function handleFirestoreError(err, actionLabel) {
+        const code = String((err && err.code) || '');
+        state.cloudOnline = false;
+        if (code.includes('permission-denied')) {
+          state.rulesBlocked = true;
+          state.cloudError = 'Cần mở Rules';
+          showAlert(`Firestore chặn quyền ${actionLabel} diem_danh_users. Mở bảng Đám mây để sao chép Firestore Rules.`);
+        } else if (code.includes('failed-precondition') || code.includes('not-found')) {
+          state.cloudError = 'Chưa tạo Firestore';
+          showAlert('Dự án Firebase dang-7e8e7 chưa khởi tạo Firestore Database trên Console.');
+        } else {
+          state.cloudError = 'Lỗi kết nối mây';
+          showAlert(`Đồng bộ đám mây lỗi (${code || (err && err.message) || 'network'}). Dữ liệu vẫn được lưu cục bộ.`);
+        }
+      }
+
+      function scheduleCloudPush() {
+        if (!state.fbUser || !state.fbDb || state.activeUid !== state.fbUser.uid) return;
+        if (state.cloudPushTimer) clearTimeout(state.cloudPushTimer);
+        state.cloudPushTimer = setTimeout(() => {
+          state.cloudPushTimer = null;
+          pushToFirestore();
+        }, 500);
+      }
+
+      async function pushToFirestore() {
+        if (!state.fbUser || !state.fbDb || state.activeUid !== state.fbUser.uid) return false;
+        try {
+          await state.fbDb.collection('diem_danh_users').doc(state.fbUser.uid).set(toPlainJson(state.doc), { merge: false });
+          state.cloudOnline = true;
+          state.rulesBlocked = false;
+          state.cloudError = '';
+          renderStorageUI();
+          return true;
+        } catch (err) {
+          handleFirestoreError(err, 'ghi');
+          renderStorageUI();
+          return false;
+        }
+      }
+
+      async function syncNowWithCloud() {
+        if (!state.fbUser || !state.fbDb || state.activeUid !== state.fbUser.uid) return;
+        try {
+          const docRef = state.fbDb.collection('diem_danh_users').doc(state.fbUser.uid);
+          const snap = await docRef.get({ source: 'server' });
+          state.cloudOnline = true;
+          state.rulesBlocked = false;
+          state.cloudError = '';
+          if (snap.exists) {
+            const remote = validatePayload(snap.data(), false);
+            const merged = mergeStates(state.doc, remote);
+            state.doc = merged;
+            writeToStorageKey(getStorageKeyForUid(state.fbUser.uid), state.doc);
+            renderAll();
+            if (!docsContentEqual(merged, remote)) {
+              await pushToFirestore();
+            }
+          } else {
+            await pushToFirestore();
+          }
+        } catch (err) {
+          handleFirestoreError(err, 'đồng bộ');
+          renderStorageUI();
+        }
+      }
+
+      function subscribeFirestore(uid) {
+        if (!state.fbDb) return;
+        if (state.fbUnsub) { state.fbUnsub(); state.fbUnsub = null; }
+        state.fbUnsub = state.fbDb.collection('diem_danh_users').doc(uid).onSnapshot((snap) => {
+          if (!state.fbUser || state.fbUser.uid !== uid) return;
+          if (snap.metadata && snap.metadata.hasPendingWrites) return;
+          state.cloudOnline = true;
+          state.rulesBlocked = false;
+          state.cloudError = '';
+          if (!snap.exists) {
+            if (Object.keys(state.doc.entries).length > 0 || Object.keys(state.doc.tasks).length > 0) {
+              pushToFirestore();
+            }
+            renderStorageUI();
+            return;
+          }
+          const remote = validatePayload(snap.data(), false);
+          const merged = mergeStates(state.doc, remote);
+          state.doc = merged;
+          writeToStorageKey(getStorageKeyForUid(uid), state.doc);
+          renderAll();
+          if (!docsContentEqual(merged, remote)) {
+            scheduleCloudPush();
+          }
+        }, (err) => {
+          handleFirestoreError(err, 'đọc');
+          renderStorageUI();
+        });
+      }
+
+      function initFirebase() {
+        const cfg = getActiveFirebaseConfig();
+        el.firebaseConfigInput.value = JSON.stringify(cfg, null, 2);
+        if (state.fbInitDone || typeof firebase === 'undefined' || !cfg.apiKey || !cfg.projectId) {
+          renderStorageUI();
+          return;
+        }
+        state.fbInitDone = true;
+        try {
+          state.fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
+          state.fbAuth = firebase.auth();
+          state.fbDb = firebase.firestore();
+
+          state.fbAuth.onAuthStateChanged((user) => {
+            if (state.fbUnsub) { state.fbUnsub(); state.fbUnsub = null; }
+            if (user) {
+              state.fbUser = user;
+              state.activeUid = user.uid;
+              state.cloudError = '';
+              state.doc = readFromStorageKey(getStorageKeyForUid(user.uid)) || makeEmptyDoc();
+              renderAll();
+              subscribeFirestore(user.uid);
+            } else {
+              state.fbUser = null;
+              state.activeUid = null;
+              state.cloudOnline = false;
+              state.rulesBlocked = false;
+              state.cloudError = '';
+              loadInitialLocalState();
+              renderAll();
+            }
+          });
+        } catch (_) {
+          state.fbInitDone = false;
+          renderStorageUI();
+        }
+      }
+
+      /* ================= RENDERING ================= */
+      function renderStorageUI() {
+        el.storageDot.classList.remove('online', 'warn');
+        if (!state.storageOk || state.rulesBlocked || state.cloudError) {
+          el.storageDot.classList.add('warn');
+          el.storagePillText.textContent = !state.storageOk ? 'Lỗi lưu cục bộ' : (state.cloudError || 'Cần mở Rules');
+        } else if (state.fbUser) {
+          el.storageDot.classList.add('online');
+          el.storagePillText.textContent = state.cloudOnline ? '☁ Đã đồng bộ' : '☁ Đang kết nối...';
+        } else {
+          el.storagePillText.textContent = 'Lưu cục bộ · Đám mây';
+        }
+
+        if (state.fbUser) {
+          el.syncLoggedOutBox.hidden = true;
+          el.syncLoggedInBox.hidden = false;
+          el.loggedInEmail.textContent = state.fbUser.email || state.fbUser.uid;
+          const guestDoc = readFromStorageKey(STORAGE_KEY);
+          const guestItems = guestDoc ? Object.keys(guestDoc.entries).length + Object.keys(guestDoc.tasks).length : 0;
+          el.guestMergeBox.style.display = guestItems > 0 ? 'block' : 'none';
+          el.guestMergeCount.textContent = String(guestItems);
+        } else {
+          el.syncLoggedOutBox.hidden = false;
+          el.syncLoggedInBox.hidden = true;
+        }
+        el.firestoreRulesAlert.style.display = state.rulesBlocked ? 'block' : 'none';
+      }
+
+      function renderHeroAndStats(stats) {
+        const today = state.todayKey;
+        const todayInRange = isInRange(today);
+        const todayChecked = todayInRange && Object.hasOwn(state.doc.entries, today);
+
+        el.heroTicket.classList.toggle('checked', todayChecked);
+        el.heroDateText.textContent = formatDisplayDate(today);
+        if (today < START_DATE) {
+          el.heroCampaignDay.textContent = `Còn ${diffDays(today, START_DATE)} ngày tới ngày bắt đầu`;
+        } else if (today > END_DATE) {
+          el.heroCampaignDay.textContent = 'Kỳ điểm danh 2026–2027 đã khép lại';
+        } else {
+          el.heroCampaignDay.textContent = `Ngày ${stats.elapsedDays} / ${stats.totalDays}`;
+        }
+
+        const offset = RING_CIRCUMFERENCE * (1 - stats.rateTotal / 100);
+        el.heroRingFill.style.strokeDasharray = RING_CIRCUMFERENCE.toFixed(2);
+        el.heroRingFill.style.strokeDashoffset = offset.toFixed(2);
+        el.heroRingPct.textContent = `${stats.rateTotal}%`;
+
+        el.heroNoteInput.disabled = !todayInRange;
+        el.heroStampBtn.disabled = !todayInRange;
+        if (!todayInRange) {
+          el.heroNoteInput.value = '';
+          el.heroStampBtn.textContent = today < START_DATE ? 'CHƯA TỚI KỲ ĐIỂM DANH' : 'ĐÃ HẾT KỲ 2027';
+          el.heroUndoBtn.hidden = true;
+        } else if (todayChecked) {
+          const entry = state.doc.entries[today];
+          el.heroNoteInput.value = entry.note;
+          el.heroStampBtn.textContent = `ĐÃ ĐIỂM DANH ✓ (${entry.at || 'OK'})`;
+          el.heroUndoBtn.hidden = false;
+        } else {
+          el.heroNoteInput.value = '';
+          el.heroStampBtn.textContent = 'ĐIỂM DANH HÔM NAY';
+          el.heroUndoBtn.hidden = true;
+        }
+
+        el.statChecked.textContent = `${stats.checkedCount} / ${stats.totalDays}`;
+        el.statRate.textContent = stats.elapsedDays > 0
+          ? `${stats.rateElapsed}% số ngày đã qua (${stats.checkedUpToToday}/${stats.elapsedDays})`
+          : 'Chưa bắt đầu kỳ';
+        el.statCurrentStreak.textContent = `${stats.currentStreak} ngày`;
+        el.statStreakHint.textContent = stats.currentStreak > 0
+          ? (todayChecked ? 'Đang giữ nhịp hôm nay' : 'Điểm danh hôm nay để nối chuỗi')
+          : 'Bắt đầu chuỗi mới hôm nay';
+        el.statBestStreak.textContent = `${stats.bestStreak} ngày`;
+        el.statCountdown.textContent = `${stats.remainingDays} ngày`;
+        el.heatmapSummary.textContent = `${stats.checkedCount} / ${stats.totalDays} ngày (${stats.rateTotal}%)`;
+      }
+
+      function renderHeatmap() {
+        el.monthTabs.textContent = '';
+        el.heatmapMonths.textContent = '';
+
+        for (const m of MONTHS) {
+          const mDates = ALL_DATES.filter((d) => d.startsWith(m.ym));
+          const done = mDates.filter((d) => Object.hasOwn(state.doc.entries, d)).length;
+
+          const tab = document.createElement('button');
+          tab.type = 'button';
+          tab.className = `month-tab${m.ym === state.activeYm ? ' active' : ''}`;
+          tab.setAttribute('role', 'tab');
+          tab.setAttribute('aria-selected', String(m.ym === state.activeYm));
+          const tabLabel = document.createTextNode(`${m.label} `);
+          const tabCount = document.createElement('span');
+          tabCount.className = 'mt-count';
+          tabCount.textContent = `${done}/${mDates.length}`;
+          tab.append(tabLabel, tabCount);
+          tab.addEventListener('click', () => {
+            state.activeYm = m.ym;
+            if (!state.selectedKey.startsWith(m.ym)) state.selectedKey = mDates[0];
+            renderAll();
+          });
+          el.monthTabs.appendChild(tab);
+
+          const group = document.createElement('div');
+          group.className = `hm-month-group${m.ym === state.activeYm ? ' active-month' : ''}`;
+          const label = document.createElement('div');
+          label.className = 'hm-month-label';
+          label.textContent = m.label;
+          const cells = document.createElement('div');
+          cells.className = 'hm-cells';
+
+          for (const d of mDates) {
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = 'hm-cell';
+            const checked = Object.hasOwn(state.doc.entries, d);
+            const hasNote = checked && Boolean(state.doc.entries[d].note);
+            const hasTasks = Object.hasOwn(state.doc.tasks, d) && state.doc.tasks[d].length > 0;
+            if (checked) cell.classList.add('checked');
+            if (hasNote) cell.classList.add('has-note');
+            if (hasTasks) cell.classList.add('has-tasks');
+            if (!checked && d < state.todayKey) cell.classList.add('missed');
+            if (!checked && d > state.todayKey) cell.classList.add('future');
+            if (d === state.todayKey) cell.classList.add('is-today');
+            if (d === state.selectedKey) cell.classList.add('is-selected');
+            cell.title = `${d}${checked ? ' · Đã điểm danh' : ''}${hasTasks ? ` · ${state.doc.tasks[d].length} việc` : ''}`;
+            cell.setAttribute('aria-label', cell.title);
+            cell.addEventListener('click', () => {
+              state.activeYm = d.slice(0, 7);
+              state.selectedKey = d;
+              renderAll();
+            });
+            cells.appendChild(cell);
+          }
+
+          group.append(label, cells);
+          el.heatmapMonths.appendChild(group);
+        }
+      }
+
+      function renderCalendar() {
+        const idx = MONTHS.findIndex((m) => m.ym === state.activeYm);
+        const cur = MONTHS[idx >= 0 ? idx : 0];
+        el.calMonthTitle.textContent = `Tháng ${pad2(cur.month)} / ${cur.year}`;
+        el.prevMonthBtn.disabled = idx <= 0;
+        el.nextMonthBtn.disabled = idx >= MONTHS.length - 1;
+        el.todayBtn.disabled = !isInRange(state.todayKey);
+
+        el.calGrid.textContent = '';
+        const firstDay = new Date(cur.year, cur.month - 1, 1);
+        const offset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(cur.year, cur.month, 0).getDate();
+
+        for (let i = 0; i < offset; i += 1) {
+          const blank = document.createElement('div');
+          blank.className = 'cal-day empty';
+          el.calGrid.appendChild(blank);
+        }
+
+        for (let day = 1; day <= daysInMonth; day += 1) {
+          const key = `${cur.year}-${pad2(cur.month)}-${pad2(day)}`;
+          const cell = document.createElement('div');
+          cell.className = 'cal-day';
+
+          const top = document.createElement('div');
+          top.className = 'cal-day-top';
+          const num = document.createElement('span');
+          num.className = 'cal-day-num';
+          num.textContent = String(day);
+          top.appendChild(num);
+
+          if (!isInRange(key)) {
+            cell.classList.add('out-range');
+            cell.appendChild(top);
+            el.calGrid.appendChild(cell);
+            continue;
+          }
+
+          cell.setAttribute('role', 'button');
+          cell.tabIndex = 0;
+
+          const checked = Object.hasOwn(state.doc.entries, key);
+          if (checked) {
+            cell.classList.add('checked');
+            const badgeWrap = document.createElement('span');
+            badgeWrap.style.display = 'inline-flex';
+            badgeWrap.style.alignItems = 'center';
+            badgeWrap.style.gap = '3px';
+            if (state.doc.entries[key].note) {
+              const dot = document.createElement('span');
+              dot.className = 'cal-note-dot';
+              badgeWrap.appendChild(dot);
+            }
+            const badge = document.createElement('span');
+            badge.className = 'cal-check-badge';
+            badge.textContent = '✓';
+            badgeWrap.appendChild(badge);
+            top.appendChild(badgeWrap);
+          } else if (key < state.todayKey) {
+            cell.classList.add('missed');
+          } else if (key > state.todayKey) {
+            cell.classList.add('future');
+          }
+
+          if (key === state.todayKey) cell.classList.add('is-today');
+          if (key === state.selectedKey) cell.classList.add('is-selected');
+          cell.appendChild(top);
+
+          const dayTasks = Object.hasOwn(state.doc.tasks, key) ? state.doc.tasks[key] : [];
+          if (dayTasks.length > 0) {
+            const listEl = document.createElement('div');
+            listEl.className = 'cal-task-list';
+            for (const task of dayTasks.slice(0, 3)) {
+              const pill = document.createElement('button');
+              pill.type = 'button';
+              pill.className = `cal-task-pill${task.done ? ' done' : ''}`;
+              pill.dataset.color = task.color;
+              pill.title = task.text;
+
+              const circle = document.createElement('span');
+              circle.className = 'cal-task-circle';
+              circle.textContent = task.done ? '✓' : '';
+              const txt = document.createElement('span');
+              txt.className = 'cal-task-txt';
+              txt.textContent = task.text;
+              pill.append(circle, txt);
+
+              pill.addEventListener('click', (e) => {
+                e.stopPropagation();
+                state.selectedKey = key;
+                toggleTask(key, task.id);
+                renderAll();
+              });
+              listEl.appendChild(pill);
+            }
+            if (dayTasks.length > 3) {
+              const more = document.createElement('div');
+              more.className = 'cal-task-more';
+              more.textContent = `+${dayTasks.length - 3} khác`;
+              listEl.appendChild(more);
+            }
+            cell.appendChild(listEl);
+          }
+
+          const selectDay = () => {
+            state.selectedKey = key;
+            renderAll();
+          };
+          cell.addEventListener('click', selectDay);
+          cell.addEventListener('keydown', (e) => {
+            if (e.target === cell && (e.key === 'Enter' || e.key === ' ')) {
+              e.preventDefault();
+              selectDay();
+            }
+          });
+          el.calGrid.appendChild(cell);
+        }
+      }
+
+      function renderInspectorAndLog() {
+        const key = state.selectedKey;
+        const editable = canEditKey(key);
+        const checked = Object.hasOwn(state.doc.entries, key);
+
+        el.inspectorDateTitle.textContent = formatDisplayDate(key);
+        el.inspectorBadge.className = 'day-badge';
+
+        if (!editable) {
+          el.inspectorBadge.textContent = 'Ngày tương lai (chỉ lên lịch)';
+          el.inspectorBadge.classList.add('locked');
+          el.inspectorTimeLabel.textContent = 'Điểm danh khóa cho ngày tương lai — bạn vẫn có thể thêm việc cần làm ở dưới.';
+          el.inspectorNoteInput.value = '';
+          el.inspectorNoteInput.disabled = true;
+          el.inspectorSaveBtn.disabled = true;
+          el.inspectorSaveBtn.textContent = 'Chưa tới ngày';
+          el.inspectorUncheckBtn.hidden = true;
+        } else if (checked) {
+          const entry = state.doc.entries[key];
+          el.inspectorBadge.textContent = 'Đã điểm danh';
+          el.inspectorBadge.classList.add('done');
+          el.inspectorTimeLabel.textContent = entry.at ? `Đã lưu lúc ${entry.at}` : 'Đã lưu điểm danh';
+          el.inspectorNoteInput.disabled = false;
+          el.inspectorNoteInput.value = entry.note;
+          el.inspectorSaveBtn.disabled = false;
+          el.inspectorSaveBtn.textContent = 'Cập nhật ghi chú';
+          el.inspectorUncheckBtn.hidden = false;
+        } else {
+          el.inspectorBadge.textContent = key < state.todayKey ? 'Bỏ lỡ (có thể bù)' : 'Chưa điểm danh';
+          el.inspectorTimeLabel.textContent = key < state.todayKey
+            ? 'Bạn có thể điểm danh bù và ghi chú cho ngày này.'
+            : 'Sẵn sàng điểm danh cho hôm nay.';
+          el.inspectorNoteInput.disabled = false;
+          el.inspectorNoteInput.value = '';
+          el.inspectorSaveBtn.disabled = false;
+          el.inspectorSaveBtn.textContent = 'Điểm danh ngày này';
+          el.inspectorUncheckBtn.hidden = true;
+        }
+
+        // Day tasks list (available for ALL dates in campaign, including future)
+        const dayTasks = Object.hasOwn(state.doc.tasks, key) ? state.doc.tasks[key] : [];
+        el.taskCountBadge.textContent = `${dayTasks.length} việc`;
+        el.taskDetailList.textContent = '';
+
+        if (dayTasks.length === 0) {
+          const emptyTask = document.createElement('div');
+          emptyTask.className = 'empty-msg';
+          emptyTask.textContent = 'Chưa có ghi chú/việc cần làm trong ngày này.';
+          el.taskDetailList.appendChild(emptyTask);
+        } else {
+          for (const task of dayTasks) {
+            const item = document.createElement('div');
+            item.className = `task-detail-item${task.done ? ' done' : ''}`;
+            item.dataset.color = task.color;
+
+            const toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.className = 'task-toggle-btn';
+            toggleBtn.textContent = task.done ? '✓' : '';
+            toggleBtn.setAttribute('aria-label', task.done ? 'Đánh dấu chưa xong' : 'Đánh dấu hoàn thành');
+            toggleBtn.addEventListener('click', () => {
+              toggleTask(key, task.id);
+              renderAll();
+            });
+
+            const txt = document.createElement('span');
+            txt.className = 'task-detail-text';
+            txt.textContent = task.text;
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'task-del-btn';
+            delBtn.textContent = '×';
+            delBtn.setAttribute('aria-label', 'Xóa việc này');
+            delBtn.addEventListener('click', () => {
+              deleteTask(key, task.id);
+              renderAll();
+            });
+
+            item.append(toggleBtn, txt, delBtn);
+            el.taskDetailList.appendChild(item);
+          }
+        }
+
+        // Month log (check-in entries + task summaries)
+        const monthDays = ALL_DATES.filter((d) =>
+          d.startsWith(state.activeYm) &&
+          (Object.hasOwn(state.doc.entries, d) || (Object.hasOwn(state.doc.tasks, d) && state.doc.tasks[d].length > 0))
+        ).reverse();
+
+        el.monthLogCount.textContent = `${monthDays.length} ngày`;
+        el.monthLogList.textContent = '';
+
+        if (monthDays.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-msg';
+          empty.textContent = 'Tháng này chưa có điểm danh hay ghi chú nào.';
+          el.monthLogList.appendChild(empty);
+          return;
+        }
+
+        for (const d of monthDays) {
+          const item = document.createElement('div');
+          item.className = 'log-item';
+          item.tabIndex = 0;
+          item.setAttribute('role', 'button');
+
+          const entry = Object.hasOwn(state.doc.entries, d) ? state.doc.entries[d] : null;
+          const dTasks = Object.hasOwn(state.doc.tasks, d) ? state.doc.tasks[d] : [];
+          const doneCount = dTasks.filter((t) => t.done).length;
+
+          const top = document.createElement('div');
+          top.className = 'log-item-top';
+          const left = document.createElement('span');
+          left.textContent = formatDisplayDate(d);
+          const right = document.createElement('span');
+          const parts = [];
+          if (entry) parts.push(`✓ ${entry.at || 'OK'}`);
+          if (dTasks.length > 0) parts.push(`${doneCount}/${dTasks.length} việc`);
+          right.textContent = parts.join(' · ');
+          top.append(left, right);
+          item.appendChild(top);
+
+          if (entry && entry.note) {
+            const noteEl = document.createElement('div');
+            noteEl.className = 'log-item-note';
+            noteEl.textContent = entry.note;
+            item.appendChild(noteEl);
+          }
+
+          const selectItem = () => {
+            state.selectedKey = d;
+            renderAll();
+          };
+          item.addEventListener('click', selectItem);
+          item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectItem();
+            }
+          });
+          el.monthLogList.appendChild(item);
+        }
+      }
+
+      function renderAll() {
+        const stats = computeStats(state.doc.entries, state.todayKey);
+        renderStorageUI();
+        renderHeroAndStats(stats);
+        renderHeatmap();
+        renderCalendar();
+        renderInspectorAndLog();
+      }
+
+      /* ================= EVENT HANDLERS ================= */
+      el.alertCloseBtn.addEventListener('click', hideAlert);
+
+      el.heroForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isInRange(state.todayKey)) return;
+        const newlyChecked = setCheckIn(state.todayKey, el.heroNoteInput.value);
+        state.activeYm = state.todayKey.slice(0, 7);
+        state.selectedKey = state.todayKey;
+        renderAll();
+        if (newlyChecked) {
+          const stats = computeStats(state.doc.entries, state.todayKey);
+          triggerCheckInFX(stats.elapsedDays, stats.currentStreak, true);
+        }
+      });
+
+      el.fxPreviewBtn.addEventListener('click', () => {
+        const stats = computeStats(state.doc.entries, state.todayKey);
+        triggerCheckInFX(Math.max(1, stats.elapsedDays), Math.max(1, stats.currentStreak), true);
+      });
+
+      el.heroUndoBtn.addEventListener('click', () => {
+        if (!isInRange(state.todayKey)) return;
+        if (window.confirm('Bạn muốn hủy điểm danh hôm nay?')) {
+          removeCheckIn(state.todayKey);
+          renderAll();
+        }
+      });
+
+      el.inspectorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!canEditKey(state.selectedKey)) return;
+        const newlyChecked = setCheckIn(state.selectedKey, el.inspectorNoteInput.value);
+        renderAll();
+        if (newlyChecked && state.selectedKey === state.todayKey) {
+          const stats = computeStats(state.doc.entries, state.todayKey);
+          triggerCheckInFX(stats.elapsedDays, stats.currentStreak, true);
+        }
+      });
+
+      el.inspectorUncheckBtn.addEventListener('click', () => {
+        if (window.confirm(`Bỏ điểm danh ngày ${state.selectedKey}?`)) {
+          removeCheckIn(state.selectedKey);
+          renderAll();
+        }
+      });
+
+      el.taskAddForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const colorEl = el.taskAddForm.querySelector('input[name="taskColor"]:checked');
+        const color = colorEl ? colorEl.value : 'lime';
+        if (addTask(state.selectedKey, el.taskTextInput.value, color)) {
+          el.taskTextInput.value = '';
+          renderAll();
+        }
+      });
+
+      el.prevMonthBtn.addEventListener('click', () => {
+        const idx = MONTHS.findIndex((m) => m.ym === state.activeYm);
+        if (idx > 0) {
+          state.activeYm = MONTHS[idx - 1].ym;
+          const first = ALL_DATES.find((d) => d.startsWith(state.activeYm));
+          if (first) state.selectedKey = first;
+          renderAll();
+        }
+      });
+
+      el.nextMonthBtn.addEventListener('click', () => {
+        const idx = MONTHS.findIndex((m) => m.ym === state.activeYm);
+        if (idx >= 0 && idx < MONTHS.length - 1) {
+          state.activeYm = MONTHS[idx + 1].ym;
+          const first = ALL_DATES.find((d) => d.startsWith(state.activeYm));
+          if (first) state.selectedKey = first;
+          renderAll();
+        }
+      });
+
+      el.todayBtn.addEventListener('click', () => {
+        if (!isInRange(state.todayKey)) return;
+        state.activeYm = state.todayKey.slice(0, 7);
+        state.selectedKey = state.todayKey;
+        renderAll();
+      });
+
+      el.exportBtn.addEventListener('click', () => {
+        const payload = { ...toPlainJson(state.doc), exportedAt: state.todayKey };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `diem-danh-2026-2027-${state.todayKey}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      el.importBtn.addEventListener('click', () => {
+        el.importFile.value = '';
+        el.importFile.click();
+      });
+
+      el.importFile.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = validatePayload(JSON.parse(text), true);
+          const eCount = Object.keys(parsed.entries).length;
+          const tCount = Object.values(parsed.tasks).reduce((s, arr) => s + arr.length, 0);
+          if (!window.confirm(`Nhập ${eCount} ngày điểm danh và ${tCount} ghi chú việc từ tệp (thay thế dữ liệu hiện tại)?`)) return;
+          state.doc = parsed;
+          saveLocalAndQueueCloud();
+          hideAlert();
+          renderAll();
+        } catch (err) {
+          showAlert(`Nhập JSON thất bại: ${err && err.message ? err.message : 'Tệp không hợp lệ.'}`);
+        }
+      });
+
+      /* Sync Modal Listeners */
+      el.syncOpenBtn.addEventListener('click', () => {
+        renderStorageUI();
+        el.syncModal.classList.add('open');
+      });
+      el.syncCloseBtn.addEventListener('click', () => el.syncModal.classList.remove('open'));
+      el.syncModal.addEventListener('click', (e) => {
+        if (e.target === el.syncModal) el.syncModal.classList.remove('open');
+      });
+
+      el.fbLoginBtn.addEventListener('click', async () => {
+        if (!state.fbAuth) return showAlert('Firebase chưa sẵn sàng (kiểm tra kết nối mạng).');
+        const email = el.authEmail.value.trim();
+        const pass = el.authPassword.value;
+        if (!email || !pass) return showAlert('Vui lòng nhập email và mật khẩu.');
+        try {
+          await state.fbAuth.signInWithEmailAndPassword(email, pass);
+          el.authPassword.value = '';
+          hideAlert();
+        } catch (err) {
+          showAlert(`Đăng nhập thất bại: ${err.message}`);
+        }
+      });
+
+      el.fbRegisterBtn.addEventListener('click', async () => {
+        if (!state.fbAuth) return showAlert('Firebase chưa sẵn sàng (kiểm tra kết nối mạng).');
+        const email = el.authEmail.value.trim();
+        const pass = el.authPassword.value;
+        if (!email || pass.length < 6) return showAlert('Nhập email hợp lệ và mật khẩu từ 6 ký tự.');
+        try {
+          await state.fbAuth.createUserWithEmailAndPassword(email, pass);
+          el.authPassword.value = '';
+          hideAlert();
+        } catch (err) {
+          showAlert(`Tạo tài khoản thất bại: ${err.message}`);
+        }
+      });
+
+      el.fbGoogleBtn.addEventListener('click', async () => {
+        if (location.protocol === 'file:') {
+          showAlert('Google Sign-In cần mở qua web hosting (Netlify/GitHub Pages). Khi mở trực tiếp từ file://, hãy đăng nhập bằng Email/Mật khẩu.');
+          return;
+        }
+        if (!state.fbAuth) return showAlert('Firebase chưa sẵn sàng.');
+        try {
+          await state.fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+          hideAlert();
+        } catch (err) {
+          showAlert(`Đăng nhập Google thất bại: ${err.message}`);
+        }
+      });
+
+      el.fbSyncNowBtn.addEventListener('click', () => syncNowWithCloud());
+
+      el.fbLogoutBtn.addEventListener('click', async () => {
+        if (!state.fbAuth) return;
+        await pushToFirestore();
+        await state.fbAuth.signOut();
+      });
+
+      el.mergeGuestBtn.addEventListener('click', () => {
+        const guest = readFromStorageKey(STORAGE_KEY);
+        if (!guest) return;
+        state.doc = mergeStates(state.doc, guest);
+        saveLocalAndQueueCloud();
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        renderAll();
+      });
+
+      el.copyRulesBtn.addEventListener('click', copyRecommendedFirestoreRules);
+      el.copyRulesBtn2.addEventListener('click', copyRecommendedFirestoreRules);
+
+      el.saveFbCfgBtn.addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(el.firebaseConfigInput.value.trim());
+          if (!parsed.apiKey || !parsed.projectId) throw new Error('Thiếu apiKey hoặc projectId');
+          localStorage.setItem(FB_CFG_KEY, JSON.stringify(parsed, null, 2));
+          location.reload();
+        } catch (err) {
+          showAlert(`Cấu hình Firebase không hợp lệ: ${err.message}`);
+        }
+      });
+
+      el.resetFbCfgBtn.addEventListener('click', () => {
+        localStorage.removeItem(FB_CFG_KEY);
+        el.firebaseConfigInput.value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+        location.reload();
+      });
+
+      /* ================= SELF-TEST (?selftest=1) ================= */
+      function assert(cond, msg) {
+        if (!cond) throw new Error(msg);
+      }
+
+      function runSelfCheck() {
+        try {
+          // 1. 390 campaign dates
+          const dates = listAllDates();
+          assert(dates.length === 390, `Expected 390 dates, got ${dates.length}`);
+          assert(dates[0] === '2026-12-07' && dates[dates.length - 1] === '2027-12-31', 'Boundary dates mismatch');
+
+          // 2. Leap-year strictness
+          assert(parseKey('2027-02-29') === null, '2027-02-29 must be rejected');
+          assert(parseKey('2027-02-28') !== null, '2027-02-28 must be accepted');
+
+          // 3. Stats & streak math
+          const mockEntries = createMap();
+          mockEntries['2026-12-07'] = { at: '08:00', note: 'Day 1', updatedAt: 10 };
+          mockEntries['2026-12-08'] = { at: '08:05', note: 'Day 2', updatedAt: 10 };
+          mockEntries['2026-12-10'] = { at: '09:00', note: 'Day 4', updatedAt: 10 };
+          const stats11 = computeStats(mockEntries, '2026-12-11');
+          assert(stats11.elapsedDays === 5 && stats11.remainingDays === 385, 'Elapsed/remaining mismatch');
+          assert(stats11.currentStreak === 1 && stats11.bestStreak === 2, 'Streak math mismatch');
+
+          // 4. Payload validation (v1 + v2 + security)
+          let threw = false;
+          try { validatePayload({ version: 2 }, true); } catch (_) { threw = true; }
+          assert(threw, 'Strict validatePayload must reject missing entries');
+
+          const longNote = 'A'.repeat(200);
+          const longTask = 'B'.repeat(150);
+          const dangerJson = JSON.parse(
+            `{"entries":{"2026-12-06":{"at":"08:00","note":"out"},"2028-01-01":{"at":"08:00","note":"out"},"__proto__":{"at":"08:00","note":"bad"},"2026-12-07":{"at":"09:15","note":" ${longNote} "}},"tasks":{"2026-12-11":[{"id":"t1","text":" ${longTask} ","done":true,"color":"invalid_color"}]}}`
+          );
+          const validated = validatePayload(dangerJson, true);
+          assert(!Object.hasOwn(validated.entries, '2026-12-06') && !Object.hasOwn(validated.entries, '2028-01-01'), 'Out-of-range dates dropped');
+          assert(!('__proto__' in validated.entries), '__proto__ excluded');
+          assert(validated.entries['2026-12-07'].note.length === 160, 'Note capped at 160');
+          assert(validated.tasks['2026-12-11'][0].text.length === 120, 'Task capped at 120');
+          assert(validated.tasks['2026-12-11'][0].color === 'lime', 'Invalid task color falls back to lime');
+
+          // 5. Conflict-free mergeStates + tombstones
+          const localDoc = validatePayload({
+            entries: { '2026-12-07': { at: '08:00', note: 'old', updatedAt: 100 }, '2026-12-08': { at: '09:00', note: 'del', updatedAt: 100 } },
+            tasks: { '2026-12-11': [{ id: 'a1', text: 'Local task', done: false, color: 'lime', updatedAt: 100 }] },
+            deletedTaskIds: { a2: 300 },
+          }, false);
+          const remoteDoc = validatePayload({
+            entries: { '2026-12-07': { at: '08:00', note: 'new', updatedAt: 200 } },
+            deletedEntries: { '2026-12-08': 250 },
+            tasks: { '2026-12-11': [{ id: 'a1', text: 'Remote done', done: true, color: 'sky', updatedAt: 200 }, { id: 'a2', text: 'Deleted', done: false, color: 'amber', updatedAt: 100 }] },
+          }, false);
+          const merged = mergeStates(localDoc, remoteDoc);
+          assert(merged.entries['2026-12-07'].note === 'new', 'Newer remote entry must win');
+          assert(!Object.hasOwn(merged.entries, '2026-12-08'), 'Deleted entry tombstone must win');
+          assert(merged.tasks['2026-12-11'].length === 1 && merged.tasks['2026-12-11'][0].done === true, 'Merged task must keep newer done state and drop deleted a2');
+
+          // 6. Future date task CRUD + lock on check-in
+          const backupDoc = state.doc;
+          const backupToday = state.todayKey;
+          const backupYm = state.activeYm;
+          state.doc = makeEmptyDoc();
+          state.todayKey = '2026-12-07';
+          state.activeYm = '2026-12';
+          assert(canEditKey('2026-12-11') === false, 'Future date check-in must remain locked');
+          const addedTask = addTask('2026-12-11', 'Giục xuất hàng và check hàng', 'lime');
+          assert(Boolean(addedTask), 'Adding task on future date must succeed');
+          toggleTask('2026-12-11', addedTask.id);
+          renderCalendar();
+          assert(el.calGrid.querySelectorAll('.cal-task-pill.done').length === 1, 'Calendar must render toggled task pill');
+
+          // 7. XSS safety in calendar & month log
+          const xss = '<img src=x onerror=alert(1)>';
+          state.doc.entries['2026-12-07'] = { at: '10:00', note: xss, updatedAt: 1 };
+          addTask('2026-12-07', xss, 'crimson');
+          renderAll();
+          assert(el.calGrid.querySelectorAll('img').length === 0 && el.monthLogList.querySelectorAll('img').length === 0, 'XSS img element injected');
+          assert(el.calGrid.textContent.includes(xss) && el.monthLogList.textContent.includes(xss), 'Literal XSS text preserved');
+
+          // 8. Celebration FX executes cleanly
+          triggerCheckInFX(1, 1, false);
+          assert(el.fxStage.classList.contains('active'), 'FX stage must activate');
+          el.fxStage.classList.remove('active');
+
+          // 9. Firebase config & docsContentEqual
+          assert(DEFAULT_FIREBASE_CONFIG.projectId === 'dang-7e8e7', 'Firebase projectId must be dang-7e8e7');
+          assert(DEFAULT_FIREBASE_CONFIG.apiKey === 'AIzaSyBt9hAKxr9z8bnrAEI0aduvDohG26EwxJQ', 'Firebase apiKey mismatch');
+          assert(DEFAULT_FIREBASE_CONFIG.authDomain === 'dang-7e8e7.firebaseapp.com', 'Firebase authDomain mismatch');
+          assert(!docsContentEqual(merged, remoteDoc) || Object.keys(localDoc.entries).length === 0, 'Merged diff helper check');
+          assert(docsContentEqual(merged, merged), 'Identical docs must compare equal');
+
+          state.doc = backupDoc;
+          state.todayKey = backupToday;
+          state.activeYm = backupYm;
+          writeToStorageKey(getStorageKeyForUid(state.activeUid), state.doc);
+          renderAll();
+
+          document.title = 'SELFTEST:PASS';
+          el.selfTestResult.style.display = 'block';
+          el.selfTestResult.textContent = 'SELFTEST:PASS — 9/9 assertions passed.';
+        } catch (err) {
+          document.title = `SELFTEST:FAIL:${err.message}`;
+          el.selfTestResult.style.display = 'block';
+          el.selfTestResult.textContent = `SELFTEST:FAIL: ${err.message}`;
+        }
+      }
+
+      // Initialize
+      loadInitialLocalState();
+      if (isInRange(state.todayKey)) {
+        state.activeYm = state.todayKey.slice(0, 7);
+        state.selectedKey = state.todayKey;
+      } else if (state.todayKey > END_DATE) {
+        state.activeYm = '2027-12';
+        state.selectedKey = END_DATE;
+      } else {
+        state.activeYm = '2026-12';
+        state.selectedKey = START_DATE;
+      }
+      renderAll();
+
+      if (window.location.search.includes('selftest=1')) {
+        runSelfCheck();
+      } else {
+        window.addEventListener('DOMContentLoaded', initFirebase);
+        window.addEventListener('load', initFirebase);
+        if (document.readyState !== 'loading') initFirebase();
+      }
+    })();
+  </script>
+</body>
+</html>
