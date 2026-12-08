@@ -7,6 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0b0b0c" />
+  <meta name="color-scheme" content="light" />
   <meta name="apple-mobile-web-app-title" content="Điểm Danh 2027" />
   <meta name="application-name" content="Điểm Danh 2027" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0b0c'/%3E%3Crect x='5' y='5' width='54' height='54' rx='7' fill='none' stroke='%23d11936' stroke-width='3' stroke-dasharray='5 3'/%3E%3Cpath d='M18 33l9 9 19-21' fill='none' stroke='%2322c55e' stroke-width='6.5' stroke-linecap='square'/%3E%3C/svg%3E" />
@@ -24,6 +25,7 @@
 
   <style>
     :root {
+      color-scheme: light;
       --paper-bg: #ebe9e2;
       --paper-top: #f3f1eb;
       --paper-bottom: #e7e4dc;
@@ -578,6 +580,7 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--crimson);
+      padding-right: 34px;
     }
 
     .stat-value {
@@ -601,20 +604,21 @@
     }
 
     .month-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(13, minmax(0, 1fr));
+      gap: 4px;
       margin-bottom: 14px;
     }
 
     .month-tab {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      min-height: 32px;
-      padding: 4px 9px;
+      justify-content: center;
+      gap: 3px;
+      min-height: 34px;
+      padding: 4px 2px;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.67rem;
       font-weight: 700;
       background: var(--neutral);
       color: var(--ink);
@@ -622,7 +626,6 @@
       border-radius: 2px;
       cursor: pointer;
       white-space: nowrap;
-      flex-shrink: 0;
       transition: transform 0.12s ease, background 0.12s ease;
     }
 
@@ -639,21 +642,32 @@
 
     .month-tab .mt-count {
       opacity: 0.78;
+      font-size: 0.64rem;
+    }
+
+    .hm-mobile-hint {
+      display: none;
+      font-family: var(--font-mono);
       font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
     }
 
     .heatmap-months {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      align-items: flex-start;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
     }
 
     .hm-month-group {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      padding: 6px 8px;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 6px;
       background: var(--neutral);
       border: 1.5px solid rgba(11, 11, 12, 0.22);
       border-radius: 3px;
@@ -666,10 +680,13 @@
     }
 
     .hm-month-label {
+      width: 100%;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--ink);
+      text-align: left;
+      padding-left: 2px;
     }
 
     .hm-cells {
@@ -688,15 +705,15 @@
       padding: 0;
     }
 
-    .hm-cell.checked { background: var(--ink); border-color: var(--ink); }
-    .hm-cell.checked.has-note { background: var(--green); border-color: var(--ink); }
+    .hm-cell.checked { background: #16a34a; border-color: #15803d; }
+    .hm-cell.checked.has-note { background: #d11936; border-color: #9f1239; }
     .hm-cell.missed {
       background: repeating-linear-gradient(-45deg, #f4f4f5, #f4f4f5 2px, #d4d4d8 2px, #d4d4d8 4px);
     }
-    .hm-cell.future { background: #ffffff; opacity: 0.58; }
-    .hm-cell.has-tasks:not(.checked) { box-shadow: inset 0 -3px 0 var(--green-bright); }
-    .hm-cell.is-today { border: 2px solid var(--crimson); opacity: 1; }
-    .hm-cell.is-selected { box-shadow: 0 0 0 2px var(--crimson); }
+    .hm-cell.future { background: #ffffff; opacity: 0.62; }
+    .hm-cell.has-tasks:not(.checked) { box-shadow: inset 0 -3px 0 #16a34a; }
+    .hm-cell.is-today { border: 2px solid #ff1744; opacity: 1; }
+    .hm-cell.is-selected { box-shadow: 0 0 0 2px #ff1744; }
 
     .hm-legend {
       display: flex;
@@ -968,32 +985,6 @@
       margin-bottom: 8px;
     }
 
-    .task-head-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-notify {
-      min-height: 28px;
-      padding: 2px 8px;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      background: var(--neutral);
-      color: var(--ink);
-      border: 1.5px solid var(--ink);
-      border-radius: 2px;
-      cursor: pointer;
-    }
-
-    .btn-notify.enabled {
-      background: #dcfce7;
-      color: var(--green);
-      border-color: var(--green);
-    }
-
     .task-add-row {
       display: flex;
       flex-wrap: wrap;
@@ -1035,73 +1026,6 @@
       border: 1.5px solid var(--ink);
       color: var(--ink);
       flex-shrink: 0;
-    }
-
-    .task-detail-item.is-due {
-      box-shadow: 0 0 0 2px var(--crimson);
-    }
-
-    .task-detail-item.is-due .task-time-badge {
-      background: var(--crimson);
-      color: #ffffff;
-      border-color: var(--crimson);
-    }
-
-    /* ================= REMINDER TOAST STACK ================= */
-    .reminder-stack {
-      position: fixed;
-      right: 16px;
-      bottom: calc(16px + env(safe-area-inset-bottom));
-      z-index: 110;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: min(360px, calc(100vw - 24px));
-      pointer-events: none;
-    }
-
-    .reminder-card {
-      pointer-events: auto;
-      background: #ffffff;
-      border: 2.5px solid var(--ink);
-      border-left: 7px solid var(--crimson);
-      border-radius: 4px;
-      box-shadow: 5px 5px 0 var(--ink);
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      animation: reminderPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes reminderPop {
-      from { opacity: 0; transform: translateY(14px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .reminder-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--crimson);
-      text-transform: uppercase;
-    }
-
-    .reminder-text {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink);
-      word-break: break-word;
-    }
-
-    .reminder-actions {
-      display: flex;
-      gap: 6px;
-      justify-content: flex-end;
     }
 
     .color-swatches {
@@ -1487,28 +1411,95 @@
       background: #ffffff;
     }
 
+    @media (max-width: 1060px) {
+      .month-tabs { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+      .month-tab { padding: 4px 6px; font-size: 0.71rem; }
+      .heatmap-months { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
+    }
+
     @media (max-width: 920px) {
       .top-grid, .bottom-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 780px) {
       body { padding: calc(12px + env(safe-area-inset-top)) 12px calc(32px + env(safe-area-inset-bottom)); }
+      .panel { padding: 13px; }
       .input-ctrl, .cp-note-input, .textarea-ctrl { font-size: 16px; }
-      .month-tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
-      .cal-day { min-height: 74px; padding: 4px; }
-      .cal-task-pill { font-size: 0.65rem; padding: 2px 3px; }
+
+      /* Clean 4-column month picker + swipeable single-row heatmap strip on mobile */
+      .month-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .month-tab {
+        padding: 4px 3px;
+        font-size: 0.68rem;
+        gap: 3px;
+      }
+      .hm-mobile-hint { display: block; }
+      .heatmap-months {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 10px;
+        padding: 3px 10px 8px 3px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .heatmap-months::-webkit-scrollbar { display: none; }
+      .hm-month-group {
+        flex: 0 0 144px;
+        scroll-snap-align: start;
+      }
+      .hm-cells {
+        grid-template-columns: repeat(7, 14px);
+        gap: 3.5px;
+      }
+      .hm-cell {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      /* Compact 2x2 stat cards with zero label/number overlap */
+      .stats-grid { gap: 10px; }
+      .stat-card { padding: 11px 12px; }
+      .stat-num-bg { font-size: 1.45rem; top: 6px; right: 8px; opacity: 0.1; }
+      .stat-label { font-size: 0.74rem; padding-right: 24px; }
+      .stat-value { font-size: 1.45rem; margin: 4px 0 2px; }
+      .stat-sub { font-size: 0.72rem; }
+
+      /* Mobile Google-Calendar style colored bar indicators inside day cells */
+      .cal-grid, .cal-weekdays { gap: 4px; }
+      .cal-day { min-height: 54px; padding: 4px 3px; gap: 3px; }
+      .cal-day-num { font-size: 0.74rem; }
+      .cal-check-badge { padding: 1px 3px; font-size: 0.58rem; }
+      .cal-task-list { gap: 2px; }
+      .cal-task-pill {
+        height: 7px;
+        padding: 0;
+        border-radius: 999px;
+        border-width: 1px;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .cal-task-circle, .cal-task-time, .cal-task-txt { display: none; }
+      .cal-task-more { font-size: 0.58rem; line-height: 1; padding: 0; text-align: center; }
     }
 
     @media (max-width: 540px) {
-      .stats-grid { grid-template-columns: minmax(0, 1fr); }
       .cp-ring-wrap, .cp-ring-wrap svg { width: 78px; height: 78px; }
       .cp-date { font-size: 1.28rem; }
       .cp-kicker { letter-spacing: 0.06em; }
       .btn-stamp { min-width: 0; flex-basis: 100%; }
-      .cal-grid { gap: 4px; }
-      .cal-weekdays { gap: 4px; }
-      .cal-day { min-height: 68px; }
-      .cal-check-badge { padding: 1px 3px; font-size: 0.6rem; }
+      .task-add-row .task-text-input { flex: 1 1 100%; }
+      .task-add-row .task-time-input { flex: 1 1 110px; width: auto; }
+    }
+
+    @media (max-width: 350px) {
+      .month-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1600,13 +1591,14 @@
         <span class="masthead-tag" id="heatmapSummary">0 / 390 ngày</span>
       </div>
       <div class="month-tabs" id="monthTabs" role="tablist" aria-label="Chọn tháng"></div>
+      <div class="hm-mobile-hint" aria-hidden="true">← Vuốt ngang xem đủ 13 tháng · Chạm ngày để mở nhanh →</div>
       <div class="heatmap-months" id="heatmapMonths"></div>
       <div class="hm-legend">
-        <span class="hm-legend-item"><span class="hm-swatch" style="background:#0b0b0c;"></span> Đã điểm danh</span>
-        <span class="hm-legend-item"><span class="hm-swatch" style="background:#15803d;"></span> Có ghi chú</span>
+        <span class="hm-legend-item"><span class="hm-swatch" style="background:#16a34a;border-color:#15803d;"></span> Đã điểm danh</span>
+        <span class="hm-legend-item"><span class="hm-swatch" style="background:#d11936;border-color:#9f1239;"></span> Có ghi chú</span>
         <span class="hm-legend-item"><span class="hm-swatch" style="background:repeating-linear-gradient(-45deg,#f4f4f5,#f4f4f5 2px,#d4d4d8 2px,#d4d4d8 4px);"></span> Bỏ lỡ</span>
-        <span class="hm-legend-item"><span class="hm-swatch" style="background:#ffffff;border:2px solid #d11936;"></span> Hôm nay</span>
-        <span class="hm-legend-item"><span class="hm-swatch" style="background:#ffffff;box-shadow:inset 0 -3px 0 #22c55e;"></span> Có lịch/việc</span>
+        <span class="hm-legend-item"><span class="hm-swatch" style="background:#ffffff;border:2px solid #ff1744;"></span> Hôm nay</span>
+        <span class="hm-legend-item"><span class="hm-swatch" style="background:#ffffff;box-shadow:inset 0 -3px 0 #16a34a;"></span> Có lịch/việc</span>
       </div>
     </section>
 
@@ -1645,15 +1637,12 @@
           <div>
             <div class="task-section-head">
               <h3 class="panel-title" style="font-size:0.98rem;">Việc cần làm &amp; Đánh dấu</h3>
-              <div class="task-head-right">
-                <button type="button" class="btn-notify" id="notifyPermBtn" title="Bật thông báo trình duyệt khi đến giờ làm">🔔 Bật nhắc</button>
-                <span class="masthead-tag" id="taskCountBadge" style="margin:0;">0 việc</span>
-              </div>
+              <span class="masthead-tag" id="taskCountBadge" style="margin:0;">0 việc</span>
             </div>
             <form id="taskAddForm">
               <div class="task-add-row">
                 <input id="taskTextInput" class="input-ctrl task-text-input" type="text" maxlength="120" aria-label="Nội dung việc cần làm" />
-                <input id="taskTimeInput" class="input-ctrl task-time-input" type="time" aria-label="Giờ nhắc việc" title="Chọn giờ nhắc (tùy chọn)" />
+                <input id="taskTimeInput" class="input-ctrl task-time-input" type="time" aria-label="Giờ thực hiện" title="Chọn giờ (tùy chọn)" />
                 <button type="submit" class="btn btn-primary btn-sm">+ Thêm</button>
               </div>
               <div class="color-swatches" role="radiogroup" aria-label="Chọn màu nhãn">
@@ -1753,9 +1742,6 @@
     </div>
   </div>
 
-  <!-- REMINDER TOAST STACK -->
-  <div class="reminder-stack" id="reminderStack" aria-live="polite"></div>
-
   <!-- CHECK-IN CELEBRATION STAGE -->
   <div class="fx-stage" id="fxStage" aria-hidden="true">
     <div class="fx-backdrop"></div>
@@ -1780,7 +1766,6 @@
       const STORAGE_KEY_V1 = 'dylan_checkin_2027_v1';
       const STORAGE_KEY = 'dylan_checkin_2027_v2';
       const FB_CFG_KEY = 'dylan_checkin_2027_fb_cfg';
-      const NOTIFIED_KEY = 'dylan_notified_tasks_v1';
       const MAX_NOTE_LEN = 160;
       const MAX_TASK_LEN = 120;
       const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -2135,14 +2120,12 @@
         inspectorSaveBtn: document.getElementById('inspectorSaveBtn'),
         inspectorUncheckBtn: document.getElementById('inspectorUncheckBtn'),
         taskCountBadge: document.getElementById('taskCountBadge'),
-        notifyPermBtn: document.getElementById('notifyPermBtn'),
         taskAddForm: document.getElementById('taskAddForm'),
         taskTextInput: document.getElementById('taskTextInput'),
         taskTimeInput: document.getElementById('taskTimeInput'),
         taskDetailList: document.getElementById('taskDetailList'),
         monthLogCount: document.getElementById('monthLogCount'),
         monthLogList: document.getElementById('monthLogList'),
-        reminderStack: document.getElementById('reminderStack'),
 
         syncModal: document.getElementById('syncModal'),
         syncCloseBtn: document.getElementById('syncCloseBtn'),
@@ -2291,142 +2274,6 @@
         if (state.doc.tasks[dateKey].length === 0) delete state.doc.tasks[dateKey];
         state.doc.deletedTaskIds[taskId] = Date.now();
         saveLocalAndQueueCloud();
-      }
-
-      /* ================= REMINDER ENGINE (DUE-TIME NOTIFICATIONS) ================= */
-      function loadNotifiedMap(todayKey) {
-        const clean = createMap();
-        try {
-          const raw = localStorage.getItem(NOTIFIED_KEY);
-          if (!raw) return clean;
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            for (const [k, v] of Object.entries(parsed)) {
-              if (k.startsWith(`${todayKey}:`) && v) clean[k] = true;
-            }
-          }
-        } catch (_) {}
-        return clean;
-      }
-
-      function saveNotifiedMap(map) {
-        try {
-          const plain = {};
-          for (const [k, v] of Object.entries(map)) {
-            if (v) plain[k] = true;
-          }
-          localStorage.setItem(NOTIFIED_KEY, JSON.stringify(plain));
-        } catch (_) {}
-      }
-
-      function playReminderChime() {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ctx = new AudioCtx();
-          const now = ctx.currentTime;
-          [880, 1174.66].forEach((freq, i) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now + i * 0.14);
-            gain.gain.setValueAtTime(0.1, now + i * 0.14);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.32);
-            osc.connect(gain).connect(ctx.destination);
-            osc.start(now + i * 0.14);
-            osc.stop(now + i * 0.14 + 0.34);
-          });
-          setTimeout(() => ctx.close().catch(() => {}), 800);
-        } catch (_) {}
-      }
-
-      function renderNotifyButton() {
-        if (!('Notification' in window)) {
-          el.notifyPermBtn.hidden = true;
-          return;
-        }
-        el.notifyPermBtn.hidden = false;
-        const perm = Notification.permission;
-        el.notifyPermBtn.classList.toggle('enabled', perm === 'granted');
-        if (perm === 'granted') {
-          el.notifyPermBtn.textContent = '🔔 Đã bật nhắc';
-        } else if (perm === 'denied') {
-          el.notifyPermBtn.textContent = '🔕 Bị chặn';
-        } else {
-          el.notifyPermBtn.textContent = '🔔 Bật nhắc';
-        }
-      }
-
-      function showReminderToast(dateKey, task) {
-        const card = document.createElement('div');
-        card.className = 'reminder-card';
-        card.dataset.taskId = task.id;
-
-        const top = document.createElement('div');
-        top.className = 'reminder-top';
-        const titleSpan = document.createElement('span');
-        titleSpan.textContent = `⏰ ĐẾN GIỜ LÀM · ${task.time}`;
-        const dateSpan = document.createElement('span');
-        dateSpan.textContent = `${dateKey.slice(8, 10)}/${dateKey.slice(5, 7)}`;
-        top.append(titleSpan, dateSpan);
-
-        const body = document.createElement('div');
-        body.className = 'reminder-text';
-        body.textContent = task.text;
-
-        const actions = document.createElement('div');
-        actions.className = 'reminder-actions';
-
-        const doneBtn = document.createElement('button');
-        doneBtn.type = 'button';
-        doneBtn.className = 'btn btn-primary btn-sm';
-        doneBtn.textContent = '✓ Đã xong';
-        doneBtn.addEventListener('click', () => {
-          const cur = (state.doc.tasks[dateKey] || []).find((t) => t.id === task.id);
-          if (cur && !cur.done) toggleTask(dateKey, task.id);
-          card.remove();
-          renderAll();
-        });
-
-        const dismissBtn = document.createElement('button');
-        dismissBtn.type = 'button';
-        dismissBtn.className = 'btn btn-sm';
-        dismissBtn.textContent = 'Đóng';
-        dismissBtn.addEventListener('click', () => card.remove());
-
-        actions.append(doneBtn, dismissBtn);
-        card.append(top, body, actions);
-        el.reminderStack.appendChild(card);
-      }
-
-      function checkDueReminders(nowDate = new Date(), withSound = true) {
-        const todayKey = toKey(nowDate);
-        const nowHHMM = `${pad2(nowDate.getHours())}:${pad2(nowDate.getMinutes())}`;
-        const list = Object.hasOwn(state.doc.tasks, todayKey) ? state.doc.tasks[todayKey] : [];
-        if (list.length === 0) return 0;
-
-        const notified = loadNotifiedMap(todayKey);
-        let fired = 0;
-
-        for (const task of list) {
-          if (task.done || !task.time || task.time > nowHHMM) continue;
-          const nKey = `${todayKey}:${task.id}:${task.time}`;
-          if (Object.hasOwn(notified, nKey)) continue;
-          notified[nKey] = true;
-          fired += 1;
-          showReminderToast(todayKey, task);
-          if ('Notification' in window && Notification.permission === 'granted') {
-            try {
-              new Notification(`⏰ Đến giờ làm · ${task.time}`, { body: task.text });
-            } catch (_) {}
-          }
-        }
-
-        if (fired > 0) {
-          saveNotifiedMap(notified);
-          if (withSound) playReminderChime();
-        }
-        return fired;
       }
 
       /* ================= CELEBRATION FX ENGINE (4 PUNK-MANGA 60FPS FINISHERS) ================= */
@@ -3596,6 +3443,12 @@
           group.append(label, cells);
           el.heatmapMonths.appendChild(group);
         }
+
+        // On mobile horizontal carousel, gently align active month card horizontally without jumping vertical scroll
+        const activeCard = el.heatmapMonths.querySelector('.hm-month-group.active-month');
+        if (activeCard && el.heatmapMonths.scrollWidth > el.heatmapMonths.clientWidth + 4) {
+          el.heatmapMonths.scrollLeft = Math.max(0, activeCard.offsetLeft - 8);
+        }
       }
 
       function renderCalendar() {
@@ -3775,12 +3628,9 @@
           emptyTask.textContent = 'Chưa có ghi chú/việc cần làm trong ngày này.';
           el.taskDetailList.appendChild(emptyTask);
         } else {
-          const now = new Date();
-          const nowHHMM = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
           for (const task of dayTasks) {
-            const isDueNow = key === state.todayKey && !task.done && Boolean(task.time) && task.time <= nowHHMM;
             const item = document.createElement('div');
-            item.className = `task-detail-item${task.done ? ' done' : ''}${isDueNow ? ' is-due' : ''}`;
+            item.className = `task-detail-item${task.done ? ' done' : ''}`;
             item.dataset.color = task.color;
 
             const toggleBtn = document.createElement('button');
@@ -3797,7 +3647,7 @@
             if (task.time) {
               const tBadge = document.createElement('span');
               tBadge.className = 'task-time-badge';
-              tBadge.textContent = `⏰ ${task.time}`;
+              tBadge.textContent = task.time;
               item.appendChild(tBadge);
             }
 
@@ -3884,7 +3734,6 @@
       function renderAll() {
         const stats = computeStats(state.doc.entries, state.todayKey);
         renderStorageUI();
-        renderNotifyButton();
         renderHeroAndStats(stats);
         renderHeatmap();
         renderCalendar();
@@ -3893,19 +3742,6 @@
 
       /* ================= EVENT HANDLERS ================= */
       el.alertCloseBtn.addEventListener('click', hideAlert);
-
-      el.notifyPermBtn.addEventListener('click', async () => {
-        if (!('Notification' in window)) return;
-        try {
-          const res = await Notification.requestPermission();
-          renderNotifyButton();
-          if (res === 'granted') {
-            showAlert('Đã bật thông báo nhắc việc trên trình duyệt!');
-          } else if (res === 'denied') {
-            showAlert('Trình duyệt đang chặn thông báo — ứng dụng vẫn sẽ hiện bảng nhắc ngay trong trang khi tới giờ.');
-          }
-        } catch (_) {}
-      });
 
       el.heroForm.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -3953,7 +3789,6 @@
           el.taskTextInput.value = '';
           el.taskTimeInput.value = '';
           renderAll();
-          checkDueReminders(new Date(), true);
         }
       });
 
@@ -4137,7 +3972,6 @@
           const backupDoc = state.doc;
           const backupToday = state.todayKey;
           const backupYm = state.activeYm;
-          const backupNotified = localStorage.getItem(NOTIFIED_KEY);
           state.doc = makeEmptyDoc();
           state.todayKey = '2026-12-07';
           state.activeYm = '2026-12';
@@ -4152,54 +3986,38 @@
           assert(el.calGrid.querySelectorAll('.cal-task-pill.done').length === 1, 'Calendar must render toggled task pill');
           assert(el.calGrid.querySelectorAll('.cal-task-time').length === 2, 'Calendar must render time badges');
 
-          // 7. Due-time reminder engine + deduplication
-          localStorage.removeItem(NOTIFIED_KEY);
-          el.reminderStack.textContent = '';
-          const dueTask = addTask('2026-12-07', 'Kiểm tra tiến độ', 'lime', '09:30');
-          const futureTask = addTask('2026-12-07', 'Họp chiều', 'sky', '18:00');
-          const doneTask = addTask('2026-12-07', 'Đã hoàn thành', 'amber', '08:00');
-          toggleTask('2026-12-07', doneTask.id);
-          const testNow = new Date(2026, 11, 7, 9, 35, 0);
-          const fired1 = checkDueReminders(testNow, false);
-          const fired2 = checkDueReminders(testNow, false);
-          assert(fired1 === 1 && fired2 === 0, `Expected 1 reminder then 0 deduped, got ${fired1}/${fired2}`);
-          assert(el.reminderStack.querySelectorAll('.reminder-card').length === 1, 'Reminder stack must display 1 card');
-          assert(Boolean(dueTask && futureTask), 'Reminder fixture created');
-
-          // 8. XSS safety across check-in note, calendar pills, month log, and reminder card
+          // 7. XSS safety across check-in note, calendar pills, and month log
           const xss = '<img src=x onerror=alert(1)>';
           state.doc.entries['2026-12-07'] = { at: '10:00', note: xss, updatedAt: 1 };
           addTask('2026-12-07', xss, 'crimson', '09:00');
           renderAll();
-          checkDueReminders(testNow, false);
           assert(
             el.calGrid.querySelectorAll('img').length === 0 &&
-            el.monthLogList.querySelectorAll('img').length === 0 &&
-            el.reminderStack.querySelectorAll('img').length === 0,
+            el.monthLogList.querySelectorAll('img').length === 0,
             'XSS img element injected'
           );
           assert(
             el.calGrid.textContent.includes(xss) &&
-            el.monthLogList.textContent.includes(xss) &&
-            el.reminderStack.textContent.includes(xss),
+            el.monthLogList.textContent.includes(xss),
             'Literal XSS text preserved'
           );
-          el.reminderStack.textContent = '';
 
-          // 9. UI cleanup verification (removed buttons & zero placeholder suggestions)
+          // 8. UI cleanup verification (removed buttons, removed reminders, zero placeholders)
           assert(document.getElementById('exportBtn') === null, 'exportBtn must be removed');
           assert(document.getElementById('importBtn') === null, 'importBtn must be removed');
           assert(document.getElementById('fxPreviewBtn') === null, 'fxPreviewBtn must be removed');
+          assert(document.getElementById('notifyPermBtn') === null, 'notifyPermBtn must be removed');
+          assert(document.getElementById('reminderStack') === null, 'reminderStack must be removed');
           assert(el.heroNoteInput.placeholder === '' && el.inspectorNoteInput.placeholder === '' && el.taskTextInput.placeholder === '', 'Note/task placeholders must be empty');
 
-          // 10. Firebase config & docsContentEqual
+          // 9. Firebase config & docsContentEqual
           assert(DEFAULT_FIREBASE_CONFIG.projectId === 'dang-7e8e7', 'Firebase projectId must be dang-7e8e7');
           assert(DEFAULT_FIREBASE_CONFIG.apiKey === 'AIzaSyBt9hAKxr9z8bnrAEI0aduvDohG26EwxJQ', 'Firebase apiKey mismatch');
           assert(DEFAULT_FIREBASE_CONFIG.authDomain === 'dang-7e8e7.firebaseapp.com', 'Firebase authDomain mismatch');
           assert(!docsContentEqual(merged, remoteDoc) || Object.keys(localDoc.entries).length === 0, 'Merged diff helper check');
           assert(docsContentEqual(merged, merged), 'Identical docs must compare equal');
 
-          // 11. All 4 FX celebration modes execute cleanly
+          // 10. All 4 Punk FX celebration modes execute cleanly
           for (let m = 0; m < 4; m += 1) {
             triggerCheckInFX(1, 1, false, m);
             assert(el.fxStage.classList.contains('active'), `FX mode ${m} must activate`);
@@ -4213,14 +4031,12 @@
           state.doc = backupDoc;
           state.todayKey = backupToday;
           state.activeYm = backupYm;
-          if (backupNotified !== null) localStorage.setItem(NOTIFIED_KEY, backupNotified);
-          else localStorage.removeItem(NOTIFIED_KEY);
           writeToStorageKey(getStorageKeyForUid(state.activeUid), state.doc);
           renderAll();
 
           document.title = 'SELFTEST:PASS';
           el.selfTestResult.style.display = 'block';
-          el.selfTestResult.textContent = 'SELFTEST:PASS — 11/11 assertions passed.';
+          el.selfTestResult.textContent = 'SELFTEST:PASS — 10/10 assertions passed.';
         } catch (err) {
           document.title = `SELFTEST:FAIL:${err.message}`;
           el.selfTestResult.style.display = 'block';
@@ -4248,17 +4064,14 @@
         window.addEventListener('DOMContentLoaded', initFirebase);
         window.addEventListener('load', initFirebase);
         if (document.readyState !== 'loading') initFirebase();
-        checkDueReminders(new Date(), false);
-        setInterval(() => {
-          const freshToday = toKey(new Date());
-          if (freshToday !== state.todayKey) {
-            state.todayKey = freshToday;
-            renderAll();
-          }
-          checkDueReminders(new Date(), true);
-        }, 15000);
         document.addEventListener('visibilitychange', () => {
-          if (!document.hidden) checkDueReminders(new Date(), true);
+          if (!document.hidden) {
+            const freshToday = toKey(new Date());
+            if (freshToday !== state.todayKey) {
+              state.todayKey = freshToday;
+              renderAll();
+            }
+          }
         });
       }
     })();
