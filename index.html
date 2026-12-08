@@ -30,16 +30,24 @@
       --paper-bg: #ebe9e2;
       --paper-top: #f3f1eb;
       --paper-bottom: #e7e4dc;
+      --paper-dot: rgba(11, 11, 12, 0.085);
       --card-bg: #ffffff;
+      --surface-input: #ffffff;
       --ink: #0b0b0c;
       --ink-body: #18181b;
       --muted: #52525b;
       --neutral: #f4f4f5;
+      --border-soft: rgba(11, 11, 12, 0.22);
       --crimson: #d11936;
       --crimson-bright: #e11d48;
+      --crimson-soft: #fff1f2;
       --green: #15803d;
       --green-bright: #22c55e;
+      --green-soft: #f0fdf4;
+      --freeze: #0284c7;
+      --freeze-soft: #e0f2fe;
 
+      --tag-ink: #0b0b0c;
       --tag-lime: #b5e066;
       --tag-amber: #fcd34d;
       --tag-crimson: #fca5a5;
@@ -50,6 +58,34 @@
       --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
       --font-hanzi: 'Noto Serif SC', 'Songti SC', serif;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper-bg: #0c0c0f;
+      --paper-top: #111116;
+      --paper-bottom: #09090c;
+      --paper-dot: rgba(244, 244, 245, 0.07);
+      --card-bg: #17171c;
+      --surface-input: #101014;
+      --ink: #f4f4f5;
+      --ink-body: #e4e4e7;
+      --muted: #a1a1aa;
+      --neutral: #22222a;
+      --border-soft: rgba(244, 244, 245, 0.24);
+      --crimson: #f43f5e;
+      --crimson-bright: #fb7185;
+      --crimson-soft: #2b1219;
+      --green: #16a34a;
+      --green-bright: #22c55e;
+      --green-soft: #0e2418;
+      --freeze: #38bdf8;
+      --freeze-soft: #0c2638;
+
+      --tag-lime: #a3e635;
+      --tag-amber: #fbbf24;
+      --tag-crimson: #fda4af;
+      --tag-sky: #7dd3fc;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,11 +103,11 @@
     body {
       background-color: var(--paper-bg);
       background-image:
-        radial-gradient(rgba(11, 11, 12, 0.085) 1px, transparent 1px),
+        radial-gradient(var(--paper-dot) 1px, transparent 1px),
         linear-gradient(180deg, var(--paper-top) 0%, var(--paper-bottom) 100%);
       background-size: 9px 9px, 100% 100%;
       background-attachment: fixed;
-      border-top: 6px solid var(--ink);
+      border-top: 6px solid var(--crimson);
       padding: calc(16px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom));
     }
 
@@ -168,6 +204,137 @@
     .sync-dot.online { background: var(--green-bright); }
     .sync-dot.warn { background: var(--crimson-bright); }
 
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+      background: var(--card-bg);
+      color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, color 0.12s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+      background: var(--neutral);
+    }
+
+    .icon-btn.active {
+      background: var(--crimson);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .icon-btn:focus-visible {
+      outline: 2.5px solid var(--crimson);
+      outline-offset: 2px;
+    }
+
+    /* ================= FOCUS BAR & FOCUS MODE ================= */
+    .focus-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      background: #0b0b0c;
+      color: #ffffff;
+      border: 2.5px solid var(--crimson);
+      border-radius: 4px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .focus-bar.visible { display: flex; }
+
+    .focus-bar-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 200px;
+    }
+
+    .focus-bar-tag {
+      padding: 2px 6px;
+      background: var(--crimson);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .focus-bar-task {
+      font-size: 0.88rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .focus-bar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .focus-clock {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #facc15;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .focus-chip {
+      min-height: 28px;
+      padding: 2px 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 2px;
+      background: #18181b;
+      color: #f4f4f5;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .focus-chip.active, .focus-chip:hover {
+      background: #ffffff;
+      color: #0b0b0c;
+      border-color: #ffffff;
+    }
+
+    .focus-chip.done {
+      background: var(--green);
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    .app-shell.focus-mode #heatmapPanel,
+    .app-shell.focus-mode #analyticsDrawer,
+    .app-shell.focus-mode #calendarPanel,
+    .app-shell.focus-mode #monthLogPanel {
+      display: none !important;
+    }
+
+    .app-shell.focus-mode .bottom-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     /* ================= BUTTONS & INPUTS ================= */
     .btn {
       display: inline-flex;
@@ -209,7 +376,7 @@
 
     .btn-primary {
       background: var(--ink);
-      color: #ffffff;
+      color: var(--card-bg);
       box-shadow: 3px 3px 0 var(--crimson);
     }
 
@@ -220,14 +387,16 @@
     }
 
     .btn-danger {
-      background: #fff1f2;
+      background: var(--crimson-soft);
       color: var(--crimson);
       border-color: var(--crimson);
     }
 
-    .btn-danger:hover:not(:disabled) {
-      background: var(--crimson);
-      color: #ffffff;
+    .btn-danger:hover:not(:disabled),
+    .confirm-arm {
+      background: #dc2626 !important;
+      color: #ffffff !important;
+      border-color: #ffffff !important;
     }
 
     .btn-sm {
@@ -243,7 +412,7 @@
       font-family: var(--font-body);
       font-size: 0.9rem;
       color: var(--ink);
-      background: #ffffff;
+      background: var(--surface-input);
       border: 2px solid var(--ink);
       border-radius: 3px;
       outline: none;
@@ -273,7 +442,7 @@
       gap: 12px;
       padding: 10px 14px;
       margin-bottom: 18px;
-      background: #fff1f2;
+      background: var(--crimson-soft);
       border: 2.5px solid var(--ink);
       border-left: 6px solid var(--crimson);
       border-radius: 4px;
@@ -332,10 +501,11 @@
       min-width: 0;
       max-width: 100%;
       position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       background:
         radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
         linear-gradient(180deg, #111114 0%, #09090b 100%);
@@ -345,6 +515,146 @@
       border-radius: 4px;
       box-shadow: 6px 6px 0 var(--crimson);
       padding: 18px 18px 20px;
+      transition: transform 0.18s ease;
+    }
+
+    .cp-foil {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.13), rgba(225, 29, 72, 0.06) 40%, transparent 72%);
+      transition: opacity 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .centerpiece:hover .cp-foil { opacity: 1; }
+    }
+
+    .cp-stamp-mark {
+      display: none;
+      position: absolute;
+      right: 118px;
+      top: 14px;
+      padding: 2px 8px;
+      border: 2px solid #22c55e;
+      border-radius: 2px;
+      color: #22c55e;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      transform: rotate(-9deg);
+      background: rgba(11, 11, 12, 0.85);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .centerpiece.checked .cp-stamp-mark { display: inline-block; }
+
+    .cp-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .cp-pills-row .cp-day-pill { margin-top: 0; }
+
+    .cp-rank-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: #ff1744;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+      border-radius: 2px;
+    }
+
+    .cp-motto-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--crimson-bright);
+      border-radius: 2px;
+      font-size: 0.8rem;
+      color: #e4e4e7;
+    }
+
+    .cp-motto-text {
+      flex: 1;
+      min-width: 0;
+      font-style: italic;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cp-motto-btn {
+      padding: 1px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 2px;
+      background: transparent;
+      color: #d4d4d8;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .cp-motto-btn:hover { background: #ffffff; color: #0b0b0c; }
+
+    .cp-motto-edit {
+      position: relative;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .mood-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .mood-chip {
+      padding: 3px 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e4e4e7;
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+
+    .mood-chip:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .mood-chip.active {
+      background: #ffffff;
+      color: #0b0b0c;
+      border-color: var(--crimson-bright);
+      font-weight: 700;
+    }
+
+    .mood-picker-light .mood-chip {
+      border-color: var(--border-soft);
+      background: var(--neutral);
+      color: var(--ink);
+    }
+
+    .mood-picker-light .mood-chip.active {
+      background: var(--ink);
+      color: var(--card-bg);
+      border-color: var(--crimson);
     }
 
     .centerpiece::before {
@@ -632,12 +942,12 @@
 
     .month-tab:hover {
       transform: translate(-1px, -1px);
-      background: #ffffff;
+      background: var(--card-bg);
     }
 
     .month-tab.active {
       background: var(--ink);
-      color: #ffffff;
+      color: var(--card-bg);
       box-shadow: 2px 2px 0 var(--crimson);
     }
 
@@ -670,13 +980,13 @@
       gap: 5px;
       padding: 8px 6px;
       background: var(--neutral);
-      border: 1.5px solid rgba(11, 11, 12, 0.22);
+      border: 1.5px solid var(--border-soft);
       border-radius: 3px;
     }
 
     .hm-month-group.active-month {
       border-color: var(--ink);
-      background: #ffffff;
+      background: var(--card-bg);
       box-shadow: 3px 3px 0 var(--ink);
     }
 
@@ -700,21 +1010,286 @@
       width: 12px;
       height: 12px;
       border-radius: 2px;
-      border: 1px solid rgba(11, 11, 12, 0.35);
-      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-input);
       cursor: pointer;
       padding: 0;
     }
 
     .hm-cell.checked { background: #16a34a; border-color: #15803d; }
     .hm-cell.checked.has-note { background: #d11936; border-color: #9f1239; }
+    .hm-cell.frozen { background: var(--freeze); border-color: #0369a1; }
     .hm-cell.missed {
-      background: repeating-linear-gradient(-45deg, #f4f4f5, #f4f4f5 2px, #d4d4d8 2px, #d4d4d8 4px);
+      background: repeating-linear-gradient(-45deg, var(--neutral), var(--neutral) 2px, var(--border-soft) 2px, var(--border-soft) 4px);
     }
-    .hm-cell.future { background: #ffffff; opacity: 0.62; }
-    .hm-cell.has-tasks:not(.checked) { box-shadow: inset 0 -3px 0 #16a34a; }
+    .hm-cell.future { background: var(--surface-input); opacity: 0.62; }
+    .hm-cell.has-tasks:not(.checked):not(.frozen) { box-shadow: inset 0 -3px 0 #16a34a; }
     .hm-cell.is-today { border: 2px solid #ff1744; opacity: 1; }
     .hm-cell.is-selected { box-shadow: 0 0 0 2px #ff1744; }
+
+    .seg-switch {
+      display: inline-flex;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--neutral);
+    }
+
+    .seg-btn {
+      padding: 4px 9px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--ink);
+      color: var(--card-bg);
+    }
+
+    .heatmap-weeks-wrap {
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .heatmap-weeks {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .hm-week-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hm-week-label {
+      height: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      line-height: 14px;
+    }
+
+    .hm-week-cells {
+      display: grid;
+      grid-template-rows: repeat(7, 13px);
+      gap: 3px;
+    }
+
+    .hm-week-cells .hm-cell {
+      width: 13px;
+      height: 13px;
+    }
+
+    .hm-cell-pad {
+      width: 13px;
+      height: 13px;
+      visibility: hidden;
+    }
+
+    /* ================= ANALYTICS & MILESTONE DRAWER ================= */
+    .analytics-drawer {
+      margin-bottom: 20px;
+      padding: 12px 16px;
+    }
+
+    .analytics-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .analytics-summary::-webkit-details-marker { display: none; }
+
+    .analytics-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      background: var(--neutral);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .drawer-pill.freeze {
+      background: var(--freeze-soft);
+      border-color: var(--freeze);
+      color: var(--freeze);
+    }
+
+    .analytics-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 2px dashed var(--border-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .milestone-badge {
+      padding: 8px 6px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 3px;
+      background: var(--neutral);
+      color: var(--muted);
+      text-align: center;
+      opacity: 0.62;
+    }
+
+    .milestone-badge.unlocked {
+      opacity: 1;
+      border-color: var(--ink);
+      background: var(--card-bg);
+      color: var(--ink);
+      box-shadow: 2px 2px 0 var(--crimson);
+    }
+
+    .milestone-days {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--crimson);
+    }
+
+    .milestone-name {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      margin-top: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      background: var(--neutral);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--crimson);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .weekday-chart {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      align-items: end;
+      height: 106px;
+      padding: 8px 6px 4px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 3px;
+      background: var(--neutral);
+      margin-bottom: 8px;
+    }
+
+    .wd-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      height: 100%;
+    }
+
+    .wd-pct {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .wd-bar-wrap {
+      width: 100%;
+      max-width: 24px;
+      height: 54px;
+      display: flex;
+      align-items: flex-end;
+      background: var(--surface-input);
+      border: 1px solid var(--border-soft);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .wd-bar {
+      width: 100%;
+      background: var(--ink);
+      min-height: 2px;
+    }
+
+    .wd-bar.best { background: var(--green); }
+    .wd-bar.weak { background: var(--crimson); }
+
+    .wd-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .month-goal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 3px;
+      background: var(--neutral);
+      font-size: 0.78rem;
+    }
+
+    .month-goal-bar .progress-track {
+      flex: 1 1 90px;
+      height: 7px;
+    }
+
+    .month-goal-edit {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
 
     .hm-legend {
       display: flex;
@@ -771,7 +1346,7 @@
       gap: 4px;
       padding: 5px;
       font-family: var(--font-body);
-      background: #ffffff;
+      background: var(--surface-input);
       color: var(--ink);
       border: 2px solid var(--ink);
       border-radius: 4px;
@@ -794,25 +1369,32 @@
 
     .cal-day.out-range {
       background: var(--neutral);
-      border-color: rgba(11, 11, 12, 0.2);
-      color: #a1a1aa;
+      border-color: var(--border-soft);
+      color: var(--muted);
+      opacity: 0.5;
       cursor: not-allowed;
     }
 
     .cal-day.missed {
-      background: repeating-linear-gradient(-45deg, #ffffff, #ffffff 6px, #f1f1f3 6px, #f1f1f3 10px);
+      background: repeating-linear-gradient(-45deg, var(--surface-input), var(--surface-input) 6px, var(--neutral) 6px, var(--neutral) 10px);
     }
 
     .cal-day.future {
-      background: #fafafa;
+      background: var(--neutral);
       border-style: dashed;
       color: var(--muted);
     }
 
     .cal-day.checked {
-      background: #f0fdf4;
+      background: var(--green-soft);
       border-color: var(--ink);
       box-shadow: inset 0 3px 0 var(--green-bright);
+    }
+
+    .cal-day.frozen {
+      background: var(--freeze-soft);
+      border-color: var(--freeze);
+      box-shadow: inset 0 3px 0 var(--freeze);
     }
 
     .cal-day.is-today {
@@ -860,6 +1442,11 @@
       line-height: 1.2;
     }
 
+    .cal-check-badge.freeze {
+      background: var(--freeze);
+      color: #ffffff;
+    }
+
     .cal-note-dot {
       width: 6px;
       height: 6px;
@@ -885,7 +1472,7 @@
       border: 1px solid rgba(11, 11, 12, 0.35);
       border-radius: 4px;
       background: var(--tag-lime);
-      color: var(--ink);
+      color: var(--tag-ink);
       font-family: var(--font-body);
       font-size: 0.69rem;
       font-weight: 600;
@@ -908,7 +1495,7 @@
       width: 11px;
       height: 11px;
       border-radius: 50%;
-      border: 1.5px solid var(--ink);
+      border: 1.5px solid var(--tag-ink);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -916,10 +1503,11 @@
       font-weight: 700;
       flex-shrink: 0;
       background: rgba(255, 255, 255, 0.55);
+      color: var(--tag-ink);
     }
 
     .cal-task-pill.done .cal-task-circle {
-      background: var(--ink);
+      background: var(--tag-ink);
       color: #ffffff;
     }
 
@@ -960,7 +1548,18 @@
     }
 
     .day-badge.done { background: var(--green); color: #ffffff; }
-    .day-badge.locked { background: #fef2f2; color: var(--crimson); }
+    .day-badge.frozen { background: var(--freeze); color: #ffffff; border-color: var(--ink); }
+    .day-badge.locked { background: var(--crimson-soft); color: var(--crimson); }
+
+    .inspector-flash {
+      animation: inspectorPulse 0.65s ease;
+    }
+
+    @keyframes inspectorPulse {
+      0% { box-shadow: 5px 5px 0 var(--ink); }
+      40% { box-shadow: 0 0 0 4px var(--crimson), 5px 5px 0 var(--ink); }
+      100% { box-shadow: 5px 5px 0 var(--ink); }
+    }
 
     .inspector-form {
       display: flex;
@@ -968,7 +1567,7 @@
       gap: 9px;
       margin-bottom: 14px;
       padding-bottom: 14px;
-      border-bottom: 2px dashed rgba(11, 11, 12, 0.25);
+      border-bottom: 2px dashed var(--border-soft);
     }
 
     .inspector-actions {
@@ -999,11 +1598,69 @@
     }
 
     .task-add-row .task-time-input {
-      flex: 0 0 112px;
-      width: 112px;
+      flex: 0 0 104px;
+      width: 104px;
       font-family: var(--font-mono);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       padding: 8px 6px;
+    }
+
+    .task-add-row .task-repeat-select {
+      flex: 0 0 92px;
+      width: 92px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 8px 5px;
+    }
+
+    .rollover-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      background: var(--crimson-soft);
+      border: 1.5px solid var(--crimson);
+      border-radius: 3px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .template-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+
+    .template-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: var(--neutral);
+      color: var(--ink);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .template-chip:hover { background: var(--card-bg); }
+
+    .template-chip-del {
+      border: 0;
+      background: transparent;
+      color: var(--crimson);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
     }
 
     .cal-task-time {
@@ -1013,7 +1670,7 @@
       padding: 0 3px;
       border-radius: 2px;
       background: rgba(11, 11, 12, 0.14);
-      color: var(--ink);
+      color: var(--tag-ink);
       flex-shrink: 0;
     }
 
@@ -1023,9 +1680,9 @@
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 2px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1.5px solid var(--ink);
-      color: var(--ink);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1.5px solid var(--tag-ink);
+      color: var(--tag-ink);
       flex-shrink: 0;
     }
 
@@ -1077,28 +1734,30 @@
 
     .task-detail-item {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 6px 8px;
-      border: 1.5px solid var(--ink);
+      border: 1.5px solid var(--tag-ink);
       border-radius: 4px;
       background: var(--tag-lime);
+      color: var(--tag-ink);
     }
 
     .task-detail-item[data-color="amber"] { background: var(--tag-amber); }
     .task-detail-item[data-color="crimson"] { background: var(--tag-crimson); }
     .task-detail-item[data-color="sky"] { background: var(--tag-sky); }
 
-    .task-detail-item.done { opacity: 0.65; }
+    .task-detail-item.done { opacity: 0.68; }
     .task-detail-item.done .task-detail-text { text-decoration: line-through; }
 
     .task-toggle-btn {
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      border: 2px solid var(--ink);
-      background: rgba(255, 255, 255, 0.75);
-      color: var(--ink);
+      border: 2px solid var(--tag-ink);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--tag-ink);
       font-weight: 700;
       font-size: 0.75rem;
       cursor: pointer;
@@ -1109,37 +1768,183 @@
     }
 
     .task-detail-item.done .task-toggle-btn {
-      background: var(--ink);
+      background: var(--tag-ink);
       color: #ffffff;
     }
 
     .task-detail-text {
+      flex: 1 1 110px;
+      min-width: 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--tag-ink);
+      word-break: break-word;
+    }
+
+    .task-item-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .task-mini-btn {
+      width: 25px;
+      height: 25px;
+      border: 1.5px solid var(--tag-ink);
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--tag-ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .task-mini-btn:hover { background: var(--tag-ink); color: #ffffff; }
+    .task-mini-btn.del:hover { background: #dc2626; color: #ffffff; border-color: #dc2626; }
+
+    .task-inline-panel {
+      flex: 1 0 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 7px;
+      margin-top: 2px;
+      border: 1.5px solid var(--tag-ink);
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--tag-ink);
+    }
+
+    .task-inline-panel .input-ctrl {
+      background: #ffffff;
+      color: #0b0b0c;
+      border-color: #0b0b0c;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+    }
+
+    .sub-tabs {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .sub-tab {
+      padding: 4px 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      background: var(--neutral);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+
+    .sub-tab.active {
+      background: var(--ink);
+      color: var(--card-bg);
+      box-shadow: 2px 2px 0 var(--crimson);
+    }
+
+    .log-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .filter-chip {
+      padding: 3px 8px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      background: var(--neutral);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--ink);
+      color: var(--card-bg);
+      border-color: var(--ink);
+    }
+
+    .log-search-input {
+      flex: 1 1 130px;
+      min-width: 0;
+      padding: 5px 8px;
+      font-size: 0.8rem;
+    }
+
+    .log-task-preview {
+      margin-top: 3px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .upcoming-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--neutral);
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .upcoming-item:hover { background: var(--card-bg); box-shadow: 2px 2px 0 var(--ink); }
+
+    .upcoming-left {
+      min-width: 0;
       flex: 1;
+    }
+
+    .upcoming-title {
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--ink);
       word-break: break-word;
     }
 
-    .task-del-btn {
-      width: 26px;
-      height: 26px;
-      border: 1.5px solid var(--ink);
-      border-radius: 3px;
-      background: #ffffff;
-      color: var(--ink);
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
+    .upcoming-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
-    .task-del-btn:hover { background: var(--crimson); color: #ffffff; }
+    .upcoming-badge {
+      padding: 2px 7px;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      background: var(--card-bg);
+      color: var(--crimson);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
 
     .log-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 260px;
+      max-height: 290px;
       overflow-y: auto;
     }
 
@@ -1154,7 +1959,7 @@
       cursor: pointer;
     }
 
-    .log-item:hover { background: #ffffff; box-shadow: 2px 2px 0 var(--ink); }
+    .log-item:hover { background: var(--card-bg); box-shadow: 2px 2px 0 var(--ink); }
 
     .log-item-top {
       display: flex;
@@ -1186,10 +1991,11 @@
 
     .modal-box {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
-      background: #ffffff;
+      background: var(--card-bg);
+      color: var(--ink);
       border: 3px solid var(--ink);
       border-radius: 4px;
       box-shadow: 7px 7px 0 var(--crimson);
@@ -1200,7 +2006,7 @@
       padding: 12px;
       border: 2px solid var(--ink);
       border-radius: 3px;
-      background: #f0fdf4;
+      background: var(--green-soft);
       margin-bottom: 12px;
     }
 
@@ -1208,10 +2014,35 @@
       display: none;
       padding: 10px 12px;
       margin-top: 10px;
-      background: #fff1f2;
+      background: var(--crimson-soft);
       border: 2px solid var(--crimson);
       border-radius: 3px;
       font-size: 0.82rem;
+    }
+
+    .modal-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--border-soft);
+    }
+
+    .poster-preview-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 8px;
+      background: var(--neutral);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 3px;
+      margin-bottom: 12px;
+    }
+
+    .poster-canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 60vh;
+      width: auto;
+      height: auto;
+      border: 2px solid var(--ink);
     }
 
     .form-group { margin-bottom: 10px; }
@@ -1409,7 +2240,8 @@
       font-size: 0.82rem;
       font-weight: 700;
       border: 2px solid var(--ink);
-      background: #ffffff;
+      background: var(--card-bg);
+      color: var(--ink);
     }
 
     @media (max-width: 1060px) {
@@ -1419,7 +2251,7 @@
     }
 
     @media (max-width: 920px) {
-      .top-grid, .bottom-grid { grid-template-columns: minmax(0, 1fr); }
+      .top-grid, .bottom-grid, .analytics-body { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 780px) {
@@ -1464,6 +2296,14 @@
     }
 
     @media (max-width: 640px) {
+      .cp-stamp-mark {
+        position: static;
+        transform: rotate(-4deg);
+        align-self: flex-start;
+        margin-top: -2px;
+        font-size: 0.62rem;
+      }
+
       /* Compact 2x2 stat cards with zero label/number overlap */
       .stats-grid { gap: 10px; }
       .stat-card { padding: 11px 12px; }
@@ -1496,7 +2336,10 @@
       .cp-kicker { letter-spacing: 0.06em; }
       .btn-stamp { min-width: 0; flex-basis: 100%; }
       .task-add-row .task-text-input { flex: 1 1 100%; }
-      .task-add-row .task-time-input { flex: 1 1 110px; width: auto; }
+      .task-add-row .task-time-input { flex: 1 1 104px; width: auto; }
+      .task-add-row .task-repeat-select { flex: 1 1 88px; width: auto; }
+      .weekday-chart { gap: 4px; }
+      .milestone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 350px) {
@@ -1516,12 +2359,32 @@
         <div class="masthead-tag">ĐIỂM DANH · 07/12/2026 — 31/12/2027</div>
       </div>
       <div class="masthead-actions">
-        <button type="button" class="sync-pill" id="syncOpenBtn" title="Mở đồng bộ đám mây Firebase & dữ liệu cục bộ">
+        <button type="button" class="icon-btn" id="soundToggleBtn" title="Bật/tắt âm thanh hiệu ứng" aria-label="Bật hoặc tắt âm thanh" aria-pressed="true">🔊</button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Chuyển chế độ Sáng / Dark Punk" aria-label="Chuyển chế độ giao diện" aria-pressed="false">☀</button>
+        <button type="button" class="icon-btn" id="focusToggleBtn" title="Chế độ Tập trung (phím F)" aria-label="Chế độ Tập trung" aria-pressed="false">◎</button>
+        <button type="button" class="icon-btn" id="posterOpenBtn" title="Xuất ảnh Poster tổng kết PNG" aria-label="Xuất ảnh Poster">🎫</button>
+        <button type="button" class="sync-pill" id="syncOpenBtn" title="Mở đồng bộ đám mây Firebase & cài đặt">
           <span class="sync-dot" id="storageDot"></span>
           <span id="storagePillText">Lưu cục bộ · Đám mây</span>
         </button>
       </div>
     </header>
+
+    <div class="focus-bar" id="focusTimerBar" role="region" aria-label="Bộ đếm tập trung">
+      <div class="focus-bar-info">
+        <span class="focus-bar-tag">TẬP TRUNG</span>
+        <span class="focus-bar-task" id="ftTaskName">—</span>
+      </div>
+      <div class="focus-bar-controls">
+        <span class="focus-clock" id="ftClock">25:00</span>
+        <button type="button" class="focus-chip" data-ft-min="15">15p</button>
+        <button type="button" class="focus-chip active" data-ft-min="25">25p</button>
+        <button type="button" class="focus-chip" data-ft-min="45">45p</button>
+        <button type="button" class="focus-chip" id="ftPauseBtn">Tạm dừng</button>
+        <button type="button" class="focus-chip done" id="ftDoneBtn">✓ Xong việc</button>
+        <button type="button" class="focus-chip" id="ftCloseBtn" aria-label="Đóng đồng hồ">×</button>
+      </div>
+    </div>
 
     <div class="alert-banner" id="alertBanner" role="alert">
       <span id="alertText"></span>
@@ -1530,11 +2393,16 @@
 
     <section class="top-grid" aria-label="Tổng quan điểm danh">
       <article class="centerpiece" id="heroTicket">
+        <div class="cp-foil" aria-hidden="true"></div>
+        <div class="cp-stamp-mark" aria-hidden="true">CHECKED ✓</div>
         <div class="cp-top">
           <div>
             <div class="cp-kicker">THẺ ĐIỂM DANH HÔM NAY</div>
             <div class="cp-date" id="heroDateText">—</div>
-            <span class="cp-day-pill" id="heroCampaignDay">—</span>
+            <div class="cp-pills-row">
+              <span class="cp-day-pill" id="heroCampaignDay">—</span>
+              <span class="cp-rank-pill" id="heroRankPill">NEWCOMER</span>
+            </div>
           </div>
           <div class="cp-ring-wrap" aria-label="Tỷ lệ điểm danh cả kỳ">
             <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -1548,7 +2416,23 @@
           </div>
         </div>
 
+        <div class="cp-motto-row" id="heroMottoRow">
+          <span class="cp-motto-text" id="heroMottoText">NO SKIP · KEEP THE CHAIN ALIVE</span>
+          <button type="button" class="cp-motto-btn" id="heroMottoEditBtn" title="Sửa khẩu hiệu cá nhân" aria-label="Sửa khẩu hiệu">✎</button>
+        </div>
+        <div class="cp-motto-edit" id="heroMottoEditBox" hidden>
+          <input type="text" class="cp-note-input" id="heroMottoInput" maxlength="60" aria-label="Nhập khẩu hiệu cá nhân" style="padding:6px 9px;font-size:0.8rem;" />
+          <button type="button" class="focus-chip done" id="heroMottoSaveBtn">Lưu</button>
+          <button type="button" class="focus-chip" id="heroMottoCancelBtn">Hủy</button>
+        </div>
+
         <form class="cp-form" id="heroForm">
+          <div class="mood-picker" id="heroMoodPicker" role="group" aria-label="Trạng thái hôm nay">
+            <button type="button" class="mood-chip" data-mood="fire">🔥 Sung</button>
+            <button type="button" class="mood-chip" data-mood="ok">⚡ Ổn</button>
+            <button type="button" class="mood-chip" data-mood="tired">☕ Đuối</button>
+            <button type="button" class="mood-chip" data-mood="busy">🛠 Bận</button>
+          </div>
           <label for="heroNoteInput" class="cp-kicker" style="color:#d4d4d8;">Ghi chú hôm nay</label>
           <input id="heroNoteInput" class="cp-note-input" type="text" maxlength="160" />
           <div class="cp-actions">
@@ -1586,31 +2470,89 @@
       </div>
     </section>
 
-    <section class="panel heatmap-panel" aria-label="Bản đồ 390 ngày">
+    <section class="panel heatmap-panel" id="heatmapPanel" aria-label="Bản đồ 390 ngày">
       <div class="panel-head">
         <h2 class="panel-title">Toàn kỳ 390 ngày (12/2026 → 12/2027)</h2>
-        <span class="masthead-tag" id="heatmapSummary">0 / 390 ngày</span>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <div class="seg-switch" role="group" aria-label="Chế độ xem bản đồ">
+            <button type="button" class="seg-btn active" id="hmViewMonthsBtn">13 Tháng</button>
+            <button type="button" class="seg-btn" id="hmViewWeeksBtn">56 Tuần</button>
+          </div>
+          <span class="masthead-tag" id="heatmapSummary" style="margin:0;">0 / 390 ngày</span>
+        </div>
       </div>
       <div class="month-tabs" id="monthTabs" role="tablist" aria-label="Chọn tháng"></div>
-      <div class="hm-mobile-hint" aria-hidden="true">← Vuốt ngang xem đủ 13 tháng · Chạm ngày để mở nhanh →</div>
+      <div class="hm-mobile-hint" id="hmMobileHint" aria-hidden="true">← Vuốt ngang xem đủ 13 tháng · Chạm ngày để mở nhanh →</div>
       <div class="heatmap-months" id="heatmapMonths"></div>
+      <div class="heatmap-weeks-wrap" id="heatmapWeeksWrap" hidden>
+        <div class="heatmap-weeks" id="heatmapWeeks"></div>
+      </div>
       <div class="hm-legend">
         <span class="hm-legend-item"><span class="hm-swatch" style="background:#16a34a;border-color:#15803d;"></span> Đã điểm danh</span>
         <span class="hm-legend-item"><span class="hm-swatch" style="background:#d11936;border-color:#9f1239;"></span> Có ghi chú</span>
-        <span class="hm-legend-item"><span class="hm-swatch" style="background:repeating-linear-gradient(-45deg,#f4f4f5,#f4f4f5 2px,#d4d4d8 2px,#d4d4d8 4px);"></span> Bỏ lỡ</span>
-        <span class="hm-legend-item"><span class="hm-swatch" style="background:#ffffff;border:2px solid #ff1744;"></span> Hôm nay</span>
-        <span class="hm-legend-item"><span class="hm-swatch" style="background:#ffffff;box-shadow:inset 0 -3px 0 #16a34a;"></span> Có lịch/việc</span>
+        <span class="hm-legend-item"><span class="hm-swatch" style="background:var(--freeze);border-color:#0369a1;"></span> Vé bảo vệ</span>
+        <span class="hm-legend-item"><span class="hm-swatch" style="background:repeating-linear-gradient(-45deg,var(--neutral),var(--neutral) 2px,var(--border-soft) 2px,var(--border-soft) 4px);"></span> Bỏ lỡ</span>
+        <span class="hm-legend-item"><span class="hm-swatch" style="background:var(--surface-input);border:2px solid #ff1744;"></span> Hôm nay</span>
+        <span class="hm-legend-item"><span class="hm-swatch" style="background:var(--surface-input);box-shadow:inset 0 -3px 0 #16a34a;"></span> Có lịch/việc</span>
       </div>
     </section>
 
+    <details class="panel analytics-drawer" id="analyticsDrawer">
+      <summary class="analytics-summary">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <h2 class="panel-title">Huy hiệu cột mốc &amp; Nhịp kỷ luật</h2>
+        </div>
+        <div class="analytics-badges">
+          <span class="drawer-pill" id="drawerRankBadge">Cấp bậc: NEWCOMER</span>
+          <span class="drawer-pill freeze" id="drawerFreezeBadge">❄ Vé bảo vệ: 1</span>
+          <span class="masthead-tag" id="drawerSummaryHint" style="margin:0;">Bấm mở chi tiết ▾</span>
+        </div>
+      </summary>
+      <div class="analytics-body">
+        <div>
+          <div class="panel-head" style="margin-bottom:10px;padding-bottom:6px;">
+            <h3 class="panel-title" style="font-size:0.95rem;">8 Cột mốc Black Stones</h3>
+            <span class="masthead-tag" id="milestoneNextText" style="margin:0;">Mốc kế: 7 ngày</span>
+          </div>
+          <div class="milestone-grid" id="milestoneGrid"></div>
+          <div class="progress-track" aria-label="Tiến độ tới mốc kế tiếp">
+            <div class="progress-fill" id="nextMilestoneBar"></div>
+          </div>
+        </div>
+        <div>
+          <div class="panel-head" style="margin-bottom:10px;padding-bottom:6px;">
+            <h3 class="panel-title" style="font-size:0.95rem;">Nhịp theo thứ (T2 → CN)</h3>
+            <span class="masthead-tag" id="rhythmInsight" style="margin:0;">Chưa đủ dữ liệu</span>
+          </div>
+          <div class="weekday-chart" id="weekdayChart"></div>
+          <div style="font-size:0.78rem;color:var(--muted);line-height:1.5;">
+            <div id="moodStats">Tâm trạng: Chưa có dữ liệu điểm danh.</div>
+            <div id="freezeRuleHint">❄ Vé bảo vệ chuỗi: Bắt đầu có 1 vé, cộng thêm 1 vé mỗi 14 ngày điểm danh (giữ chuỗi khi chọn ngày lỡ ở dưới).</div>
+          </div>
+        </div>
+      </div>
+    </details>
+
     <section class="bottom-grid" aria-label="Lịch tháng và chi tiết ngày">
-      <div class="panel">
+      <div class="panel" id="calendarPanel">
         <div class="panel-head">
           <h2 class="panel-title" id="calMonthTitle">Tháng 12 / 2026</h2>
           <div class="cal-controls">
             <button type="button" class="btn btn-sm" id="prevMonthBtn" aria-label="Tháng trước">←</button>
             <button type="button" class="btn btn-sm" id="todayBtn">Hôm nay</button>
             <button type="button" class="btn btn-sm" id="nextMonthBtn" aria-label="Tháng sau">→</button>
+          </div>
+        </div>
+        <div class="month-goal-bar" id="monthGoalBar">
+          <strong id="monthGoalTitle">Mục tiêu tháng: 0 / 25 ngày</strong>
+          <div class="progress-track"><div class="progress-fill" id="monthGoalFill"></div></div>
+          <span class="masthead-tag" id="monthGoalLabelView" style="margin:0;"></span>
+          <button type="button" class="btn btn-sm" id="monthGoalEditBtn" style="min-height:26px;padding:2px 8px;font-size:0.72rem;">✎ Mục tiêu</button>
+          <div class="month-goal-edit" id="monthGoalEditForm" hidden>
+            <input type="number" min="1" max="31" class="input-ctrl" id="monthGoalTargetInput" style="width:76px;padding:5px 7px;font-size:0.8rem;" aria-label="Số ngày mục tiêu trong tháng" />
+            <input type="text" maxlength="40" class="input-ctrl" id="monthGoalLabelInput" placeholder="Tên mục tiêu tháng (tùy chọn)" style="flex:1 1 130px;padding:5px 7px;font-size:0.8rem;" aria-label="Tên mục tiêu tháng" />
+            <button type="button" class="btn btn-primary btn-sm" id="monthGoalSaveBtn" style="min-height:30px;">Lưu</button>
+            <button type="button" class="btn btn-sm" id="monthGoalCancelBtn" style="min-height:30px;">Hủy</button>
           </div>
         </div>
         <div class="cal-weekdays" aria-hidden="true">
@@ -1620,7 +2562,7 @@
       </div>
 
       <div class="inspector-stack">
-        <div class="panel">
+        <div class="panel" id="inspectorPanel">
           <div class="panel-head">
             <h2 class="panel-title" id="inspectorDateTitle">Chi tiết ngày</h2>
             <span class="day-badge" id="inspectorBadge">—</span>
@@ -1628,9 +2570,16 @@
 
           <form class="inspector-form" id="inspectorForm">
             <span class="masthead-tag" id="inspectorTimeLabel">Chưa điểm danh</span>
+            <div class="mood-picker mood-picker-light" id="inspectorMoodPicker" role="group" aria-label="Trạng thái ngày đang chọn">
+              <button type="button" class="mood-chip" data-mood="fire">🔥 Sung</button>
+              <button type="button" class="mood-chip" data-mood="ok">⚡ Ổn</button>
+              <button type="button" class="mood-chip" data-mood="tired">☕ Đuối</button>
+              <button type="button" class="mood-chip" data-mood="busy">🛠 Bận</button>
+            </div>
             <input id="inspectorNoteInput" class="input-ctrl" type="text" maxlength="160" aria-label="Ghi chú điểm danh ngày đang chọn" />
             <div class="inspector-actions">
               <button type="submit" class="btn btn-primary" id="inspectorSaveBtn">Điểm danh ngày này</button>
+              <button type="button" class="btn" id="inspectorFreezeBtn" hidden>❄ Dùng vé bảo vệ</button>
               <button type="button" class="btn" id="inspectorUncheckBtn" hidden>Bỏ điểm danh</button>
             </div>
           </form>
@@ -1640,42 +2589,70 @@
               <h3 class="panel-title" style="font-size:0.98rem;">Việc cần làm &amp; Đánh dấu</h3>
               <span class="masthead-tag" id="taskCountBadge" style="margin:0;">0 việc</span>
             </div>
+            <div class="rollover-banner" id="rolloverBanner" hidden>
+              <span id="rolloverText">Có 0 việc chưa xong từ hôm trước.</span>
+              <button type="button" class="btn btn-primary btn-sm" id="rolloverBtn" style="min-height:28px;font-size:0.74rem;">Dời sang hôm nay</button>
+            </div>
+            <div class="template-bar" id="templateBar" hidden></div>
             <form id="taskAddForm">
               <div class="task-add-row">
                 <input id="taskTextInput" class="input-ctrl task-text-input" type="text" maxlength="120" aria-label="Nội dung việc cần làm" />
                 <input id="taskTimeInput" class="input-ctrl task-time-input" type="time" aria-label="Giờ thực hiện" title="Chọn giờ (tùy chọn)" />
+                <select id="taskRepeatSelect" class="input-ctrl task-repeat-select" aria-label="Lặp lại đầu việc" title="Tùy chọn lặp lại">
+                  <option value="none">1 lần</option>
+                  <option value="daily7">7 ngày</option>
+                  <option value="weekly4">4 tuần</option>
+                  <option value="monthEnd">Hết tháng</option>
+                </select>
                 <button type="submit" class="btn btn-primary btn-sm">+ Thêm</button>
               </div>
-              <div class="color-swatches" role="radiogroup" aria-label="Chọn màu nhãn">
-                <span class="masthead-tag" style="margin:0;">Màu:</span>
-                <label class="swatch-radio" title="Xanh lá">
-                  <input type="radio" name="taskColor" value="lime" checked />
-                  <span class="swatch-dot" style="background:var(--tag-lime);"></span>
-                </label>
-                <label class="swatch-radio" title="Vàng">
-                  <input type="radio" name="taskColor" value="amber" />
-                  <span class="swatch-dot" style="background:var(--tag-amber);"></span>
-                </label>
-                <label class="swatch-radio" title="Đỏ hồng">
-                  <input type="radio" name="taskColor" value="crimson" />
-                  <span class="swatch-dot" style="background:var(--tag-crimson);"></span>
-                </label>
-                <label class="swatch-radio" title="Xanh dương">
-                  <input type="radio" name="taskColor" value="sky" />
-                  <span class="swatch-dot" style="background:var(--tag-sky);"></span>
-                </label>
+              <div class="color-swatches" role="radiogroup" aria-label="Chọn màu nhãn" style="justify-content:space-between;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="masthead-tag" style="margin:0;">Màu:</span>
+                  <label class="swatch-radio" title="Xanh lá">
+                    <input type="radio" name="taskColor" value="lime" checked />
+                    <span class="swatch-dot" style="background:var(--tag-lime);"></span>
+                  </label>
+                  <label class="swatch-radio" title="Vàng">
+                    <input type="radio" name="taskColor" value="amber" />
+                    <span class="swatch-dot" style="background:var(--tag-amber);"></span>
+                  </label>
+                  <label class="swatch-radio" title="Đỏ hồng">
+                    <input type="radio" name="taskColor" value="crimson" />
+                    <span class="swatch-dot" style="background:var(--tag-crimson);"></span>
+                  </label>
+                  <label class="swatch-radio" title="Xanh dương">
+                    <input type="radio" name="taskColor" value="sky" />
+                    <span class="swatch-dot" style="background:var(--tag-sky);"></span>
+                  </label>
+                </div>
+                <button type="button" class="btn btn-sm" id="saveTemplateBtn" style="min-height:28px;padding:2px 8px;font-size:0.74rem;" title="Lưu nội dung đang nhập thành mẫu nhanh">★ Lưu mẫu</button>
               </div>
             </form>
             <div class="task-detail-list" id="taskDetailList"></div>
           </div>
         </div>
 
-        <div class="panel">
+        <div class="panel" id="monthLogPanel">
           <div class="panel-head">
-            <h2 class="panel-title">Nhật ký tháng</h2>
-            <span class="masthead-tag" id="monthLogCount">0 mục</span>
+            <div class="sub-tabs" role="tablist">
+              <button type="button" class="sub-tab active" id="tabMonthLogBtn" role="tab" aria-selected="true">Nhật ký tháng</button>
+              <button type="button" class="sub-tab" id="tabUpcomingBtn" role="tab" aria-selected="false">Việc sắp tới</button>
+            </div>
+            <span class="masthead-tag" id="monthLogCount" style="margin:0;">0 mục</span>
           </div>
-          <div class="log-list" id="monthLogList"></div>
+          <div id="monthLogPane">
+            <div class="log-filters">
+              <button type="button" class="filter-chip active" data-log-filter="all">Tất cả</button>
+              <button type="button" class="filter-chip" data-log-filter="undone">Còn việc</button>
+              <button type="button" class="filter-chip" data-log-filter="noted">Có ghi chú</button>
+              <input type="search" class="input-ctrl log-search-input" id="logSearchInput" placeholder="Tìm ghi chú / việc..." aria-label="Tìm trong nhật ký tháng" />
+            </div>
+            <div class="log-list" id="monthLogList"></div>
+          </div>
+          <div id="upcomingPane" hidden>
+            <div class="log-list" id="upcomingList"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1728,7 +2705,31 @@
         <button type="button" class="btn btn-primary btn-sm" id="copyRulesBtn">📋 Sao chép Firestore Rules chuẩn</button>
       </div>
 
-      <details style="margin-top:12px;">
+      <div class="modal-section">
+        <div class="form-label" style="margin-bottom:6px;">⚡ Tùy chỉnh hiệu ứng &amp; Phím tắt</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
+          <label for="fxPinSelect" style="font-size:0.8rem;font-weight:600;">Hiệu ứng điểm danh:</label>
+          <select id="fxPinSelect" class="input-ctrl" style="flex:1 1 160px;padding:6px 8px;font-size:0.82rem;">
+            <option value="auto">Tự động xoay vòng 4 kiểu</option>
+            <option value="0">1 · BLACK STONES LIVE</option>
+            <option value="1">2 · SHINKANSEN PUNK TURBO</option>
+            <option value="2">3 · PUNK ALL-OUT SLASH</option>
+            <option value="3">4 · ANARCHY ENCORE 2027</option>
+          </select>
+        </div>
+        <div style="font-size:0.74rem;color:var(--muted);">Phím tắt máy tính: <code>←</code> / <code>→</code> đổi ngày · <code>T</code> về hôm nay · <code>F</code> chế độ Tập trung · <code>Esc</code> đóng hộp thoại.</div>
+      </div>
+
+      <div class="modal-section">
+        <div class="form-label" style="margin-bottom:6px;">💾 Sao lưu &amp; Khôi phục dữ liệu (JSON)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn btn-sm" id="modalExportJsonBtn">⬇ Xuất bản sao lưu JSON</button>
+          <button type="button" class="btn btn-sm" id="modalImportJsonBtn">⬆ Nhập &amp; Gộp từ JSON</button>
+          <input type="file" id="modalImportFile" accept=".json,application/json" hidden />
+        </div>
+      </div>
+
+      <details class="modal-section" style="border-top:2px dashed var(--border-soft);">
         <summary style="cursor:pointer;font-weight:700;font-size:0.84rem;color:var(--crimson);">⚙ Cấu hình Firebase (mặc định: dang-7e8e7)</summary>
         <div class="form-group" style="margin-top:8px;">
           <label class="form-label" for="firebaseConfigInput">Firebase Config (JSON)</label>
@@ -1740,6 +2741,26 @@
           <button type="button" class="btn btn-sm" id="copyRulesBtn2">📋 Sao chép Rules</button>
         </div>
       </details>
+    </div>
+  </div>
+
+  <!-- POSTER SHARE MODAL -->
+  <div class="modal-backdrop" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="panel-head">
+        <h2 class="panel-title" id="posterModalTitle">Vé Tổng Kết Black Stones 2027</h2>
+        <button type="button" class="btn btn-sm" id="posterCloseBtn">Đóng</button>
+      </div>
+      <div class="poster-preview-wrap">
+        <canvas class="poster-canvas" id="posterCanvas" width="1080" height="1350"></canvas>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-sm" id="posterLightBtn">Giấy Zine Sáng</button>
+          <button type="button" class="btn btn-sm" id="posterDarkBtn">Black Stones Tối</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="posterDownloadBtn">⬇ Tải ảnh PNG</button>
+      </div>
     </div>
   </div>
 
@@ -1766,13 +2787,37 @@
       const END_DATE = '2027-12-31';
       const STORAGE_KEY_V1 = 'dylan_checkin_2027_v1';
       const STORAGE_KEY = 'dylan_checkin_2027_v2';
+      const PREFS_KEY = 'dylan_checkin_2027_prefs';
       const FB_CFG_KEY = 'dylan_checkin_2027_fb_cfg';
       const MAX_NOTE_LEN = 160;
       const MAX_TASK_LEN = 120;
+      const MAX_MOTTO_LEN = 60;
+      const MAX_GOAL_LABEL_LEN = 40;
+      const MAX_TEMPLATES = 12;
+      const DEFAULT_MOTTO = 'NO SKIP · KEEP THE CHAIN ALIVE';
       const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+      const YM_RE = /^202[67]-(0[1-9]|1[0-2])$/;
       const DANGEROUS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
       const VALID_COLORS = new Set(['lime', 'amber', 'crimson', 'sky']);
+      const VALID_MOODS = new Set(['', 'fire', 'ok', 'tired', 'busy']);
+      const MOOD_META = {
+        fire: '🔥 Sung',
+        ok: '⚡ Ổn',
+        tired: '☕ Đuối',
+        busy: '🛠 Bận',
+      };
+      const MILESTONES = [
+        { days: 7, name: 'SOUNDCHECK' },
+        { days: 14, name: 'FIRST GIG' },
+        { days: 30, name: 'CLUB TOUR' },
+        { days: 66, name: 'INDIE HIT' },
+        { days: 100, name: 'SOLDOUT SHOW' },
+        { days: 200, name: 'ARENA ROCK' },
+        { days: 365, name: 'BUDŌKAN' },
+        { days: 390, name: 'LEGEND 390', byTotal: true },
+      ];
       const DAY_NAMES_VI = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+      const WEEKDAY_SHORT = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
       const RING_CIRCUMFERENCE = 2 * Math.PI * 40;
 
       const DEFAULT_FIREBASE_CONFIG = {
@@ -1848,16 +2893,66 @@
           version: 2,
           entries: createMap(),
           deletedEntries: createMap(),
+          freezes: createMap(),
+          deletedFreezes: createMap(),
           tasks: createMap(),
           deletedTaskIds: createMap(),
+          templates: [],
+          deletedTemplateIds: createMap(),
+          monthGoals: createMap(),
+          motto: '',
+          mottoUpdatedAt: 0,
           updatedAt: 0,
         };
+      }
+
+      function makeDefaultPrefs() {
+        return {
+          theme: 'light',
+          muted: false,
+          fxPin: 'auto',
+          hmView: 'months',
+          focusMode: false,
+          posterTheme: 'light',
+        };
+      }
+
+      function loadPrefs() {
+        const def = makeDefaultPrefs();
+        try {
+          const raw = localStorage.getItem(PREFS_KEY);
+          if (!raw) return def;
+          const p = JSON.parse(raw);
+          if (!p || typeof p !== 'object') return def;
+          return {
+            theme: p.theme === 'dark' ? 'dark' : 'light',
+            muted: Boolean(p.muted),
+            fxPin: ['auto', '0', '1', '2', '3'].includes(String(p.fxPin)) ? String(p.fxPin) : 'auto',
+            hmView: p.hmView === 'weeks' ? 'weeks' : 'months',
+            focusMode: Boolean(p.focusMode),
+            posterTheme: p.posterTheme === 'dark' ? 'dark' : 'light',
+          };
+        } catch (_) {
+          return def;
+        }
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(PREFS_KEY, JSON.stringify(state.prefs));
+        } catch (_) {}
       }
 
       function sanitizeTime(val) {
         if (typeof val !== 'string') return '';
         const t = val.trim();
         return TIME_RE.test(t) ? t : '';
+      }
+
+      function sanitizeMood(val) {
+        if (typeof val !== 'string') return '';
+        const m = val.trim();
+        return VALID_MOODS.has(m) ? m : '';
       }
 
       function sortDayTasks(list) {
@@ -1882,20 +2977,36 @@
 
         const doc = makeEmptyDoc();
         doc.updatedAt = Number(raw.updatedAt) > 0 ? Number(raw.updatedAt) : 0;
+        doc.motto = typeof raw.motto === 'string' ? raw.motto.trim().slice(0, MAX_MOTTO_LEN) : '';
+        doc.mottoUpdatedAt = Number(raw.mottoUpdatedAt) > 0 ? Number(raw.mottoUpdatedAt) : 0;
 
         const srcEntries = raw.entries && typeof raw.entries === 'object' && !Array.isArray(raw.entries) ? raw.entries : {};
         for (const [k, v] of Object.entries(srcEntries)) {
           if (DANGEROUS_KEYS.has(k) || !isInRange(k) || !v || typeof v !== 'object' || Array.isArray(v)) continue;
           const at = typeof v.at === 'string' ? v.at.trim().slice(0, 10) : '';
           const note = typeof v.note === 'string' ? v.note.trim().slice(0, MAX_NOTE_LEN) : '';
+          const mood = sanitizeMood(v.mood);
           const updatedAt = Number(v.updatedAt) > 0 ? Number(v.updatedAt) : (doc.updatedAt || 1);
-          doc.entries[k] = { at, note, updatedAt };
+          doc.entries[k] = { at, note, mood, updatedAt };
         }
 
         const srcDelEntries = raw.deletedEntries && typeof raw.deletedEntries === 'object' && !Array.isArray(raw.deletedEntries) ? raw.deletedEntries : {};
         for (const [k, ts] of Object.entries(srcDelEntries)) {
           if (DANGEROUS_KEYS.has(k) || !isInRange(k)) continue;
           if (Number(ts) > 0) doc.deletedEntries[k] = Number(ts);
+        }
+
+        const srcFreezes = raw.freezes && typeof raw.freezes === 'object' && !Array.isArray(raw.freezes) ? raw.freezes : {};
+        for (const [k, v] of Object.entries(srcFreezes)) {
+          if (DANGEROUS_KEYS.has(k) || !isInRange(k) || !v || typeof v !== 'object' || Array.isArray(v)) continue;
+          const updatedAt = Number(v.updatedAt) > 0 ? Number(v.updatedAt) : (doc.updatedAt || 1);
+          doc.freezes[k] = { updatedAt };
+        }
+
+        const srcDelFreezes = raw.deletedFreezes && typeof raw.deletedFreezes === 'object' && !Array.isArray(raw.deletedFreezes) ? raw.deletedFreezes : {};
+        for (const [k, ts] of Object.entries(srcDelFreezes)) {
+          if (DANGEROUS_KEYS.has(k) || !isInRange(k)) continue;
+          if (Number(ts) > 0) doc.deletedFreezes[k] = Number(ts);
         }
 
         const srcTasks = raw.tasks && typeof raw.tasks === 'object' && !Array.isArray(raw.tasks) ? raw.tasks : {};
@@ -1919,6 +3030,38 @@
         for (const [id, ts] of Object.entries(srcDelTasks)) {
           if (DANGEROUS_KEYS.has(id) || typeof id !== 'string' || !id) continue;
           if (Number(ts) > 0) doc.deletedTaskIds[id] = Number(ts);
+        }
+
+        if (Array.isArray(raw.templates)) {
+          const seenTpl = new Set();
+          for (const item of raw.templates) {
+            if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+            const id = typeof item.id === 'string' && item.id.trim() ? item.id.trim().slice(0, 64) : '';
+            const text = typeof item.text === 'string' ? item.text.trim().slice(0, MAX_TASK_LEN) : '';
+            if (!id || !text || DANGEROUS_KEYS.has(id) || seenTpl.has(id)) continue;
+            seenTpl.add(id);
+            const color = VALID_COLORS.has(item.color) ? item.color : 'lime';
+            const time = sanitizeTime(item.time);
+            const updatedAt = Number(item.updatedAt) > 0 ? Number(item.updatedAt) : (doc.updatedAt || 1);
+            doc.templates.push({ id, text, color, time, updatedAt });
+            if (doc.templates.length >= MAX_TEMPLATES) break;
+          }
+        }
+
+        const srcDelTpl = raw.deletedTemplateIds && typeof raw.deletedTemplateIds === 'object' && !Array.isArray(raw.deletedTemplateIds) ? raw.deletedTemplateIds : {};
+        for (const [id, ts] of Object.entries(srcDelTpl)) {
+          if (DANGEROUS_KEYS.has(id) || typeof id !== 'string' || !id) continue;
+          if (Number(ts) > 0) doc.deletedTemplateIds[id] = Number(ts);
+        }
+
+        const srcGoals = raw.monthGoals && typeof raw.monthGoals === 'object' && !Array.isArray(raw.monthGoals) ? raw.monthGoals : {};
+        for (const [ym, g] of Object.entries(srcGoals)) {
+          if (DANGEROUS_KEYS.has(ym) || !YM_RE.test(ym) || !g || typeof g !== 'object' || Array.isArray(g)) continue;
+          const targetNum = Math.round(Number(g.target) || 0);
+          if (targetNum < 1 || targetNum > 31) continue;
+          const label = typeof g.label === 'string' ? g.label.trim().slice(0, MAX_GOAL_LABEL_LEN) : '';
+          const updatedAt = Number(g.updatedAt) > 0 ? Number(g.updatedAt) : (doc.updatedAt || 1);
+          doc.monthGoals[ym] = { target: targetNum, label, updatedAt };
         }
 
         return doc;
@@ -1953,6 +3096,28 @@
           }
         }
 
+        const allFreezeKeys = new Set([
+          ...Object.keys(local.freezes),
+          ...Object.keys(remote.freezes),
+          ...Object.keys(local.deletedFreezes),
+          ...Object.keys(remote.deletedFreezes),
+        ]);
+        for (const k of allFreezeKeys) {
+          if (Object.hasOwn(out.entries, k)) continue;
+          const lf = Object.hasOwn(local.freezes, k) ? local.freezes[k] : null;
+          const rf = Object.hasOwn(remote.freezes, k) ? remote.freezes[k] : null;
+          const ld = Object.hasOwn(local.deletedFreezes, k) ? local.deletedFreezes[k] : 0;
+          const rd = Object.hasOwn(remote.deletedFreezes, k) ? remote.deletedFreezes[k] : 0;
+          const maxDel = Math.max(ld, rd);
+          const lTs = lf ? (lf.updatedAt || 0) : 0;
+          const rTs = rf ? (rf.updatedAt || 0) : 0;
+          if (maxDel > Math.max(lTs, rTs)) {
+            out.deletedFreezes[k] = maxDel;
+          } else if (lf || rf) {
+            out.freezes[k] = rTs > lTs ? { ...rf } : { ...(lf || rf) };
+          }
+        }
+
         const allDelTaskIds = new Set([
           ...Object.keys(local.deletedTaskIds),
           ...Object.keys(remote.deletedTaskIds),
@@ -1980,11 +3145,53 @@
           if (arr.length > 0) out.tasks[d] = arr;
         }
 
+        const allDelTplIds = new Set([
+          ...Object.keys(local.deletedTemplateIds),
+          ...Object.keys(remote.deletedTemplateIds),
+        ]);
+        for (const id of allDelTplIds) {
+          out.deletedTemplateIds[id] = Math.max(
+            Object.hasOwn(local.deletedTemplateIds, id) ? local.deletedTemplateIds[id] : 0,
+            Object.hasOwn(remote.deletedTemplateIds, id) ? remote.deletedTemplateIds[id] : 0
+          );
+        }
+        const tplById = createMap();
+        for (const tp of [...local.templates, ...remote.templates]) {
+          const delTs = Object.hasOwn(out.deletedTemplateIds, tp.id) ? out.deletedTemplateIds[tp.id] : 0;
+          if (delTs > (tp.updatedAt || 0)) continue;
+          if (!Object.hasOwn(tplById, tp.id) || (tp.updatedAt || 0) >= (tplById[tp.id].updatedAt || 0)) {
+            tplById[tp.id] = { ...tp };
+          }
+        }
+        out.templates = Object.values(tplById).slice(0, MAX_TEMPLATES);
+
+        const allGoalYms = new Set([...Object.keys(local.monthGoals), ...Object.keys(remote.monthGoals)]);
+        for (const ym of allGoalYms) {
+          const lg = Object.hasOwn(local.monthGoals, ym) ? local.monthGoals[ym] : null;
+          const rg = Object.hasOwn(remote.monthGoals, ym) ? remote.monthGoals[ym] : null;
+          if (lg && rg) {
+            out.monthGoals[ym] = (rg.updatedAt || 0) > (lg.updatedAt || 0) ? { ...rg } : { ...lg };
+          } else if (lg || rg) {
+            out.monthGoals[ym] = { ...(rg || lg) };
+          }
+        }
+
+        if ((remote.mottoUpdatedAt || 0) > (local.mottoUpdatedAt || 0)) {
+          out.motto = remote.motto;
+          out.mottoUpdatedAt = remote.mottoUpdatedAt;
+        } else if ((local.mottoUpdatedAt || 0) > 0) {
+          out.motto = local.motto;
+          out.mottoUpdatedAt = local.mottoUpdatedAt;
+        } else {
+          out.motto = remote.motto || local.motto;
+          out.mottoUpdatedAt = Math.max(local.mottoUpdatedAt || 0, remote.mottoUpdatedAt || 0);
+        }
+
         out.updatedAt = Math.max(local.updatedAt || 0, remote.updatedAt || 0);
         return out;
       }
 
-      function computeStats(entries, todayKey) {
+      function computeStats(entries, todayKey, freezes = {}) {
         const allDates = listAllDates();
         const totalDays = allDates.length;
         const clampedToday = todayKey < START_DATE ? null : (todayKey > END_DATE ? END_DATE : todayKey);
@@ -1997,62 +3204,152 @@
         let running = 0;
 
         for (const d of allDates) {
-          if (Object.hasOwn(entries, d)) {
+          const isChecked = Object.hasOwn(entries, d);
+          const isFrozen = !isChecked && Object.hasOwn(freezes, d);
+          if (isChecked) {
             checkedCount += 1;
             if (clampedToday && d <= clampedToday) checkedUpToToday += 1;
             running += 1;
             if (running > bestStreak) bestStreak = running;
-          } else {
+          } else if (!isFrozen) {
             running = 0;
           }
         }
 
         let currentStreak = 0;
         let anchor = clampedToday;
-        if (anchor && !Object.hasOwn(entries, anchor)) {
+        if (anchor && !Object.hasOwn(entries, anchor) && !Object.hasOwn(freezes, anchor)) {
           const prev = addDays(anchor, -1);
-          anchor = prev && isInRange(prev) && Object.hasOwn(entries, prev) ? prev : null;
+          anchor = prev && isInRange(prev) && (Object.hasOwn(entries, prev) || Object.hasOwn(freezes, prev)) ? prev : null;
         }
-        while (anchor && isInRange(anchor) && Object.hasOwn(entries, anchor)) {
-          currentStreak += 1;
+        while (anchor && isInRange(anchor)) {
+          if (Object.hasOwn(entries, anchor)) {
+            currentStreak += 1;
+          } else if (!Object.hasOwn(freezes, anchor)) {
+            break;
+          }
           anchor = addDays(anchor, -1);
         }
 
+        const earnedFreezes = 1 + Math.floor(checkedCount / 14);
+        const usedFreezes = Object.keys(freezes).filter((k) => isInRange(k) && !Object.hasOwn(entries, k)).length;
+        const availableFreezes = Math.max(0, earnedFreezes - usedFreezes);
         const rateElapsed = elapsedDays > 0 ? Math.round((checkedUpToToday / elapsedDays) * 100) : 0;
         const rateTotal = Math.round((checkedCount / totalDays) * 100);
-        return { totalDays, elapsedDays, remainingDays, checkedCount, checkedUpToToday, rateElapsed, rateTotal, currentStreak, bestStreak };
+        return {
+          totalDays,
+          elapsedDays,
+          remainingDays,
+          checkedCount,
+          checkedUpToToday,
+          rateElapsed,
+          rateTotal,
+          currentStreak,
+          bestStreak,
+          earnedFreezes,
+          usedFreezes,
+          availableFreezes,
+        };
+      }
+
+      function computeAnalytics(doc, todayKey) {
+        const stats = computeStats(doc.entries, todayKey, doc.freezes);
+        const unlocked = [];
+        let currentRank = 'NEWCOMER';
+        let nextMilestone = null;
+
+        for (const m of MILESTONES) {
+          const val = m.byTotal ? stats.checkedCount : stats.bestStreak;
+          const ok = val >= m.days;
+          unlocked.push({ ...m, unlocked: ok });
+          if (ok) currentRank = m.name;
+          else if (!nextMilestone) nextMilestone = { ...m, current: val };
+        }
+
+        const wdTotals = [0, 0, 0, 0, 0, 0, 0];
+        const wdChecked = [0, 0, 0, 0, 0, 0, 0];
+        const maxElapsedKey = todayKey < START_DATE ? null : (todayKey > END_DATE ? END_DATE : todayKey);
+        if (maxElapsedKey) {
+          for (const d of ALL_DATES) {
+            if (d > maxElapsedKey) break;
+            const dt = parseKey(d);
+            if (!dt) continue;
+            const wi = (dt.getDay() + 6) % 7;
+            wdTotals[wi] += 1;
+            if (Object.hasOwn(doc.entries, d)) wdChecked[wi] += 1;
+          }
+        }
+        const weekdayRates = WEEKDAY_SHORT.map((label, i) => ({
+          label,
+          total: wdTotals[i],
+          checked: wdChecked[i],
+          rate: wdTotals[i] > 0 ? Math.round((wdChecked[i] / wdTotals[i]) * 100) : 0,
+        }));
+
+        const moodCounts = { fire: 0, ok: 0, tired: 0, busy: 0 };
+        for (const e of Object.values(doc.entries)) {
+          if (e && e.mood && Object.hasOwn(moodCounts, e.mood)) {
+            moodCounts[e.mood] += 1;
+          }
+        }
+
+        return { stats, unlocked, currentRank, nextMilestone, weekdayRates, moodCounts };
       }
 
       function toPlainJson(doc) {
         const entries = {};
         const deletedEntries = {};
+        const freezes = {};
+        const deletedFreezes = {};
         const tasks = {};
         const deletedTaskIds = {};
+        const deletedTemplateIds = {};
+        const monthGoals = {};
         for (const d of ALL_DATES) {
           if (Object.hasOwn(doc.entries, d)) entries[d] = doc.entries[d];
           if (Object.hasOwn(doc.deletedEntries, d)) deletedEntries[d] = doc.deletedEntries[d];
+          if (Object.hasOwn(doc.freezes, d)) freezes[d] = doc.freezes[d];
+          if (Object.hasOwn(doc.deletedFreezes, d)) deletedFreezes[d] = doc.deletedFreezes[d];
           if (Object.hasOwn(doc.tasks, d) && doc.tasks[d].length > 0) tasks[d] = doc.tasks[d];
         }
-        for (const [id, ts] of Object.entries(doc.deletedTaskIds)) {
-          deletedTaskIds[id] = ts;
+        for (const [id, ts] of Object.entries(doc.deletedTaskIds)) deletedTaskIds[id] = ts;
+        for (const [id, ts] of Object.entries(doc.deletedTemplateIds)) deletedTemplateIds[id] = ts;
+        for (const m of MONTHS) {
+          if (Object.hasOwn(doc.monthGoals, m.ym)) monthGoals[m.ym] = doc.monthGoals[m.ym];
         }
-        return { version: 2, updatedAt: doc.updatedAt || Date.now(), entries, deletedEntries, tasks, deletedTaskIds };
+        return {
+          version: 2,
+          updatedAt: doc.updatedAt || Date.now(),
+          motto: doc.motto || '',
+          mottoUpdatedAt: doc.mottoUpdatedAt || 0,
+          entries,
+          deletedEntries,
+          freezes,
+          deletedFreezes,
+          tasks,
+          deletedTaskIds,
+          templates: Array.isArray(doc.templates) ? doc.templates.slice(0, MAX_TEMPLATES) : [],
+          deletedTemplateIds,
+          monthGoals,
+        };
       }
 
       function docsContentEqual(a, b) {
         const pa = toPlainJson(a);
         const pb = toPlainJson(b);
-        return JSON.stringify({
-          entries: pa.entries,
-          deletedEntries: pa.deletedEntries,
-          tasks: pa.tasks,
-          deletedTaskIds: pa.deletedTaskIds,
-        }) === JSON.stringify({
-          entries: pb.entries,
-          deletedEntries: pb.deletedEntries,
-          tasks: pb.tasks,
-          deletedTaskIds: pb.deletedTaskIds,
+        const pick = (p) => ({
+          motto: p.motto,
+          entries: p.entries,
+          deletedEntries: p.deletedEntries,
+          freezes: p.freezes,
+          deletedFreezes: p.deletedFreezes,
+          tasks: p.tasks,
+          deletedTaskIds: p.deletedTaskIds,
+          templates: p.templates,
+          deletedTemplateIds: p.deletedTemplateIds,
+          monthGoals: p.monthGoals,
         });
+        return JSON.stringify(pick(pa)) === JSON.stringify(pick(pb));
       }
 
       const ALL_DATES = listAllDates();
@@ -2060,9 +3357,17 @@
 
       const state = {
         doc: makeEmptyDoc(),
+        prefs: loadPrefs(),
         todayKey: toKey(new Date()),
         activeYm: '2026-12',
         selectedKey: START_DATE,
+        heroMoodDraft: '',
+        inspectorMoodDraft: '',
+        editingTaskId: null,
+        calMenuTaskId: null,
+        logTab: 'month',
+        logFilter: 'all',
+        logQuery: '',
         storageOk: true,
         activeUid: null,
         fbApp: null,
@@ -2079,9 +3384,19 @@
 
       const el = {
         appShell: document.getElementById('appShell'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        focusToggleBtn: document.getElementById('focusToggleBtn'),
+        posterOpenBtn: document.getElementById('posterOpenBtn'),
         storageDot: document.getElementById('storageDot'),
         storagePillText: document.getElementById('storagePillText'),
         syncOpenBtn: document.getElementById('syncOpenBtn'),
+        focusTimerBar: document.getElementById('focusTimerBar'),
+        ftTaskName: document.getElementById('ftTaskName'),
+        ftClock: document.getElementById('ftClock'),
+        ftPauseBtn: document.getElementById('ftPauseBtn'),
+        ftDoneBtn: document.getElementById('ftDoneBtn'),
+        ftCloseBtn: document.getElementById('ftCloseBtn'),
         alertBanner: document.getElementById('alertBanner'),
         alertText: document.getElementById('alertText'),
         alertCloseBtn: document.getElementById('alertCloseBtn'),
@@ -2089,8 +3404,17 @@
         heroTicket: document.getElementById('heroTicket'),
         heroDateText: document.getElementById('heroDateText'),
         heroCampaignDay: document.getElementById('heroCampaignDay'),
+        heroRankPill: document.getElementById('heroRankPill'),
         heroRingFill: document.getElementById('heroRingFill'),
         heroRingPct: document.getElementById('heroRingPct'),
+        heroMottoRow: document.getElementById('heroMottoRow'),
+        heroMottoText: document.getElementById('heroMottoText'),
+        heroMottoEditBtn: document.getElementById('heroMottoEditBtn'),
+        heroMottoEditBox: document.getElementById('heroMottoEditBox'),
+        heroMottoInput: document.getElementById('heroMottoInput'),
+        heroMottoSaveBtn: document.getElementById('heroMottoSaveBtn'),
+        heroMottoCancelBtn: document.getElementById('heroMottoCancelBtn'),
+        heroMoodPicker: document.getElementById('heroMoodPicker'),
         heroForm: document.getElementById('heroForm'),
         heroNoteInput: document.getElementById('heroNoteInput'),
         heroStampBtn: document.getElementById('heroStampBtn'),
@@ -2103,30 +3427,72 @@
         statBestStreak: document.getElementById('statBestStreak'),
         statCountdown: document.getElementById('statCountdown'),
 
+        heatmapPanel: document.getElementById('heatmapPanel'),
+        hmViewMonthsBtn: document.getElementById('hmViewMonthsBtn'),
+        hmViewWeeksBtn: document.getElementById('hmViewWeeksBtn'),
         heatmapSummary: document.getElementById('heatmapSummary'),
         monthTabs: document.getElementById('monthTabs'),
+        hmMobileHint: document.getElementById('hmMobileHint'),
         heatmapMonths: document.getElementById('heatmapMonths'),
+        heatmapWeeksWrap: document.getElementById('heatmapWeeksWrap'),
+        heatmapWeeks: document.getElementById('heatmapWeeks'),
 
+        analyticsDrawer: document.getElementById('analyticsDrawer'),
+        drawerRankBadge: document.getElementById('drawerRankBadge'),
+        drawerFreezeBadge: document.getElementById('drawerFreezeBadge'),
+        milestoneNextText: document.getElementById('milestoneNextText'),
+        milestoneGrid: document.getElementById('milestoneGrid'),
+        nextMilestoneBar: document.getElementById('nextMilestoneBar'),
+        weekdayChart: document.getElementById('weekdayChart'),
+        rhythmInsight: document.getElementById('rhythmInsight'),
+        moodStats: document.getElementById('moodStats'),
+
+        calendarPanel: document.getElementById('calendarPanel'),
         calMonthTitle: document.getElementById('calMonthTitle'),
         prevMonthBtn: document.getElementById('prevMonthBtn'),
         todayBtn: document.getElementById('todayBtn'),
         nextMonthBtn: document.getElementById('nextMonthBtn'),
+        monthGoalTitle: document.getElementById('monthGoalTitle'),
+        monthGoalFill: document.getElementById('monthGoalFill'),
+        monthGoalLabelView: document.getElementById('monthGoalLabelView'),
+        monthGoalEditBtn: document.getElementById('monthGoalEditBtn'),
+        monthGoalEditForm: document.getElementById('monthGoalEditForm'),
+        monthGoalTargetInput: document.getElementById('monthGoalTargetInput'),
+        monthGoalLabelInput: document.getElementById('monthGoalLabelInput'),
+        monthGoalSaveBtn: document.getElementById('monthGoalSaveBtn'),
+        monthGoalCancelBtn: document.getElementById('monthGoalCancelBtn'),
         calGrid: document.getElementById('calGrid'),
 
+        inspectorPanel: document.getElementById('inspectorPanel'),
         inspectorDateTitle: document.getElementById('inspectorDateTitle'),
         inspectorBadge: document.getElementById('inspectorBadge'),
         inspectorTimeLabel: document.getElementById('inspectorTimeLabel'),
+        inspectorMoodPicker: document.getElementById('inspectorMoodPicker'),
         inspectorForm: document.getElementById('inspectorForm'),
         inspectorNoteInput: document.getElementById('inspectorNoteInput'),
         inspectorSaveBtn: document.getElementById('inspectorSaveBtn'),
+        inspectorFreezeBtn: document.getElementById('inspectorFreezeBtn'),
         inspectorUncheckBtn: document.getElementById('inspectorUncheckBtn'),
         taskCountBadge: document.getElementById('taskCountBadge'),
+        rolloverBanner: document.getElementById('rolloverBanner'),
+        rolloverText: document.getElementById('rolloverText'),
+        rolloverBtn: document.getElementById('rolloverBtn'),
+        templateBar: document.getElementById('templateBar'),
         taskAddForm: document.getElementById('taskAddForm'),
         taskTextInput: document.getElementById('taskTextInput'),
         taskTimeInput: document.getElementById('taskTimeInput'),
+        taskRepeatSelect: document.getElementById('taskRepeatSelect'),
+        saveTemplateBtn: document.getElementById('saveTemplateBtn'),
         taskDetailList: document.getElementById('taskDetailList'),
+        monthLogPanel: document.getElementById('monthLogPanel'),
+        tabMonthLogBtn: document.getElementById('tabMonthLogBtn'),
+        tabUpcomingBtn: document.getElementById('tabUpcomingBtn'),
         monthLogCount: document.getElementById('monthLogCount'),
+        monthLogPane: document.getElementById('monthLogPane'),
+        logSearchInput: document.getElementById('logSearchInput'),
         monthLogList: document.getElementById('monthLogList'),
+        upcomingPane: document.getElementById('upcomingPane'),
+        upcomingList: document.getElementById('upcomingList'),
 
         syncModal: document.getElementById('syncModal'),
         syncCloseBtn: document.getElementById('syncCloseBtn'),
@@ -2146,14 +3512,26 @@
         firestoreRulesAlert: document.getElementById('firestoreRulesAlert'),
         copyRulesBtn: document.getElementById('copyRulesBtn'),
         copyRulesBtn2: document.getElementById('copyRulesBtn2'),
+        fxPinSelect: document.getElementById('fxPinSelect'),
+        modalExportJsonBtn: document.getElementById('modalExportJsonBtn'),
+        modalImportJsonBtn: document.getElementById('modalImportJsonBtn'),
+        modalImportFile: document.getElementById('modalImportFile'),
         firebaseConfigInput: document.getElementById('firebaseConfigInput'),
         saveFbCfgBtn: document.getElementById('saveFbCfgBtn'),
         resetFbCfgBtn: document.getElementById('resetFbCfgBtn'),
+
+        posterModal: document.getElementById('posterModal'),
+        posterCloseBtn: document.getElementById('posterCloseBtn'),
+        posterCanvas: document.getElementById('posterCanvas'),
+        posterLightBtn: document.getElementById('posterLightBtn'),
+        posterDarkBtn: document.getElementById('posterDarkBtn'),
+        posterDownloadBtn: document.getElementById('posterDownloadBtn'),
 
         fxStage: document.getElementById('fxStage'),
         fxCanvas: document.getElementById('fxCanvas'),
         fxModeBadge: document.getElementById('fxModeBadge'),
         fxCutinText: document.getElementById('fxCutinText'),
+        fxStampSub: document.querySelector('.fx-stamp-sub'),
         selfTestResult: document.getElementById('selfTestResult'),
       };
 
@@ -2219,14 +3597,19 @@
         return isInRange(key) && key <= maxCheckableKey();
       }
 
-      function setCheckIn(key, note) {
+      function setCheckIn(key, note, mood = '') {
         if (!canEditKey(key)) return false;
         const now = new Date();
         const existing = Object.hasOwn(state.doc.entries, key) ? state.doc.entries[key] : null;
         const cleanNote = typeof note === 'string' ? note.trim().slice(0, MAX_NOTE_LEN) : '';
+        const cleanMood = sanitizeMood(mood);
         const at = existing && existing.at ? existing.at : `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
-        state.doc.entries[key] = { at, note: cleanNote, updatedAt: Date.now() };
+        state.doc.entries[key] = { at, note: cleanNote, mood: cleanMood, updatedAt: Date.now() };
         delete state.doc.deletedEntries[key];
+        if (Object.hasOwn(state.doc.freezes, key)) {
+          delete state.doc.freezes[key];
+          state.doc.deletedFreezes[key] = Date.now();
+        }
         saveLocalAndQueueCloud();
         return !existing;
       }
@@ -2235,6 +3618,41 @@
         if (!Object.hasOwn(state.doc.entries, key)) return;
         delete state.doc.entries[key];
         state.doc.deletedEntries[key] = Date.now();
+        saveLocalAndQueueCloud();
+      }
+
+      function toggleFreezeDay(key) {
+        if (!isInRange(key) || key >= state.todayKey || Object.hasOwn(state.doc.entries, key)) return false;
+        if (Object.hasOwn(state.doc.freezes, key)) {
+          delete state.doc.freezes[key];
+          state.doc.deletedFreezes[key] = Date.now();
+          saveLocalAndQueueCloud();
+          return true;
+        }
+        const stats = computeStats(state.doc.entries, state.todayKey, state.doc.freezes);
+        if (stats.availableFreezes <= 0) {
+          showAlert('Bạn đã dùng hết Vé bảo vệ chuỗi hiện có (kiếm thêm 1 vé sau mỗi 14 ngày điểm danh).');
+          return false;
+        }
+        state.doc.freezes[key] = { updatedAt: Date.now() };
+        delete state.doc.deletedFreezes[key];
+        saveLocalAndQueueCloud();
+        return true;
+      }
+
+      function setMonthGoal(ym, target, label) {
+        if (!YM_RE.test(ym)) return false;
+        const t = Math.min(31, Math.max(1, Math.round(Number(target) || 0)));
+        const cleanLabel = typeof label === 'string' ? label.trim().slice(0, MAX_GOAL_LABEL_LEN) : '';
+        state.doc.monthGoals[ym] = { target: t, label: cleanLabel, updatedAt: Date.now() };
+        saveLocalAndQueueCloud();
+        return true;
+      }
+
+      function setMotto(text) {
+        const clean = typeof text === 'string' ? text.trim().slice(0, MAX_MOTTO_LEN) : '';
+        state.doc.motto = clean;
+        state.doc.mottoUpdatedAt = Date.now();
         saveLocalAndQueueCloud();
       }
 
@@ -2258,6 +3676,53 @@
         return task;
       }
 
+      function addTaskWithRepeat(dateKey, text, color = 'lime', time = '', repeatMode = 'none') {
+        const clean = typeof text === 'string' ? text.trim().slice(0, MAX_TASK_LEN) : '';
+        if (!clean || !isInRange(dateKey)) return 0;
+        const targets = [];
+        if (repeatMode === 'daily7') {
+          for (let i = 0; i < 7; i += 1) {
+            const k = addDays(dateKey, i);
+            if (k && isInRange(k)) targets.push(k);
+          }
+        } else if (repeatMode === 'weekly4') {
+          for (let i = 0; i < 4; i += 1) {
+            const k = addDays(dateKey, i * 7);
+            if (k && isInRange(k)) targets.push(k);
+          }
+        } else if (repeatMode === 'monthEnd') {
+          const ym = dateKey.slice(0, 7);
+          let cur = dateKey;
+          while (cur && cur.startsWith(ym) && targets.length < 31) {
+            if (isInRange(cur)) targets.push(cur);
+            cur = addDays(cur, 1);
+          }
+        } else {
+          targets.push(dateKey);
+        }
+        let added = 0;
+        for (const k of targets) {
+          if (addTask(k, clean, color, time)) added += 1;
+        }
+        return added;
+      }
+
+      function updateTask(dateKey, taskId, patch) {
+        const list = Object.hasOwn(state.doc.tasks, dateKey) ? state.doc.tasks[dateKey] : null;
+        if (!list) return false;
+        const item = list.find((t) => t.id === taskId);
+        if (!item) return false;
+        const nextText = typeof patch.text === 'string' ? patch.text.trim().slice(0, MAX_TASK_LEN) : item.text;
+        if (!nextText) return false;
+        item.text = nextText;
+        if (patch.time !== undefined) item.time = sanitizeTime(patch.time);
+        if (patch.color !== undefined && VALID_COLORS.has(patch.color)) item.color = patch.color;
+        item.updatedAt = Date.now();
+        state.doc.tasks[dateKey] = sortDayTasks(list);
+        saveLocalAndQueueCloud();
+        return true;
+      }
+
       function toggleTask(dateKey, taskId) {
         const list = Object.hasOwn(state.doc.tasks, dateKey) ? state.doc.tasks[dateKey] : null;
         if (!list) return;
@@ -2275,6 +3740,272 @@
         if (state.doc.tasks[dateKey].length === 0) delete state.doc.tasks[dateKey];
         state.doc.deletedTaskIds[taskId] = Date.now();
         saveLocalAndQueueCloud();
+      }
+
+      function addTemplate(text, color = 'lime', time = '') {
+        const clean = typeof text === 'string' ? text.trim().slice(0, MAX_TASK_LEN) : '';
+        if (!clean) return null;
+        if (state.doc.templates.length >= MAX_TEMPLATES) {
+          showAlert(`Chỉ lưu tối đa ${MAX_TEMPLATES} mẫu việc nhanh.`);
+          return null;
+        }
+        const tpl = {
+          id: `tpl_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+          text: clean,
+          color: VALID_COLORS.has(color) ? color : 'lime',
+          time: sanitizeTime(time),
+          updatedAt: Date.now(),
+        };
+        state.doc.templates.push(tpl);
+        saveLocalAndQueueCloud();
+        return tpl;
+      }
+
+      function deleteTemplate(tplId) {
+        state.doc.templates = state.doc.templates.filter((tp) => tp.id !== tplId);
+        state.doc.deletedTemplateIds[tplId] = Date.now();
+        saveLocalAndQueueCloud();
+      }
+
+      function getPastUnfinishedTasks() {
+        const out = [];
+        for (const d of ALL_DATES) {
+          if (d >= state.todayKey) break;
+          const list = Object.hasOwn(state.doc.tasks, d) ? state.doc.tasks[d] : null;
+          if (!list) continue;
+          for (const t of list) {
+            if (!t.done) out.push({ dateKey: d, task: t });
+          }
+        }
+        return out;
+      }
+
+      function rolloverPastTasks() {
+        if (!isInRange(state.todayKey)) return 0;
+        const pending = getPastUnfinishedTasks();
+        if (pending.length === 0) return 0;
+        const now = Date.now();
+        if (!Object.hasOwn(state.doc.tasks, state.todayKey)) state.doc.tasks[state.todayKey] = [];
+        const existingIds = new Set(state.doc.tasks[state.todayKey].map((t) => t.id));
+        for (const { dateKey, task } of pending) {
+          const rest = state.doc.tasks[dateKey].filter((t) => t.id !== task.id);
+          if (rest.length > 0) state.doc.tasks[dateKey] = rest;
+          else delete state.doc.tasks[dateKey];
+          if (!existingIds.has(task.id)) {
+            state.doc.tasks[state.todayKey].push({ ...task, updatedAt: now });
+          }
+        }
+        state.doc.tasks[state.todayKey] = sortDayTasks(state.doc.tasks[state.todayKey]);
+        saveLocalAndQueueCloud();
+        return pending.length;
+      }
+
+      /* ================= EXTERNAL CALENDAR (.ICS & GOOGLE CALENDAR) ================= */
+      function escapeIcsText(str) {
+        return String(str || '')
+          .replace(/\\/g, '\\\\')
+          .replace(/\r?\n/g, '\\n')
+          .replace(/;/g, '\\;')
+          .replace(/,/g, '\\,');
+      }
+
+      function buildIcsContent(dateKey, task) {
+        const ymd = dateKey.replace(/-/g, '');
+        const cleanTitle = escapeIcsText(task.text);
+        const uid = `${task.id}@dylan-2027.local`;
+        const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+        const lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Dylan 2027//Diem Danh//VI',
+          'CALSCALE:GREGORIAN',
+          'BEGIN:VEVENT',
+          `UID:${uid}`,
+          `DTSTAMP:${stamp}`,
+          `SUMMARY:${cleanTitle}`,
+          'DESCRIPTION:Nhắc lịch từ Dylan Điểm Danh 2026-2027',
+        ];
+        if (task.time && TIME_RE.test(task.time)) {
+          const [hh, mm] = task.time.split(':').map(Number);
+          const startStr = `${ymd}T${pad2(hh)}${pad2(mm)}00`;
+          const endTotal = Math.min(23 * 60 + 59, hh * 60 + mm + 30);
+          const endStr = `${ymd}T${pad2(Math.floor(endTotal / 60))}${pad2(endTotal % 60)}00`;
+          lines.push(`DTSTART:${startStr}`, `DTEND:${endStr}`);
+          lines.push('BEGIN:VALARM', 'TRIGGER:-PT0M', 'ACTION:DISPLAY', `DESCRIPTION:${cleanTitle}`, 'END:VALARM');
+        } else {
+          const nextDay = addDays(dateKey, 1) || dateKey;
+          lines.push(`DTSTART;VALUE=DATE:${ymd}`, `DTEND;VALUE=DATE:${nextDay.replace(/-/g, '')}`);
+        }
+        lines.push('END:VEVENT', 'END:VCALENDAR');
+        return lines.join('\r\n');
+      }
+
+      function buildGoogleCalendarUrl(dateKey, task) {
+        const ymd = dateKey.replace(/-/g, '');
+        let datesParam;
+        if (task.time && TIME_RE.test(task.time)) {
+          const [hh, mm] = task.time.split(':').map(Number);
+          const endTotal = Math.min(23 * 60 + 59, hh * 60 + mm + 30);
+          datesParam = `${ymd}T${pad2(hh)}${pad2(mm)}00/${ymd}T${pad2(Math.floor(endTotal / 60))}${pad2(endTotal % 60)}00`;
+        } else {
+          const nextDay = (addDays(dateKey, 1) || dateKey).replace(/-/g, '');
+          datesParam = `${ymd}/${nextDay}`;
+        }
+        let tz = 'Asia/Ho_Chi_Minh';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (_) {}
+        const q = new URLSearchParams({
+          action: 'TEMPLATE',
+          text: task.text,
+          dates: datesParam,
+          details: 'Từ Dylan Điểm Danh 2026–2027',
+          ctz: tz,
+        });
+        return `https://calendar.google.com/calendar/render?${q.toString()}`;
+      }
+
+      function downloadTaskIcs(dateKey, task) {
+        const ics = buildIcsContent(dateKey, task);
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `lich-${dateKey}-${task.id.slice(0, 8)}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      /* ================= FOCUS POMODORO TIMER ================= */
+      const focusTimer = {
+        active: false,
+        paused: false,
+        dateKey: '',
+        taskId: '',
+        taskText: '',
+        durationMin: 25,
+        remainingMs: 25 * 60 * 1000,
+        targetTs: 0,
+        intervalId: null,
+      };
+
+      function playTimerFinishChime() {
+        if (state.prefs.muted) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            g.gain.setValueAtTime(0.16, now + idx * 0.14);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.4);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.42);
+          });
+          setTimeout(() => ctx.close().catch(() => {}), 1200);
+        } catch (_) {}
+      }
+
+      function renderFocusTimerBar() {
+        el.focusTimerBar.classList.toggle('visible', focusTimer.active);
+        if (!focusTimer.active) return;
+        const leftMs = focusTimer.paused ? focusTimer.remainingMs : Math.max(0, focusTimer.targetTs - Date.now());
+        const totalSec = Math.ceil(leftMs / 1000);
+        el.ftTaskName.textContent = focusTimer.taskText || 'Phiên tập trung';
+        el.ftClock.textContent = `${pad2(Math.floor(totalSec / 60))}:${pad2(totalSec % 60)}`;
+        el.ftPauseBtn.textContent = focusTimer.paused ? 'Tiếp tục' : 'Tạm dừng';
+        el.focusTimerBar.querySelectorAll('[data-ft-min]').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.ftMin) === focusTimer.durationMin);
+        });
+      }
+
+      function tickFocusTimer() {
+        if (!focusTimer.active || focusTimer.paused) return;
+        const left = focusTimer.targetTs - Date.now();
+        if (left <= 0) {
+          focusTimer.remainingMs = 0;
+          focusTimer.paused = true;
+          clearInterval(focusTimer.intervalId);
+          focusTimer.intervalId = null;
+          renderFocusTimerBar();
+          playTimerFinishChime();
+          showAlert(`Hết ${focusTimer.durationMin} phút tập trung cho "${focusTimer.taskText}". Bấm "✓ Xong việc" nếu đã hoàn thành!`);
+          return;
+        }
+        renderFocusTimerBar();
+      }
+
+      function startFocusTimer(dateKey, taskId) {
+        const list = Object.hasOwn(state.doc.tasks, dateKey) ? state.doc.tasks[dateKey] : [];
+        const task = list.find((t) => t.id === taskId);
+        if (!task) return;
+        if (focusTimer.intervalId) clearInterval(focusTimer.intervalId);
+        focusTimer.active = true;
+        focusTimer.paused = false;
+        focusTimer.dateKey = dateKey;
+        focusTimer.taskId = taskId;
+        focusTimer.taskText = task.text;
+        focusTimer.remainingMs = focusTimer.durationMin * 60 * 1000;
+        focusTimer.targetTs = Date.now() + focusTimer.remainingMs;
+        focusTimer.intervalId = setInterval(tickFocusTimer, 500);
+        renderFocusTimerBar();
+      }
+
+      function setFocusDuration(mins) {
+        focusTimer.durationMin = mins;
+        focusTimer.remainingMs = mins * 60 * 1000;
+        focusTimer.paused = false;
+        focusTimer.targetTs = Date.now() + focusTimer.remainingMs;
+        if (focusTimer.active && !focusTimer.intervalId) {
+          focusTimer.intervalId = setInterval(tickFocusTimer, 500);
+        }
+        renderFocusTimerBar();
+      }
+
+      function togglePauseFocusTimer() {
+        if (!focusTimer.active) return;
+        if (focusTimer.paused) {
+          focusTimer.paused = false;
+          if (focusTimer.remainingMs <= 0) focusTimer.remainingMs = focusTimer.durationMin * 60 * 1000;
+          focusTimer.targetTs = Date.now() + focusTimer.remainingMs;
+          if (focusTimer.intervalId) clearInterval(focusTimer.intervalId);
+          focusTimer.intervalId = setInterval(tickFocusTimer, 500);
+        } else {
+          focusTimer.remainingMs = Math.max(0, focusTimer.targetTs - Date.now());
+          focusTimer.paused = true;
+          if (focusTimer.intervalId) {
+            clearInterval(focusTimer.intervalId);
+            focusTimer.intervalId = null;
+          }
+        }
+        renderFocusTimerBar();
+      }
+
+      function closeFocusTimer() {
+        focusTimer.active = false;
+        focusTimer.paused = false;
+        if (focusTimer.intervalId) {
+          clearInterval(focusTimer.intervalId);
+          focusTimer.intervalId = null;
+        }
+        renderFocusTimerBar();
+      }
+
+      function completeFocusTask() {
+        if (focusTimer.dateKey && focusTimer.taskId) {
+          const list = Object.hasOwn(state.doc.tasks, focusTimer.dateKey) ? state.doc.tasks[focusTimer.dateKey] : [];
+          const item = list.find((t) => t.id === focusTimer.taskId);
+          if (item && !item.done) {
+            toggleTask(focusTimer.dateKey, focusTimer.taskId);
+            renderAll();
+          }
+        }
+        closeFocusTimer();
       }
 
       /* ================= CELEBRATION FX ENGINE (4 PUNK-MANGA 60FPS FINISHERS) ================= */
@@ -2299,6 +4030,7 @@
       }
 
       function playFxSound(mode) {
+        if (state.prefs.muted) return;
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
@@ -2551,15 +4283,27 @@
         ctx.restore();
       }
 
-      function triggerCheckInFX(elapsedDay, streak, withSound = false, forceMode = null) {
+      function triggerCheckInFX(elapsedDay, streak, withSound = false, forceMode = null, milestoneName = '') {
         if (fxTimer) { clearTimeout(fxTimer); fxTimer = null; }
         if (fxAnimFrame) { cancelAnimationFrame(fxAnimFrame); fxAnimFrame = null; }
 
-        const mode = typeof forceMode === 'number' ? ((forceMode % 4) + 4) % 4 : fxCycleIndex;
-        fxCycleIndex = (mode + 1) % 4;
+        let mode;
+        if (typeof forceMode === 'number') {
+          mode = ((forceMode % 4) + 4) % 4;
+        } else if (state.prefs.fxPin !== 'auto') {
+          mode = Number(state.prefs.fxPin) || 0;
+        } else {
+          mode = fxCycleIndex;
+          fxCycleIndex = (mode + 1) % 4;
+        }
 
         el.fxModeBadge.textContent = FX_MODE_NAMES[mode];
         el.fxCutinText.textContent = `NGÀY ${elapsedDay} / 390 · CHUỖI ${streak} NGÀY`;
+        if (el.fxStampSub) {
+          el.fxStampSub.textContent = milestoneName
+            ? `★ MỞ KHÓA CỘT MỐC: ${milestoneName} ★`
+            : 'DYLAN · PUNK 2027 CAMPAIGN';
+        }
         el.fxStage.classList.remove('active');
         void el.fxStage.offsetWidth;
         el.fxStage.classList.add('active');
@@ -3280,6 +5024,14 @@
           state.fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
           state.fbAuth = firebase.auth();
           state.fbDb = firebase.firestore();
+          if (location.protocol === 'http:' || location.protocol === 'https:') {
+            state.fbAuth.getRedirectResult().catch((err) => {
+              const code = String((err && err.code) || '');
+              if (code && !code.includes('no-auth-event') && !code.includes('operation-not-supported')) {
+                showAlert(`Đăng nhập Google lỗi: ${err.message}`);
+              }
+            });
+          }
 
           state.fbAuth.onAuthStateChanged((user) => {
             if (state.fbUnsub) { state.fbUnsub(); state.fbUnsub = null; }
@@ -3334,7 +5086,95 @@
         el.firestoreRulesAlert.style.display = state.rulesBlocked ? 'block' : 'none';
       }
 
-      function renderHeroAndStats(stats) {
+      function applyThemeAndPrefsUI() {
+        document.documentElement.dataset.theme = state.prefs.theme === 'dark' ? 'dark' : 'light';
+        el.appShell.classList.toggle('focus-mode', Boolean(state.prefs.focusMode));
+
+        el.soundToggleBtn.textContent = state.prefs.muted ? '🔇' : '🔊';
+        el.soundToggleBtn.classList.toggle('active', Boolean(state.prefs.muted));
+        el.soundToggleBtn.setAttribute('aria-pressed', String(!state.prefs.muted));
+
+        el.themeToggleBtn.textContent = state.prefs.theme === 'dark' ? '🌙' : '☀';
+        el.themeToggleBtn.classList.toggle('active', state.prefs.theme === 'dark');
+        el.themeToggleBtn.setAttribute('aria-pressed', String(state.prefs.theme === 'dark'));
+
+        el.focusToggleBtn.classList.toggle('active', Boolean(state.prefs.focusMode));
+        el.focusToggleBtn.setAttribute('aria-pressed', String(Boolean(state.prefs.focusMode)));
+
+        el.fxPinSelect.value = state.prefs.fxPin || 'auto';
+        el.posterLightBtn.classList.toggle('btn-primary', state.prefs.posterTheme !== 'dark');
+        el.posterDarkBtn.classList.toggle('btn-primary', state.prefs.posterTheme === 'dark');
+      }
+
+      const twoStepTimers = new WeakMap();
+      function resetTwoStepButton(btn, defaultLabel) {
+        if (!btn) return;
+        const old = twoStepTimers.get(btn);
+        if (old) { clearTimeout(old); twoStepTimers.delete(btn); }
+        delete btn.dataset.armed;
+        btn.classList.remove('confirm-arm');
+        if (defaultLabel) btn.textContent = defaultLabel;
+      }
+
+      function handleTwoStepButton(btn, defaultLabel, armedLabel, onConfirm) {
+        if (!btn) return;
+        if (btn.dataset.armed === '1') {
+          resetTwoStepButton(btn, defaultLabel);
+          onConfirm();
+          return;
+        }
+        btn.dataset.armed = '1';
+        btn.textContent = armedLabel;
+        btn.classList.add('confirm-arm');
+        const tid = setTimeout(() => resetTwoStepButton(btn, defaultLabel), 3500);
+        twoStepTimers.set(btn, tid);
+      }
+
+      function scrollToInspectorOnMobile() {
+        if ((window.innerWidth || 1280) > 920 || !el.inspectorPanel) return;
+        el.inspectorPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el.inspectorPanel.classList.remove('inspector-flash');
+        void el.inspectorPanel.offsetWidth;
+        el.inspectorPanel.classList.add('inspector-flash');
+      }
+
+      function syncMoodButtons(container, activeMood) {
+        if (!container) return;
+        container.querySelectorAll('.mood-chip').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.mood === activeMood);
+        });
+      }
+
+      function makeHmCell(d) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'hm-cell';
+        const checked = Object.hasOwn(state.doc.entries, d);
+        const frozen = !checked && Object.hasOwn(state.doc.freezes, d);
+        const hasNote = checked && Boolean(state.doc.entries[d].note);
+        const hasTasks = Object.hasOwn(state.doc.tasks, d) && state.doc.tasks[d].length > 0;
+        if (checked) cell.classList.add('checked');
+        if (frozen) cell.classList.add('frozen');
+        if (hasNote) cell.classList.add('has-note');
+        if (hasTasks) cell.classList.add('has-tasks');
+        if (!checked && !frozen && d < state.todayKey) cell.classList.add('missed');
+        if (!checked && !frozen && d > state.todayKey) cell.classList.add('future');
+        if (d === state.todayKey) cell.classList.add('is-today');
+        if (d === state.selectedKey) cell.classList.add('is-selected');
+        cell.title = `${d}${checked ? ' · Đã điểm danh' : (frozen ? ' · Vé bảo vệ chuỗi' : '')}${hasTasks ? ` · ${state.doc.tasks[d].length} việc` : ''}`;
+        cell.setAttribute('aria-label', cell.title);
+        cell.addEventListener('click', () => {
+          state.activeYm = d.slice(0, 7);
+          state.selectedKey = d;
+          state.editingTaskId = null;
+          state.calMenuTaskId = null;
+          renderAll();
+          scrollToInspectorOnMobile();
+        });
+        return cell;
+      }
+
+      function renderHeroAndStats(stats, analytics) {
         const today = state.todayKey;
         const todayInRange = isInRange(today);
         const todayChecked = todayInRange && Object.hasOwn(state.doc.entries, today);
@@ -3348,6 +5188,8 @@
         } else {
           el.heroCampaignDay.textContent = `Ngày ${stats.elapsedDays} / ${stats.totalDays}`;
         }
+        el.heroRankPill.textContent = analytics.currentRank;
+        el.heroMottoText.textContent = state.doc.motto || DEFAULT_MOTTO;
 
         const offset = RING_CIRCUMFERENCE * (1 - stats.rateTotal / 100);
         el.heroRingFill.style.strokeDasharray = RING_CIRCUMFERENCE.toFixed(2);
@@ -3356,13 +5198,18 @@
 
         el.heroNoteInput.disabled = !todayInRange;
         el.heroStampBtn.disabled = !todayInRange;
+        el.heroMoodPicker.querySelectorAll('.mood-chip').forEach((b) => { b.disabled = !todayInRange; });
+        resetTwoStepButton(el.heroUndoBtn, 'Hủy hôm nay');
+
         if (!todayInRange) {
           el.heroNoteInput.value = '';
+          state.heroMoodDraft = '';
           el.heroStampBtn.textContent = today < START_DATE ? 'CHƯA TỚI KỲ ĐIỂM DANH' : 'ĐÃ HẾT KỲ 2027';
           el.heroUndoBtn.hidden = true;
         } else if (todayChecked) {
           const entry = state.doc.entries[today];
           el.heroNoteInput.value = entry.note;
+          state.heroMoodDraft = entry.mood || '';
           el.heroStampBtn.textContent = `ĐÃ ĐIỂM DANH ✓ (${entry.at || 'OK'})`;
           el.heroUndoBtn.hidden = false;
         } else {
@@ -3370,6 +5217,7 @@
           el.heroStampBtn.textContent = 'ĐIỂM DANH HÔM NAY';
           el.heroUndoBtn.hidden = true;
         }
+        syncMoodButtons(el.heroMoodPicker, state.heroMoodDraft);
 
         el.statChecked.textContent = `${stats.checkedCount} / ${stats.totalDays}`;
         el.statRate.textContent = stats.elapsedDays > 0
@@ -3377,14 +5225,61 @@
           : 'Chưa bắt đầu kỳ';
         el.statCurrentStreak.textContent = `${stats.currentStreak} ngày`;
         el.statStreakHint.textContent = stats.currentStreak > 0
-          ? (todayChecked ? 'Đang giữ nhịp hôm nay' : 'Điểm danh hôm nay để nối chuỗi')
-          : 'Bắt đầu chuỗi mới hôm nay';
+          ? (todayChecked ? `Đang giữ nhịp · ❄ ${stats.availableFreezes} vé` : `Điểm danh để nối chuỗi · ❄ ${stats.availableFreezes} vé`)
+          : `Bắt đầu chuỗi · ❄ ${stats.availableFreezes} vé`;
         el.statBestStreak.textContent = `${stats.bestStreak} ngày`;
         el.statCountdown.textContent = `${stats.remainingDays} ngày`;
         el.heatmapSummary.textContent = `${stats.checkedCount} / ${stats.totalDays} ngày (${stats.rateTotal}%)`;
       }
 
+      function renderHeatmapWeeks() {
+        el.heatmapWeeks.textContent = '';
+        const startDt = parseKey(START_DATE);
+        const mondayOffset = (startDt.getDay() + 6) % 7;
+        let cur = addDays(START_DATE, -mondayOffset);
+        let prevLabelYm = '';
+
+        for (let w = 0; w < 57; w += 1) {
+          if (!cur || cur > END_DATE) break;
+          const col = document.createElement('div');
+          col.className = 'hm-week-col';
+          const lbl = document.createElement('div');
+          lbl.className = 'hm-week-label';
+          let colLabel = '';
+          const cellsWrap = document.createElement('div');
+          cellsWrap.className = 'hm-week-cells';
+
+          for (let dow = 0; dow < 7; dow += 1) {
+            if (cur && isInRange(cur)) {
+              const ym = cur.slice(0, 7);
+              if (cur.slice(8, 10) === '01' || (w === 0 && dow === 0)) {
+                if (ym !== prevLabelYm) {
+                  colLabel = `${cur.slice(5, 7)}/${cur.slice(2, 4)}`;
+                  prevLabelYm = ym;
+                }
+              }
+              cellsWrap.appendChild(makeHmCell(cur));
+            } else {
+              const pad = document.createElement('div');
+              pad.className = 'hm-cell-pad';
+              cellsWrap.appendChild(pad);
+            }
+            cur = addDays(cur, 1);
+          }
+          lbl.textContent = colLabel;
+          col.append(lbl, cellsWrap);
+          el.heatmapWeeks.appendChild(col);
+        }
+      }
+
       function renderHeatmap() {
+        const isWeeks = state.prefs.hmView === 'weeks';
+        el.hmViewMonthsBtn.classList.toggle('active', !isWeeks);
+        el.hmViewWeeksBtn.classList.toggle('active', isWeeks);
+        el.heatmapMonths.hidden = isWeeks;
+        el.heatmapWeeksWrap.hidden = !isWeeks;
+        if (el.hmMobileHint) el.hmMobileHint.style.display = isWeeks ? 'none' : '';
+
         el.monthTabs.textContent = '';
         el.heatmapMonths.textContent = '';
 
@@ -3405,51 +5300,103 @@
           tab.addEventListener('click', () => {
             state.activeYm = m.ym;
             if (!state.selectedKey.startsWith(m.ym)) state.selectedKey = mDates[0];
+            state.editingTaskId = null;
+            state.calMenuTaskId = null;
             renderAll();
           });
           el.monthTabs.appendChild(tab);
 
-          const group = document.createElement('div');
-          group.className = `hm-month-group${m.ym === state.activeYm ? ' active-month' : ''}`;
-          const label = document.createElement('div');
-          label.className = 'hm-month-label';
-          label.textContent = m.label;
-          const cells = document.createElement('div');
-          cells.className = 'hm-cells';
-
-          for (const d of mDates) {
-            const cell = document.createElement('button');
-            cell.type = 'button';
-            cell.className = 'hm-cell';
-            const checked = Object.hasOwn(state.doc.entries, d);
-            const hasNote = checked && Boolean(state.doc.entries[d].note);
-            const hasTasks = Object.hasOwn(state.doc.tasks, d) && state.doc.tasks[d].length > 0;
-            if (checked) cell.classList.add('checked');
-            if (hasNote) cell.classList.add('has-note');
-            if (hasTasks) cell.classList.add('has-tasks');
-            if (!checked && d < state.todayKey) cell.classList.add('missed');
-            if (!checked && d > state.todayKey) cell.classList.add('future');
-            if (d === state.todayKey) cell.classList.add('is-today');
-            if (d === state.selectedKey) cell.classList.add('is-selected');
-            cell.title = `${d}${checked ? ' · Đã điểm danh' : ''}${hasTasks ? ` · ${state.doc.tasks[d].length} việc` : ''}`;
-            cell.setAttribute('aria-label', cell.title);
-            cell.addEventListener('click', () => {
-              state.activeYm = d.slice(0, 7);
-              state.selectedKey = d;
-              renderAll();
-            });
-            cells.appendChild(cell);
+          if (!isWeeks) {
+            const group = document.createElement('div');
+            group.className = `hm-month-group${m.ym === state.activeYm ? ' active-month' : ''}`;
+            const label = document.createElement('div');
+            label.className = 'hm-month-label';
+            label.textContent = m.label;
+            const cells = document.createElement('div');
+            cells.className = 'hm-cells';
+            for (const d of mDates) cells.appendChild(makeHmCell(d));
+            group.append(label, cells);
+            el.heatmapMonths.appendChild(group);
           }
-
-          group.append(label, cells);
-          el.heatmapMonths.appendChild(group);
         }
 
-        // On mobile horizontal carousel, gently align active month card horizontally without jumping vertical scroll
-        const activeCard = el.heatmapMonths.querySelector('.hm-month-group.active-month');
-        if (activeCard && el.heatmapMonths.scrollWidth > el.heatmapMonths.clientWidth + 4) {
-          el.heatmapMonths.scrollLeft = Math.max(0, activeCard.offsetLeft - 8);
+        if (isWeeks) {
+          renderHeatmapWeeks();
+        } else {
+          const activeCard = el.heatmapMonths.querySelector('.hm-month-group.active-month');
+          if (activeCard && el.heatmapMonths.scrollWidth > el.heatmapMonths.clientWidth + 4) {
+            el.heatmapMonths.scrollLeft = Math.max(0, activeCard.offsetLeft - 8);
+          }
         }
+      }
+
+      function renderAnalyticsDrawer(analytics) {
+        const { stats, unlocked, currentRank, nextMilestone, weekdayRates, moodCounts } = analytics;
+        el.drawerRankBadge.textContent = `Cấp bậc: ${currentRank}`;
+        el.drawerFreezeBadge.textContent = `❄ Vé bảo vệ: ${stats.availableFreezes} (đã dùng ${stats.usedFreezes}/${stats.earnedFreezes})`;
+
+        el.milestoneGrid.textContent = '';
+        for (const m of unlocked) {
+          const box = document.createElement('div');
+          box.className = `milestone-badge${m.unlocked ? ' unlocked' : ''}`;
+          const dEl = document.createElement('div');
+          dEl.className = 'milestone-days';
+          dEl.textContent = `${m.unlocked ? '★ ' : ''}${m.days}D`;
+          const nEl = document.createElement('div');
+          nEl.className = 'milestone-name';
+          nEl.textContent = m.name;
+          box.append(dEl, nEl);
+          el.milestoneGrid.appendChild(box);
+        }
+
+        if (nextMilestone) {
+          const pct = Math.min(100, Math.round((nextMilestone.current / nextMilestone.days) * 100));
+          el.milestoneNextText.textContent = `Mốc kế: ${nextMilestone.name} (${nextMilestone.current}/${nextMilestone.days})`;
+          el.nextMilestoneBar.style.width = `${pct}%`;
+        } else {
+          el.milestoneNextText.textContent = 'Đã chinh phục đủ 8 cột mốc!';
+          el.nextMilestoneBar.style.width = '100%';
+        }
+
+        el.weekdayChart.textContent = '';
+        let best = null;
+        let weak = null;
+        for (const wd of weekdayRates) {
+          if (wd.total > 0) {
+            if (!best || wd.rate > best.rate) best = wd;
+            if (!weak || wd.rate < weak.rate) weak = wd;
+          }
+        }
+        for (const wd of weekdayRates) {
+          const col = document.createElement('div');
+          col.className = 'wd-col';
+          const pct = document.createElement('span');
+          pct.className = 'wd-pct';
+          pct.textContent = wd.total > 0 ? `${wd.rate}%` : '—';
+          const wrap = document.createElement('div');
+          wrap.className = 'wd-bar-wrap';
+          const bar = document.createElement('div');
+          bar.className = 'wd-bar';
+          if (best && wd === best && wd.rate > 0) bar.classList.add('best');
+          else if (weak && wd === weak && wd.rate < (best ? best.rate : 100)) bar.classList.add('weak');
+          bar.style.height = `${wd.total > 0 ? Math.max(4, wd.rate) : 4}%`;
+          wrap.appendChild(bar);
+          const lbl = document.createElement('span');
+          lbl.className = 'wd-label';
+          lbl.textContent = wd.label;
+          col.append(pct, wrap, lbl);
+          el.weekdayChart.appendChild(col);
+        }
+        el.rhythmInsight.textContent = best && stats.elapsedDays > 0
+          ? `Đều nhất: ${best.label} (${best.rate}%)${weak && weak !== best ? ` · Hay lỡ: ${weak.label} (${weak.rate}%)` : ''}`
+          : 'Chưa đủ dữ liệu';
+
+        const moodParts = Object.entries(MOOD_META)
+          .filter(([k]) => moodCounts[k] > 0)
+          .map(([k, lbl]) => `${lbl}: ${moodCounts[k]}`);
+        el.moodStats.textContent = moodParts.length > 0
+          ? `Nhịp trạng thái: ${moodParts.join(' · ')}`
+          : 'Nhịp trạng thái: Chưa gắn nhãn tâm trạng khi điểm danh.';
       }
 
       function renderCalendar() {
@@ -3459,6 +5406,19 @@
         el.prevMonthBtn.disabled = idx <= 0;
         el.nextMonthBtn.disabled = idx >= MONTHS.length - 1;
         el.todayBtn.disabled = !isInRange(state.todayKey);
+
+        const mDates = ALL_DATES.filter((d) => d.startsWith(cur.ym));
+        const mChecked = mDates.filter((d) => Object.hasOwn(state.doc.entries, d)).length;
+        const savedGoal = Object.hasOwn(state.doc.monthGoals, cur.ym) ? state.doc.monthGoals[cur.ym] : null;
+        const target = savedGoal ? Math.min(mDates.length, savedGoal.target) : mDates.length;
+        const goalPct = target > 0 ? Math.min(100, Math.round((mChecked / target) * 100)) : 0;
+        el.monthGoalTitle.textContent = `Mục tiêu tháng: ${mChecked} / ${target} ngày (${goalPct}%)`;
+        el.monthGoalFill.style.width = `${goalPct}%`;
+        el.monthGoalLabelView.textContent = savedGoal && savedGoal.label ? savedGoal.label : '';
+        if (el.monthGoalEditForm.hidden) {
+          el.monthGoalTargetInput.value = String(target);
+          el.monthGoalLabelInput.value = savedGoal ? savedGoal.label : '';
+        }
 
         el.calGrid.textContent = '';
         const firstDay = new Date(cur.year, cur.month - 1, 1);
@@ -3494,6 +5454,7 @@
           cell.tabIndex = 0;
 
           const checked = Object.hasOwn(state.doc.entries, key);
+          const frozen = !checked && Object.hasOwn(state.doc.freezes, key);
           if (checked) {
             cell.classList.add('checked');
             const badgeWrap = document.createElement('span');
@@ -3510,6 +5471,12 @@
             badge.textContent = '✓';
             badgeWrap.appendChild(badge);
             top.appendChild(badgeWrap);
+          } else if (frozen) {
+            cell.classList.add('frozen');
+            const badge = document.createElement('span');
+            badge.className = 'cal-check-badge freeze';
+            badge.textContent = '❄';
+            top.appendChild(badge);
           } else if (key < state.todayKey) {
             cell.classList.add('missed');
           } else if (key > state.todayKey) {
@@ -3529,7 +5496,6 @@
               pill.type = 'button';
               pill.className = `cal-task-pill${task.done ? ' done' : ''}`;
               pill.dataset.color = task.color;
-              pill.title = task.text;
 
               const circle = document.createElement('span');
               circle.className = 'cal-task-circle';
@@ -3566,7 +5532,10 @@
 
           const selectDay = () => {
             state.selectedKey = key;
+            state.editingTaskId = null;
+            state.calMenuTaskId = null;
             renderAll();
+            scrollToInspectorOnMobile();
           };
           cell.addEventListener('click', selectDay);
           cell.addEventListener('keydown', (e) => {
@@ -3579,13 +5548,55 @@
         }
       }
 
-      function renderInspectorAndLog() {
+      function renderTemplatesBar() {
+        el.templateBar.textContent = '';
+        if (!state.doc.templates || state.doc.templates.length === 0) {
+          el.templateBar.hidden = true;
+          return;
+        }
+        el.templateBar.hidden = false;
+        const lbl = document.createElement('span');
+        lbl.className = 'masthead-tag';
+        lbl.style.margin = '0 4px 0 0';
+        lbl.textContent = 'Mẫu nhanh:';
+        el.templateBar.appendChild(lbl);
+
+        for (const tp of state.doc.templates) {
+          const chip = document.createElement('span');
+          chip.className = 'template-chip';
+          const applyBtn = document.createElement('button');
+          applyBtn.type = 'button';
+          applyBtn.style.cssText = 'border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0;';
+          applyBtn.textContent = tp.time ? `${tp.time} · ${tp.text}` : tp.text;
+          applyBtn.addEventListener('click', () => {
+            addTask(state.selectedKey, tp.text, tp.color, tp.time);
+            renderAll();
+          });
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'template-chip-del';
+          delBtn.textContent = '×';
+          delBtn.setAttribute('aria-label', `Xóa mẫu ${tp.text}`);
+          delBtn.addEventListener('click', () => {
+            deleteTemplate(tp.id);
+            renderAll();
+          });
+          chip.append(applyBtn, delBtn);
+          el.templateBar.appendChild(chip);
+        }
+      }
+
+      function renderInspectorAndLog(stats) {
         const key = state.selectedKey;
         const editable = canEditKey(key);
         const checked = Object.hasOwn(state.doc.entries, key);
+        const frozen = !checked && Object.hasOwn(state.doc.freezes, key);
+        const pastMissed = editable && !checked && key < state.todayKey;
 
         el.inspectorDateTitle.textContent = formatDisplayDate(key);
         el.inspectorBadge.className = 'day-badge';
+        resetTwoStepButton(el.inspectorUncheckBtn, 'Bỏ điểm danh');
+        el.inspectorMoodPicker.querySelectorAll('.mood-chip').forEach((b) => { b.disabled = !editable; });
 
         if (!editable) {
           el.inspectorBadge.textContent = 'Ngày tương lai (chỉ lên lịch)';
@@ -3595,30 +5606,60 @@
           el.inspectorNoteInput.disabled = true;
           el.inspectorSaveBtn.disabled = true;
           el.inspectorSaveBtn.textContent = 'Chưa tới ngày';
+          el.inspectorFreezeBtn.hidden = true;
           el.inspectorUncheckBtn.hidden = true;
+          state.inspectorMoodDraft = '';
         } else if (checked) {
           const entry = state.doc.entries[key];
-          el.inspectorBadge.textContent = 'Đã điểm danh';
+          el.inspectorBadge.textContent = entry.mood && MOOD_META[entry.mood] ? `Đã điểm danh · ${MOOD_META[entry.mood]}` : 'Đã điểm danh';
           el.inspectorBadge.classList.add('done');
           el.inspectorTimeLabel.textContent = entry.at ? `Đã lưu lúc ${entry.at}` : 'Đã lưu điểm danh';
           el.inspectorNoteInput.disabled = false;
           el.inspectorNoteInput.value = entry.note;
           el.inspectorSaveBtn.disabled = false;
           el.inspectorSaveBtn.textContent = 'Cập nhật ghi chú';
+          el.inspectorFreezeBtn.hidden = true;
           el.inspectorUncheckBtn.hidden = false;
+          state.inspectorMoodDraft = entry.mood || '';
+        } else if (frozen) {
+          el.inspectorBadge.textContent = '❄ Vé bảo vệ chuỗi';
+          el.inspectorBadge.classList.add('frozen');
+          el.inspectorTimeLabel.textContent = 'Ngày này đang được bảo vệ giữ chuỗi (có thể gỡ vé hoặc điểm danh bù).';
+          el.inspectorNoteInput.disabled = false;
+          el.inspectorNoteInput.value = '';
+          el.inspectorSaveBtn.disabled = false;
+          el.inspectorSaveBtn.textContent = 'Điểm danh ngày này';
+          el.inspectorFreezeBtn.hidden = false;
+          el.inspectorFreezeBtn.textContent = 'Gỡ vé bảo vệ';
+          el.inspectorUncheckBtn.hidden = true;
+          state.inspectorMoodDraft = '';
         } else {
-          el.inspectorBadge.textContent = key < state.todayKey ? 'Bỏ lỡ (có thể bù)' : 'Chưa điểm danh';
-          el.inspectorTimeLabel.textContent = key < state.todayKey
-            ? 'Bạn có thể điểm danh bù và ghi chú cho ngày này.'
+          el.inspectorBadge.textContent = pastMissed ? 'Bỏ lỡ (có thể bù)' : 'Chưa điểm danh';
+          el.inspectorTimeLabel.textContent = pastMissed
+            ? 'Bạn có thể điểm danh bù hoặc dùng ❄ Vé bảo vệ để giữ chuỗi.'
             : 'Sẵn sàng điểm danh cho hôm nay.';
           el.inspectorNoteInput.disabled = false;
           el.inspectorNoteInput.value = '';
           el.inspectorSaveBtn.disabled = false;
           el.inspectorSaveBtn.textContent = 'Điểm danh ngày này';
+          el.inspectorFreezeBtn.hidden = !pastMissed;
+          el.inspectorFreezeBtn.textContent = `❄ Dùng vé bảo vệ (${stats.availableFreezes})`;
           el.inspectorUncheckBtn.hidden = true;
         }
+        syncMoodButtons(el.inspectorMoodPicker, state.inspectorMoodDraft);
 
-        // Day tasks list (available for ALL dates in campaign, including future)
+        // Rollover banner
+        const pastPending = getPastUnfinishedTasks();
+        if (pastPending.length > 0 && isInRange(state.todayKey)) {
+          el.rolloverBanner.hidden = false;
+          el.rolloverText.textContent = `Còn ${pastPending.length} việc chưa xong từ các ngày trước.`;
+        } else {
+          el.rolloverBanner.hidden = true;
+        }
+
+        renderTemplatesBar();
+
+        // Day tasks list
         const dayTasks = Object.hasOwn(state.doc.tasks, key) ? state.doc.tasks[key] : [];
         el.taskCountBadge.textContent = `${dayTasks.length} việc`;
         el.taskDetailList.textContent = '';
@@ -3643,8 +5684,8 @@
               toggleTask(key, task.id);
               renderAll();
             });
-
             item.appendChild(toggleBtn);
+
             if (task.time) {
               const tBadge = document.createElement('span');
               tBadge.className = 'task-time-badge';
@@ -3655,10 +5696,46 @@
             const txt = document.createElement('span');
             txt.className = 'task-detail-text';
             txt.textContent = task.text;
+            item.appendChild(txt);
+
+            const actions = document.createElement('div');
+            actions.className = 'task-item-actions';
+
+            const focusBtn = document.createElement('button');
+            focusBtn.type = 'button';
+            focusBtn.className = 'task-mini-btn';
+            focusBtn.textContent = '▶';
+            focusBtn.title = 'Bắt đầu phiên tập trung cho việc này';
+            focusBtn.setAttribute('aria-label', 'Bấm giờ tập trung');
+            focusBtn.addEventListener('click', () => startFocusTimer(key, task.id));
+
+            const calBtn = document.createElement('button');
+            calBtn.type = 'button';
+            calBtn.className = 'task-mini-btn';
+            calBtn.textContent = '📅';
+            calBtn.title = 'Đẩy sang Google Calendar / Lịch máy để nhận nhắc chuông';
+            calBtn.setAttribute('aria-label', 'Đẩy vào Lịch điện thoại');
+            calBtn.addEventListener('click', () => {
+              state.calMenuTaskId = state.calMenuTaskId === task.id ? null : task.id;
+              state.editingTaskId = null;
+              renderInspectorAndLog(stats);
+            });
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'task-mini-btn';
+            editBtn.textContent = '✎';
+            editBtn.title = 'Sửa nội dung, giờ hoặc màu';
+            editBtn.setAttribute('aria-label', 'Sửa việc này');
+            editBtn.addEventListener('click', () => {
+              state.editingTaskId = state.editingTaskId === task.id ? null : task.id;
+              state.calMenuTaskId = null;
+              renderInspectorAndLog(stats);
+            });
 
             const delBtn = document.createElement('button');
             delBtn.type = 'button';
-            delBtn.className = 'task-del-btn';
+            delBtn.className = 'task-mini-btn del';
             delBtn.textContent = '×';
             delBtn.setAttribute('aria-label', 'Xóa việc này');
             delBtn.addEventListener('click', () => {
@@ -3666,118 +5743,592 @@
               renderAll();
             });
 
-            item.append(txt, delBtn);
+            actions.append(focusBtn, calBtn, editBtn, delBtn);
+            item.appendChild(actions);
+
+            if (state.editingTaskId === task.id) {
+              const editBox = document.createElement('div');
+              editBox.className = 'task-inline-panel';
+              const textIn = document.createElement('input');
+              textIn.type = 'text';
+              textIn.maxLength = MAX_TASK_LEN;
+              textIn.className = 'input-ctrl';
+              textIn.style.flex = '1 1 140px';
+              textIn.value = task.text;
+              const timeIn = document.createElement('input');
+              timeIn.type = 'time';
+              timeIn.className = 'input-ctrl';
+              timeIn.style.width = '106px';
+              timeIn.value = task.time || '';
+              const colSel = document.createElement('select');
+              colSel.className = 'input-ctrl';
+              colSel.style.width = '92px';
+              [
+                ['lime', 'Xanh lá'],
+                ['amber', 'Vàng'],
+                ['crimson', 'Đỏ hồng'],
+                ['sky', 'Xanh dương'],
+              ].forEach(([val, lbl]) => {
+                const o = document.createElement('option');
+                o.value = val;
+                o.textContent = lbl;
+                if (val === task.color) o.selected = true;
+                colSel.appendChild(o);
+              });
+              const saveBtn = document.createElement('button');
+              saveBtn.type = 'button';
+              saveBtn.className = 'btn btn-primary btn-sm';
+              saveBtn.style.minHeight = '30px';
+              saveBtn.textContent = 'Lưu';
+              saveBtn.addEventListener('click', () => {
+                if (updateTask(key, task.id, { text: textIn.value, time: timeIn.value, color: colSel.value })) {
+                  state.editingTaskId = null;
+                  renderAll();
+                }
+              });
+              const cancelBtn = document.createElement('button');
+              cancelBtn.type = 'button';
+              cancelBtn.className = 'btn btn-sm';
+              cancelBtn.style.minHeight = '30px';
+              cancelBtn.textContent = 'Hủy';
+              cancelBtn.addEventListener('click', () => {
+                state.editingTaskId = null;
+                renderInspectorAndLog(stats);
+              });
+              editBox.append(textIn, timeIn, colSel, saveBtn, cancelBtn);
+              item.appendChild(editBox);
+            } else if (state.calMenuTaskId === task.id) {
+              const calBox = document.createElement('div');
+              calBox.className = 'task-inline-panel';
+              const gLink = document.createElement('a');
+              gLink.className = 'btn btn-primary btn-sm';
+              gLink.style.cssText = 'min-height:30px;text-decoration:none;font-size:0.74rem;';
+              gLink.href = buildGoogleCalendarUrl(key, task);
+              gLink.target = '_blank';
+              gLink.rel = 'noopener noreferrer';
+              gLink.textContent = 'Google Calendar';
+              const icsBtn = document.createElement('button');
+              icsBtn.type = 'button';
+              icsBtn.className = 'btn btn-sm';
+              icsBtn.style.cssText = 'min-height:30px;font-size:0.74rem;';
+              icsBtn.textContent = '⬇ Tải lịch .ics (iOS/Android)';
+              icsBtn.addEventListener('click', () => downloadTaskIcs(key, task));
+              calBox.append(gLink, icsBtn);
+              item.appendChild(calBox);
+            }
+
             el.taskDetailList.appendChild(item);
           }
         }
 
-        // Month log (check-in entries + task summaries)
-        const monthDays = ALL_DATES.filter((d) =>
-          d.startsWith(state.activeYm) &&
-          (Object.hasOwn(state.doc.entries, d) || (Object.hasOwn(state.doc.tasks, d) && state.doc.tasks[d].length > 0))
-        ).reverse();
+        // Sub-tabs: Month Log vs Upcoming
+        const isUpcoming = state.logTab === 'upcoming';
+        el.tabMonthLogBtn.classList.toggle('active', !isUpcoming);
+        el.tabMonthLogBtn.setAttribute('aria-selected', String(!isUpcoming));
+        el.tabUpcomingBtn.classList.toggle('active', isUpcoming);
+        el.tabUpcomingBtn.setAttribute('aria-selected', String(isUpcoming));
+        el.monthLogPane.hidden = isUpcoming;
+        el.upcomingPane.hidden = !isUpcoming;
 
-        el.monthLogCount.textContent = `${monthDays.length} ngày`;
-        el.monthLogList.textContent = '';
+        if (!isUpcoming) {
+          const q = (state.logQuery || '').trim().toLowerCase();
+          const monthDays = ALL_DATES.filter((d) => {
+            if (!d.startsWith(state.activeYm)) return false;
+            const entry = Object.hasOwn(state.doc.entries, d) ? state.doc.entries[d] : null;
+            const frozenDay = !entry && Object.hasOwn(state.doc.freezes, d);
+            const dTasks = Object.hasOwn(state.doc.tasks, d) ? state.doc.tasks[d] : [];
+            if (!entry && !frozenDay && dTasks.length === 0) return false;
+            if (state.logFilter === 'undone' && !dTasks.some((t) => !t.done)) return false;
+            if (state.logFilter === 'noted' && !(entry && entry.note)) return false;
+            if (q) {
+              const hay = `${entry ? entry.note : ''} ${dTasks.map((t) => t.text).join(' ')}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          }).reverse();
 
-        if (monthDays.length === 0) {
-          const empty = document.createElement('div');
-          empty.className = 'empty-msg';
-          empty.textContent = 'Tháng này chưa có điểm danh hay ghi chú nào.';
-          el.monthLogList.appendChild(empty);
-          return;
+          el.monthLogCount.textContent = `${monthDays.length} ngày`;
+          el.monthLogList.textContent = '';
+
+          if (monthDays.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-msg';
+            empty.textContent = q || state.logFilter !== 'all' ? 'Không có ngày nào khớp bộ lọc.' : 'Tháng này chưa có điểm danh hay ghi chú nào.';
+            el.monthLogList.appendChild(empty);
+          } else {
+            for (const d of monthDays) {
+              const item = document.createElement('div');
+              item.className = 'log-item';
+              item.tabIndex = 0;
+              item.setAttribute('role', 'button');
+
+              const entry = Object.hasOwn(state.doc.entries, d) ? state.doc.entries[d] : null;
+              const frozenDay = !entry && Object.hasOwn(state.doc.freezes, d);
+              const dTasks = Object.hasOwn(state.doc.tasks, d) ? state.doc.tasks[d] : [];
+              const doneCount = dTasks.filter((t) => t.done).length;
+
+              const top = document.createElement('div');
+              top.className = 'log-item-top';
+              const left = document.createElement('span');
+              left.textContent = formatDisplayDate(d);
+              const right = document.createElement('span');
+              const parts = [];
+              if (entry) parts.push(`✓ ${entry.at || 'OK'}${entry.mood && MOOD_META[entry.mood] ? ` · ${MOOD_META[entry.mood]}` : ''}`);
+              else if (frozenDay) parts.push('❄ Bảo vệ chuỗi');
+              if (dTasks.length > 0) parts.push(`${doneCount}/${dTasks.length} việc`);
+              right.textContent = parts.join(' · ');
+              top.append(left, right);
+              item.appendChild(top);
+
+              if (entry && entry.note) {
+                const noteEl = document.createElement('div');
+                noteEl.className = 'log-item-note';
+                noteEl.textContent = entry.note;
+                item.appendChild(noteEl);
+              }
+
+              if (dTasks.length > 0) {
+                const preview = document.createElement('div');
+                preview.className = 'log-task-preview';
+                preview.textContent = dTasks.slice(0, 3).map((t) => `${t.done ? '✓' : '○'} ${t.time ? `${t.time} ` : ''}${t.text}`).join(' | ')
+                  + (dTasks.length > 3 ? ` (+${dTasks.length - 3})` : '');
+                item.appendChild(preview);
+              }
+
+              const selectItem = () => {
+                state.selectedKey = d;
+                state.editingTaskId = null;
+                state.calMenuTaskId = null;
+                renderAll();
+                scrollToInspectorOnMobile();
+              };
+              item.addEventListener('click', selectItem);
+              item.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  selectItem();
+                }
+              });
+              el.monthLogList.appendChild(item);
+            }
+          }
+        } else {
+          const upcoming = [];
+          for (const d of ALL_DATES) {
+            if (d < state.todayKey) continue;
+            const list = Object.hasOwn(state.doc.tasks, d) ? state.doc.tasks[d] : [];
+            for (const t of list) {
+              if (!t.done) upcoming.push({ dateKey: d, task: t });
+            }
+          }
+          el.monthLogCount.textContent = `${upcoming.length} việc`;
+          el.upcomingList.textContent = '';
+          if (upcoming.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-msg';
+            empty.textContent = 'Không còn việc chưa xong nào từ hôm nay đến hết 2027.';
+            el.upcomingList.appendChild(empty);
+          } else {
+            for (const { dateKey, task } of upcoming.slice(0, 60)) {
+              const row = document.createElement('div');
+              row.className = 'upcoming-item';
+              row.tabIndex = 0;
+              row.setAttribute('role', 'button');
+              const left = document.createElement('div');
+              left.className = 'upcoming-left';
+              const title = document.createElement('div');
+              title.className = 'upcoming-title';
+              title.textContent = task.text;
+              const meta = document.createElement('div');
+              meta.className = 'upcoming-meta';
+              meta.textContent = `${formatDisplayDate(dateKey)}${task.time ? ` · ${task.time}` : ''}`;
+              left.append(title, meta);
+
+              const delta = diffDays(state.todayKey, dateKey);
+              const badge = document.createElement('span');
+              badge.className = 'upcoming-badge';
+              badge.textContent = delta === 0 ? 'Hôm nay' : (delta === 1 ? 'Ngày mai' : `+${delta} ngày`);
+              row.append(left, badge);
+              row.addEventListener('click', () => {
+                state.activeYm = dateKey.slice(0, 7);
+                state.selectedKey = dateKey;
+                renderAll();
+                scrollToInspectorOnMobile();
+              });
+              el.upcomingList.appendChild(row);
+            }
+          }
+        }
+      }
+
+      function renderPosterCanvas(themeMode = state.prefs.posterTheme) {
+        const canvas = el.posterCanvas;
+        const ctx = canvas && canvas.getContext && canvas.getContext('2d');
+        if (!ctx) return;
+        const isDark = themeMode === 'dark';
+        const stats = computeStats(state.doc.entries, state.todayKey, state.doc.freezes);
+        const analytics = computeAnalytics(state.doc, state.todayKey);
+
+        const W = 1080;
+        const H = 1350;
+        canvas.width = W;
+        canvas.height = H;
+
+        const bg = isDark ? '#0b0b0d' : '#ebe9e2';
+        const card = isDark ? '#15151a' : '#ffffff';
+        const ink = isDark ? '#f4f4f5' : '#0b0b0c';
+        const muted = isDark ? '#a1a1aa' : '#52525b';
+        const crimson = '#e11d48';
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle halftone grid
+        ctx.fillStyle = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(11,11,12,0.08)';
+        for (let y = 16; y < H; y += 20) {
+          for (let x = 16; x < W; x += 20) ctx.fillRect(x, y, 2, 2);
         }
 
-        for (const d of monthDays) {
-          const item = document.createElement('div');
-          item.className = 'log-item';
-          item.tabIndex = 0;
-          item.setAttribute('role', 'button');
+        // Main ticket frame
+        ctx.fillStyle = crimson;
+        ctx.fillRect(58, 58, W - 104, H - 104);
+        ctx.fillStyle = card;
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 6;
+        ctx.fillRect(46, 46, W - 104, H - 104);
+        ctx.strokeRect(46, 46, W - 104, H - 104);
 
-          const entry = Object.hasOwn(state.doc.entries, d) ? state.doc.entries[d] : null;
-          const dTasks = Object.hasOwn(state.doc.tasks, d) ? state.doc.tasks[d] : [];
-          const doneCount = dTasks.filter((t) => t.done).length;
+        // Top crimson header strip
+        ctx.fillStyle = '#0b0b0c';
+        ctx.fillRect(46, 46, W - 104, 150);
+        ctx.fillStyle = crimson;
+        ctx.fillRect(46, 190, W - 104, 8);
 
-          const top = document.createElement('div');
-          top.className = 'log-item-top';
-          const left = document.createElement('span');
-          left.textContent = formatDisplayDate(d);
-          const right = document.createElement('span');
-          const parts = [];
-          if (entry) parts.push(`✓ ${entry.at || 'OK'}`);
-          if (dTasks.length > 0) parts.push(`${doneCount}/${dTasks.length} việc`);
-          right.textContent = parts.join(' · ');
-          top.append(left, right);
-          item.appendChild(top);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 62px Oswald, Impact, sans-serif';
+        ctx.fillText('Dylan松阳 · 2027 PASS', 84, 126);
+        ctx.fillStyle = '#a1a1aa';
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.fillText('BLACK STONES CAMPAIGN · 07/12/2026 — 31/12/2027', 86, 166);
 
-          if (entry && entry.note) {
-            const noteEl = document.createElement('div');
-            noteEl.className = 'log-item-note';
-            noteEl.textContent = entry.note;
-            item.appendChild(noteEl);
+        const drawRest = (avImg) => {
+          if (avImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(860, 74, 102, 102);
+            ctx.clip();
+            ctx.drawImage(avImg, 860, 74, 102, 102);
+            ctx.restore();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(860, 74, 102, 102);
           }
 
-          const selectItem = () => {
-            state.selectedKey = d;
-            renderAll();
-          };
-          item.addEventListener('click', selectItem);
-          item.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              selectItem();
-            }
+          // Rank & Motto
+          ctx.fillStyle = crimson;
+          ctx.fillRect(84, 232, 260, 44);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 22px "JetBrains Mono", monospace';
+          ctx.fillText(`RANK: ${analytics.currentRank}`, 100, 262);
+
+          ctx.fillStyle = muted;
+          ctx.font = 'italic 600 26px "Be Vietnam Pro", sans-serif';
+          ctx.fillText(`“${state.doc.motto || DEFAULT_MOTTO}”`, 366, 262, 610);
+
+          // 4 Stat Blocks
+          const cards = [
+            ['ĐÃ ĐIỂM DANH', `${stats.checkedCount} / ${stats.totalDays}`],
+            ['CHUỖI HIỆN TẠI', `${stats.currentStreak} NGÀY`],
+            ['KỶ LỤC CHUỖI', `${stats.bestStreak} NGÀY`],
+            ['TIẾN ĐỘ KỲ', `${stats.rateTotal}%`],
+          ];
+          cards.forEach(([lbl, val], idx) => {
+            const cx = 84 + (idx % 2) * 455;
+            const cy = 310 + Math.floor(idx / 2) * 164;
+            ctx.fillStyle = isDark ? '#1e1e26' : '#f4f4f5';
+            ctx.strokeStyle = ink;
+            ctx.lineWidth = 4;
+            ctx.fillRect(cx, cy, 430, 140);
+            ctx.strokeRect(cx, cy, 430, 140);
+            ctx.fillStyle = crimson;
+            ctx.font = '700 22px "JetBrains Mono", monospace';
+            ctx.fillText(lbl, cx + 24, cy + 44);
+            ctx.fillStyle = ink;
+            ctx.font = '700 54px Oswald, sans-serif';
+            ctx.fillText(val, cx + 24, cy + 112);
           });
-          el.monthLogList.appendChild(item);
+
+          // 390-day Mini Mosaic
+          ctx.fillStyle = ink;
+          ctx.font = '700 24px "JetBrains Mono", monospace';
+          ctx.fillText('BẢN ĐỒ TOÀN KỲ 390 NGÀY', 84, 686);
+          const cols = 30;
+          const cellSz = 24;
+          const gap = 5;
+          for (let i = 0; i < ALL_DATES.length; i += 1) {
+            const d = ALL_DATES[i];
+            const r = Math.floor(i / cols);
+            const c = i % cols;
+            const x = 84 + c * (cellSz + gap);
+            const y = 710 + r * (cellSz + gap);
+            if (Object.hasOwn(state.doc.entries, d)) {
+              ctx.fillStyle = state.doc.entries[d].note ? crimson : '#16a34a';
+            } else if (Object.hasOwn(state.doc.freezes, d)) {
+              ctx.fillStyle = '#0ea5e9';
+            } else if (d < state.todayKey) {
+              ctx.fillStyle = isDark ? '#2e2e38' : '#d4d4d8';
+            } else {
+              ctx.fillStyle = isDark ? '#1c1c22' : '#ffffff';
+            }
+            ctx.fillRect(x, y, cellSz, cellSz);
+            ctx.strokeStyle = isDark ? '#3f3f46' : '#a1a1aa';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x, y, cellSz, cellSz);
+          }
+
+          // Perforated tear line & barcode footer
+          ctx.save();
+          ctx.setLineDash([12, 10]);
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(64, 1128);
+          ctx.lineTo(W - 76, 1128);
+          ctx.stroke();
+          ctx.restore();
+
+          for (let bx = 84; bx < 520; bx += 9) {
+            ctx.fillStyle = ink;
+            const bw = (bx % 5 === 0) ? 5 : 2;
+            ctx.fillRect(bx, 1164, bw, 76);
+          }
+          ctx.fillStyle = muted;
+          ctx.font = '700 20px "JetBrains Mono", monospace';
+          ctx.fillText(`UPDATED: ${state.todayKey} · FREEZE LEFT: ${stats.availableFreezes}`, 544, 1200);
+          ctx.fillStyle = crimson;
+          ctx.font = '700 26px Oswald, sans-serif';
+          ctx.fillText('★ KEEP GOING · NEVER BREAK THE CHAIN ★', 544, 1236);
+        };
+
+        const iconEl = document.querySelector('link[rel="apple-touch-icon"]');
+        if (iconEl && iconEl.href) {
+          const im = new Image();
+          im.onload = () => drawRest(im);
+          im.onerror = () => drawRest(null);
+          im.src = iconEl.href;
+        } else {
+          drawRest(null);
         }
       }
 
       function renderAll() {
-        const stats = computeStats(state.doc.entries, state.todayKey);
+        applyThemeAndPrefsUI();
+        const stats = computeStats(state.doc.entries, state.todayKey, state.doc.freezes);
+        const analytics = computeAnalytics(state.doc, state.todayKey);
         renderStorageUI();
-        renderHeroAndStats(stats);
+        renderHeroAndStats(stats, analytics);
         renderHeatmap();
+        renderAnalyticsDrawer(analytics);
         renderCalendar();
-        renderInspectorAndLog();
+        renderInspectorAndLog(stats);
+        renderFocusTimerBar();
       }
 
       /* ================= EVENT HANDLERS ================= */
       el.alertCloseBtn.addEventListener('click', hideAlert);
 
+      el.soundToggleBtn.addEventListener('click', () => {
+        state.prefs.muted = !state.prefs.muted;
+        savePrefs();
+        applyThemeAndPrefsUI();
+      });
+
+      el.themeToggleBtn.addEventListener('click', () => {
+        state.prefs.theme = state.prefs.theme === 'dark' ? 'light' : 'dark';
+        savePrefs();
+        applyThemeAndPrefsUI();
+      });
+
+      el.focusToggleBtn.addEventListener('click', () => {
+        state.prefs.focusMode = !state.prefs.focusMode;
+        savePrefs();
+        applyThemeAndPrefsUI();
+      });
+
+      el.posterOpenBtn.addEventListener('click', () => {
+        applyThemeAndPrefsUI();
+        renderPosterCanvas(state.prefs.posterTheme);
+        el.posterModal.classList.add('open');
+      });
+      el.posterCloseBtn.addEventListener('click', () => el.posterModal.classList.remove('open'));
+      el.posterModal.addEventListener('click', (e) => {
+        if (e.target === el.posterModal) el.posterModal.classList.remove('open');
+      });
+      el.posterLightBtn.addEventListener('click', () => {
+        state.prefs.posterTheme = 'light';
+        savePrefs();
+        applyThemeAndPrefsUI();
+        renderPosterCanvas('light');
+      });
+      el.posterDarkBtn.addEventListener('click', () => {
+        state.prefs.posterTheme = 'dark';
+        savePrefs();
+        applyThemeAndPrefsUI();
+        renderPosterCanvas('dark');
+      });
+      el.posterDownloadBtn.addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = `dylan-2027-poster-${state.todayKey}.png`;
+        link.href = el.posterCanvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      });
+
+      // Focus timer controls
+      el.focusTimerBar.querySelectorAll('[data-ft-min]').forEach((btn) => {
+        btn.addEventListener('click', () => setFocusDuration(Number(btn.dataset.ftMin)));
+      });
+      el.ftPauseBtn.addEventListener('click', togglePauseFocusTimer);
+      el.ftDoneBtn.addEventListener('click', completeFocusTask);
+      el.ftCloseBtn.addEventListener('click', closeFocusTimer);
+
+      // Hero foil parallax + motto edit + mood chips
+      el.heroTicket.addEventListener('pointermove', (e) => {
+        const r = el.heroTicket.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const px = Math.round(((e.clientX - r.left) / r.width) * 100);
+        const py = Math.round(((e.clientY - r.top) / r.height) * 100);
+        el.heroTicket.style.setProperty('--mx', `${px}%`);
+        el.heroTicket.style.setProperty('--my', `${py}%`);
+      });
+
+      el.heroMottoEditBtn.addEventListener('click', () => {
+        el.heroMottoInput.value = state.doc.motto || DEFAULT_MOTTO;
+        el.heroMottoRow.hidden = true;
+        el.heroMottoEditBox.hidden = false;
+        el.heroMottoInput.focus();
+      });
+      el.heroMottoCancelBtn.addEventListener('click', () => {
+        el.heroMottoEditBox.hidden = true;
+        el.heroMottoRow.hidden = false;
+      });
+      el.heroMottoSaveBtn.addEventListener('click', () => {
+        setMotto(el.heroMottoInput.value);
+        el.heroMottoEditBox.hidden = true;
+        el.heroMottoRow.hidden = false;
+        renderAll();
+      });
+
+      el.heroMoodPicker.querySelectorAll('.mood-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.mood || '';
+          state.heroMoodDraft = state.heroMoodDraft === val ? '' : val;
+          if (isInRange(state.todayKey) && Object.hasOwn(state.doc.entries, state.todayKey)) {
+            setCheckIn(state.todayKey, el.heroNoteInput.value, state.heroMoodDraft);
+            renderAll();
+          } else {
+            syncMoodButtons(el.heroMoodPicker, state.heroMoodDraft);
+          }
+        });
+      });
+
+      el.inspectorMoodPicker.querySelectorAll('.mood-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!canEditKey(state.selectedKey)) return;
+          const val = btn.dataset.mood || '';
+          state.inspectorMoodDraft = state.inspectorMoodDraft === val ? '' : val;
+          if (Object.hasOwn(state.doc.entries, state.selectedKey)) {
+            setCheckIn(state.selectedKey, el.inspectorNoteInput.value, state.inspectorMoodDraft);
+            renderAll();
+          } else {
+            syncMoodButtons(el.inspectorMoodPicker, state.inspectorMoodDraft);
+          }
+        });
+      });
+
+      el.hmViewMonthsBtn.addEventListener('click', () => {
+        state.prefs.hmView = 'months';
+        savePrefs();
+        renderHeatmap();
+      });
+      el.hmViewWeeksBtn.addEventListener('click', () => {
+        state.prefs.hmView = 'weeks';
+        savePrefs();
+        renderHeatmap();
+      });
+
+      el.monthGoalEditBtn.addEventListener('click', () => {
+        el.monthGoalEditForm.hidden = !el.monthGoalEditForm.hidden;
+      });
+      el.monthGoalCancelBtn.addEventListener('click', () => {
+        el.monthGoalEditForm.hidden = true;
+      });
+      el.monthGoalSaveBtn.addEventListener('click', () => {
+        setMonthGoal(state.activeYm, el.monthGoalTargetInput.value, el.monthGoalLabelInput.value);
+        el.monthGoalEditForm.hidden = true;
+        renderAll();
+      });
+
       el.heroForm.addEventListener('submit', (e) => {
         e.preventDefault();
         if (!isInRange(state.todayKey)) return;
-        setCheckIn(state.todayKey, el.heroNoteInput.value);
+        const prevUnlocked = new Set(computeAnalytics(state.doc, state.todayKey).unlocked.filter((m) => m.unlocked).map((m) => m.name));
+        setCheckIn(state.todayKey, el.heroNoteInput.value, state.heroMoodDraft);
         state.activeYm = state.todayKey.slice(0, 7);
         state.selectedKey = state.todayKey;
         renderAll();
-        const stats = computeStats(state.doc.entries, state.todayKey);
-        triggerCheckInFX(Math.max(1, stats.elapsedDays), Math.max(1, stats.currentStreak), true);
+        const after = computeAnalytics(state.doc, state.todayKey);
+        const newMs = after.unlocked.find((m) => m.unlocked && !prevUnlocked.has(m.name));
+        triggerCheckInFX(Math.max(1, after.stats.elapsedDays), Math.max(1, after.stats.currentStreak), true, null, newMs ? newMs.name : '');
       });
 
       el.heroUndoBtn.addEventListener('click', () => {
         if (!isInRange(state.todayKey)) return;
-        if (window.confirm('Bạn muốn hủy điểm danh hôm nay?')) {
+        handleTwoStepButton(el.heroUndoBtn, 'Hủy hôm nay', 'Bấm lại để hủy?', () => {
           removeCheckIn(state.todayKey);
           renderAll();
-        }
+        });
       });
 
       el.inspectorForm.addEventListener('submit', (e) => {
         e.preventDefault();
         if (!canEditKey(state.selectedKey)) return;
-        const newlyChecked = setCheckIn(state.selectedKey, el.inspectorNoteInput.value);
+        const prevUnlocked = new Set(computeAnalytics(state.doc, state.todayKey).unlocked.filter((m) => m.unlocked).map((m) => m.name));
+        const newlyChecked = setCheckIn(state.selectedKey, el.inspectorNoteInput.value, state.inspectorMoodDraft);
         renderAll();
         if (newlyChecked && state.selectedKey === state.todayKey) {
-          const stats = computeStats(state.doc.entries, state.todayKey);
-          triggerCheckInFX(Math.max(1, stats.elapsedDays), Math.max(1, stats.currentStreak), true);
+          const after = computeAnalytics(state.doc, state.todayKey);
+          const newMs = after.unlocked.find((m) => m.unlocked && !prevUnlocked.has(m.name));
+          triggerCheckInFX(Math.max(1, after.stats.elapsedDays), Math.max(1, after.stats.currentStreak), true, null, newMs ? newMs.name : '');
         }
       });
 
+      el.inspectorFreezeBtn.addEventListener('click', () => {
+        if (toggleFreezeDay(state.selectedKey)) renderAll();
+      });
+
       el.inspectorUncheckBtn.addEventListener('click', () => {
-        if (window.confirm(`Bỏ điểm danh ngày ${state.selectedKey}?`)) {
+        handleTwoStepButton(el.inspectorUncheckBtn, 'Bỏ điểm danh', 'Bấm lại xác nhận?', () => {
           removeCheckIn(state.selectedKey);
           renderAll();
+        });
+      });
+
+      el.rolloverBtn.addEventListener('click', () => {
+        const count = rolloverPastTasks();
+        if (count > 0) {
+          state.activeYm = state.todayKey.slice(0, 7);
+          state.selectedKey = state.todayKey;
+          renderAll();
+        }
+      });
+
+      el.saveTemplateBtn.addEventListener('click', () => {
+        const colorEl = el.taskAddForm.querySelector('input[name="taskColor"]:checked');
+        const color = colorEl ? colorEl.value : 'lime';
+        if (addTemplate(el.taskTextInput.value, color, el.taskTimeInput.value || '')) {
+          renderTemplatesBar();
         }
       });
 
@@ -3786,11 +6337,35 @@
         const colorEl = el.taskAddForm.querySelector('input[name="taskColor"]:checked');
         const color = colorEl ? colorEl.value : 'lime';
         const timeVal = el.taskTimeInput.value || '';
-        if (addTask(state.selectedKey, el.taskTextInput.value, color, timeVal)) {
+        const repeatMode = el.taskRepeatSelect.value || 'none';
+        if (addTaskWithRepeat(state.selectedKey, el.taskTextInput.value, color, timeVal, repeatMode) > 0) {
           el.taskTextInput.value = '';
           el.taskTimeInput.value = '';
+          el.taskRepeatSelect.value = 'none';
           renderAll();
         }
+      });
+
+      el.tabMonthLogBtn.addEventListener('click', () => {
+        state.logTab = 'month';
+        renderInspectorAndLog(computeStats(state.doc.entries, state.todayKey, state.doc.freezes));
+      });
+      el.tabUpcomingBtn.addEventListener('click', () => {
+        state.logTab = 'upcoming';
+        renderInspectorAndLog(computeStats(state.doc.entries, state.todayKey, state.doc.freezes));
+      });
+
+      el.monthLogPane.querySelectorAll('[data-log-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.logFilter = btn.dataset.logFilter || 'all';
+          el.monthLogPane.querySelectorAll('[data-log-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderInspectorAndLog(computeStats(state.doc.entries, state.todayKey, state.doc.freezes));
+        });
+      });
+
+      el.logSearchInput.addEventListener('input', () => {
+        state.logQuery = el.logSearchInput.value;
+        renderInspectorAndLog(computeStats(state.doc.entries, state.todayKey, state.doc.freezes));
       });
 
       el.prevMonthBtn.addEventListener('click', () => {
@@ -3799,6 +6374,7 @@
           state.activeYm = MONTHS[idx - 1].ym;
           const first = ALL_DATES.find((d) => d.startsWith(state.activeYm));
           if (first) state.selectedKey = first;
+          el.monthGoalEditForm.hidden = true;
           renderAll();
         }
       });
@@ -3809,6 +6385,7 @@
           state.activeYm = MONTHS[idx + 1].ym;
           const first = ALL_DATES.find((d) => d.startsWith(state.activeYm));
           if (first) state.selectedKey = first;
+          el.monthGoalEditForm.hidden = true;
           renderAll();
         }
       });
@@ -3817,17 +6394,56 @@
         if (!isInRange(state.todayKey)) return;
         state.activeYm = state.todayKey.slice(0, 7);
         state.selectedKey = state.todayKey;
+        el.monthGoalEditForm.hidden = true;
         renderAll();
       });
 
-      /* Sync Modal Listeners */
+      /* Sync & Settings Modal Listeners */
       el.syncOpenBtn.addEventListener('click', () => {
         renderStorageUI();
+        applyThemeAndPrefsUI();
         el.syncModal.classList.add('open');
       });
       el.syncCloseBtn.addEventListener('click', () => el.syncModal.classList.remove('open'));
       el.syncModal.addEventListener('click', (e) => {
         if (e.target === el.syncModal) el.syncModal.classList.remove('open');
+      });
+
+      el.fxPinSelect.addEventListener('change', () => {
+        state.prefs.fxPin = el.fxPinSelect.value || 'auto';
+        savePrefs();
+      });
+
+      el.modalExportJsonBtn.addEventListener('click', () => {
+        const json = JSON.stringify(toPlainJson(state.doc), null, 2);
+        const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dylan-diemdanh-2027-${state.todayKey}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      el.modalImportJsonBtn.addEventListener('click', () => el.modalImportFile.click());
+      el.modalImportFile.addEventListener('change', async () => {
+        const file = el.modalImportFile.files && el.modalImportFile.files[0];
+        el.modalImportFile.value = '';
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const validated = validatePayload(parsed, true);
+          state.doc = mergeStates(state.doc, validated);
+          saveLocalAndQueueCloud();
+          renderAll();
+          el.syncModal.classList.remove('open');
+          showAlert('Đã nhập & gộp dữ liệu JSON thành công.');
+        } catch (err) {
+          showAlert(`Không thể nhập JSON: ${err.message}`);
+        }
       });
 
       el.fbLoginBtn.addEventListener('click', async () => {
@@ -3864,10 +6480,31 @@
           return;
         }
         if (!state.fbAuth) return showAlert('Firebase chưa sẵn sàng.');
+        const provider = new firebase.auth.GoogleAuthProvider();
+        const isMobileStandalone = (window.navigator.standalone === true) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+        if (isMobileStandalone) {
+          try {
+            await state.fbAuth.signInWithRedirect(provider);
+            return;
+          } catch (err) {
+            showAlert(`Đăng nhập Google thất bại: ${err.message}`);
+            return;
+          }
+        }
         try {
-          await state.fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+          await state.fbAuth.signInWithPopup(provider);
           hideAlert();
         } catch (err) {
+          const code = String((err && err.code) || '');
+          if (code.includes('popup-blocked') || code.includes('operation-not-supported')) {
+            try {
+              await state.fbAuth.signInWithRedirect(provider);
+              return;
+            } catch (err2) {
+              showAlert(`Đăng nhập Google thất bại: ${err2.message}`);
+              return;
+            }
+          }
           showAlert(`Đăng nhập Google thất bại: ${err.message}`);
         }
       });
@@ -3909,6 +6546,65 @@
         location.reload();
       });
 
+      // Global keyboard shortcuts & cross-tab sync
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          el.syncModal.classList.remove('open');
+          el.posterModal.classList.remove('open');
+          if (!el.heroMottoEditBox.hidden) {
+            el.heroMottoEditBox.hidden = true;
+            el.heroMottoRow.hidden = false;
+          }
+          if (state.editingTaskId || state.calMenuTaskId) {
+            state.editingTaskId = null;
+            state.calMenuTaskId = null;
+            renderInspectorAndLog(computeStats(state.doc.entries, state.todayKey, state.doc.freezes));
+          }
+          return;
+        }
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (el.syncModal.classList.contains('open') || el.posterModal.classList.contains('open')) return;
+
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          const next = addDays(state.selectedKey, e.key === 'ArrowLeft' ? -1 : 1);
+          if (next && isInRange(next)) {
+            e.preventDefault();
+            state.selectedKey = next;
+            state.activeYm = next.slice(0, 7);
+            state.editingTaskId = null;
+            state.calMenuTaskId = null;
+            renderAll();
+          }
+        } else if (e.key === 't' || e.key === 'T') {
+          if (isInRange(state.todayKey)) {
+            state.activeYm = state.todayKey.slice(0, 7);
+            state.selectedKey = state.todayKey;
+            renderAll();
+          }
+        } else if (e.key === 'f' || e.key === 'F') {
+          state.prefs.focusMode = !state.prefs.focusMode;
+          savePrefs();
+          applyThemeAndPrefsUI();
+        }
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === PREFS_KEY) {
+          state.prefs = loadPrefs();
+          applyThemeAndPrefsUI();
+          renderHeatmap();
+          return;
+        }
+        if (e.key === getStorageKeyForUid(state.activeUid)) {
+          const fresh = readFromStorageKey(e.key);
+          if (fresh && !docsContentEqual(fresh, state.doc)) {
+            state.doc = fresh;
+            renderAll();
+          }
+        }
+      });
+
       /* ================= SELF-TEST (?selftest=1) ================= */
       function assert(cond, msg) {
         if (!cond) throw new Error(msg);
@@ -3927,9 +6623,9 @@
 
           // 3. Stats & streak math
           const mockEntries = createMap();
-          mockEntries['2026-12-07'] = { at: '08:00', note: 'Day 1', updatedAt: 10 };
-          mockEntries['2026-12-08'] = { at: '08:05', note: 'Day 2', updatedAt: 10 };
-          mockEntries['2026-12-10'] = { at: '09:00', note: 'Day 4', updatedAt: 10 };
+          mockEntries['2026-12-07'] = { at: '08:00', note: 'Day 1', mood: '', updatedAt: 10 };
+          mockEntries['2026-12-08'] = { at: '08:05', note: 'Day 2', mood: '', updatedAt: 10 };
+          mockEntries['2026-12-10'] = { at: '09:00', note: 'Day 4', mood: '', updatedAt: 10 };
           const stats11 = computeStats(mockEntries, '2026-12-11');
           assert(stats11.elapsedDays === 5 && stats11.remainingDays === 385, 'Elapsed/remaining mismatch');
           assert(stats11.currentStreak === 1 && stats11.bestStreak === 2, 'Streak math mismatch');
@@ -3942,12 +6638,12 @@
           const longNote = 'A'.repeat(200);
           const longTask = 'B'.repeat(150);
           const dangerJson = JSON.parse(
-            `{"entries":{"2026-12-06":{"at":"08:00","note":"out"},"2028-01-01":{"at":"08:00","note":"out"},"__proto__":{"at":"08:00","note":"bad"},"2026-12-07":{"at":"09:15","note":" ${longNote} "}},"tasks":{"2026-12-11":[{"id":"t1","text":" ${longTask} ","done":true,"color":"invalid_color","time":"09:30"},{"id":"t2","text":"Bad time","done":false,"color":"sky","time":"25:99"}]}}`
+            `{"entries":{"2026-12-06":{"at":"08:00","note":"out"},"2028-01-01":{"at":"08:00","note":"out"},"__proto__":{"at":"08:00","note":"bad"},"2026-12-07":{"at":"09:15","note":" ${longNote} ","mood":"fire"}},"tasks":{"2026-12-11":[{"id":"t1","text":" ${longTask} ","done":true,"color":"invalid_color","time":"09:30"},{"id":"t2","text":"Bad time","done":false,"color":"sky","time":"25:99"}]}}`
           );
           const validated = validatePayload(dangerJson, true);
           assert(!Object.hasOwn(validated.entries, '2026-12-06') && !Object.hasOwn(validated.entries, '2028-01-01'), 'Out-of-range dates dropped');
           assert(!('__proto__' in validated.entries), '__proto__ excluded');
-          assert(validated.entries['2026-12-07'].note.length === 160, 'Note capped at 160');
+          assert(validated.entries['2026-12-07'].note.length === 160 && validated.entries['2026-12-07'].mood === 'fire', 'Note capped at 160 & valid mood kept');
           assert(validated.tasks['2026-12-11'][0].text.length === 120, 'Task capped at 120');
           assert(validated.tasks['2026-12-11'][0].color === 'lime', 'Invalid task color falls back to lime');
           assert(validated.tasks['2026-12-11'][0].time === '09:30', 'Valid task time preserved');
@@ -3973,9 +6669,12 @@
           const backupDoc = state.doc;
           const backupToday = state.todayKey;
           const backupYm = state.activeYm;
+          const backupSelected = state.selectedKey;
+          const backupPrefs = { ...state.prefs };
           state.doc = makeEmptyDoc();
           state.todayKey = '2026-12-07';
           state.activeYm = '2026-12';
+          state.selectedKey = '2026-12-07';
           assert(canEditKey('2026-12-11') === false, 'Future date check-in must remain locked');
           addTask('2026-12-11', 'Untimed task', 'sky', '');
           const addedLate = addTask('2026-12-11', 'Chiều', 'amber', '15:30');
@@ -3987,23 +6686,26 @@
           assert(el.calGrid.querySelectorAll('.cal-task-pill.done').length === 1, 'Calendar must render toggled task pill');
           assert(el.calGrid.querySelectorAll('.cal-task-time').length === 2, 'Calendar must render time badges');
 
-          // 7. XSS safety across check-in note, calendar pills, and month log
+          // 7. XSS safety across check-in note, calendar pills, motto, and month log
           const xss = '<img src=x onerror=alert(1)>';
-          state.doc.entries['2026-12-07'] = { at: '10:00', note: xss, updatedAt: 1 };
+          state.doc.entries['2026-12-07'] = { at: '10:00', note: xss, mood: 'fire', updatedAt: 1 };
+          state.doc.motto = xss;
           addTask('2026-12-07', xss, 'crimson', '09:00');
           renderAll();
           assert(
             el.calGrid.querySelectorAll('img').length === 0 &&
-            el.monthLogList.querySelectorAll('img').length === 0,
+            el.monthLogList.querySelectorAll('img').length === 0 &&
+            el.heroMottoText.querySelectorAll('img').length === 0,
             'XSS img element injected'
           );
           assert(
             el.calGrid.textContent.includes(xss) &&
-            el.monthLogList.textContent.includes(xss),
+            el.monthLogList.textContent.includes(xss) &&
+            el.heroMottoText.textContent.includes(xss),
             'Literal XSS text preserved'
           );
 
-          // 8. UI cleanup verification (removed buttons, removed reminders, zero placeholders)
+          // 8. UI cleanup verification (removed main buttons/reminders, zero placeholders)
           assert(document.getElementById('exportBtn') === null, 'exportBtn must be removed');
           assert(document.getElementById('importBtn') === null, 'importBtn must be removed');
           assert(document.getElementById('fxPreviewBtn') === null, 'fxPreviewBtn must be removed');
@@ -4015,12 +6717,12 @@
           assert(DEFAULT_FIREBASE_CONFIG.projectId === 'dang-7e8e7', 'Firebase projectId must be dang-7e8e7');
           assert(DEFAULT_FIREBASE_CONFIG.apiKey === 'AIzaSyBt9hAKxr9z8bnrAEI0aduvDohG26EwxJQ', 'Firebase apiKey mismatch');
           assert(DEFAULT_FIREBASE_CONFIG.authDomain === 'dang-7e8e7.firebaseapp.com', 'Firebase authDomain mismatch');
-          assert(!docsContentEqual(merged, remoteDoc) || Object.keys(localDoc.entries).length === 0, 'Merged diff helper check');
+          assert(!docsContentEqual(merged, remoteDoc), 'Merged diff helper check');
           assert(docsContentEqual(merged, merged), 'Identical docs must compare equal');
 
           // 10. All 4 Punk FX celebration modes execute cleanly
           for (let m = 0; m < 4; m += 1) {
-            triggerCheckInFX(1, 1, false, m);
+            triggerCheckInFX(1, 1, false, m, m === 0 ? 'SOUNDCHECK' : '');
             assert(el.fxStage.classList.contains('active'), `FX mode ${m} must activate`);
             assert(el.fxModeBadge.textContent === FX_MODE_NAMES[m], `FX mode ${m} badge mismatch`);
           }
@@ -4029,15 +6731,90 @@
           el.fxStage.classList.remove('active');
           el.appShell.classList.remove('fx-shake');
 
+          // 11. Freeze tickets bridge missed day streak + auto-refund on check-in
+          const fEntries = createMap();
+          fEntries['2026-12-07'] = { at: '08:00', note: '', mood: '', updatedAt: 10 };
+          fEntries['2026-12-09'] = { at: '08:00', note: '', mood: '', updatedAt: 10 };
+          const fFreezes = createMap();
+          fFreezes['2026-12-08'] = { updatedAt: 15 };
+          const fStats = computeStats(fEntries, '2026-12-09', fFreezes);
+          assert(fStats.currentStreak === 2 && fStats.bestStreak === 2 && fStats.availableFreezes === 0, 'Freeze must bridge streak and consume 1 ticket');
+          state.doc = makeEmptyDoc();
+          state.todayKey = '2026-12-09';
+          state.doc.entries['2026-12-07'] = { at: '08:00', note: '', mood: '', updatedAt: 10 };
+          state.doc.freezes['2026-12-08'] = { updatedAt: 15 };
+          setCheckIn('2026-12-08', 'Bù lại', 'ok');
+          assert(!Object.hasOwn(state.doc.freezes, '2026-12-08') && Object.hasOwn(state.doc.deletedFreezes, '2026-12-08'), 'Checking in frozen day must refund freeze');
+
+          // 12. Task inline update, repeat scheduling & rollover
+          state.doc = makeEmptyDoc();
+          state.todayKey = '2026-12-10';
+          const edT = addTask('2026-12-10', 'Sửa thử', 'lime', '18:00');
+          assert(updateTask('2026-12-10', edT.id, { text: 'Đã sửa', time: '07:15', color: 'sky' }), 'updateTask must succeed');
+          assert(state.doc.tasks['2026-12-10'][0].text === 'Đã sửa' && state.doc.tasks['2026-12-10'][0].time === '07:15', 'updateTask values mismatch');
+          assert(addTaskWithRepeat('2026-12-12', 'Lặp tuần', 'amber', '09:00', 'weekly4') === 4, 'weekly4 must add 4 tasks');
+          addTask('2026-12-08', 'Việc tồn cũ', 'crimson', '');
+          assert(rolloverPastTasks() === 1 && state.doc.tasks['2026-12-10'].length === 2, 'rolloverPastTasks must move overdue task to today');
+
+          // 13. Quick templates + merge tombstones
+          const tp = addTemplate('Ôn từ vựng', 'sky', '20:00');
+          assert(tp && state.doc.templates.length === 1, 'Template add failed');
+          const delId = tp.id;
+          deleteTemplate(delId);
+          assert(state.doc.templates.length === 0 && Object.hasOwn(state.doc.deletedTemplateIds, delId), 'Template delete tombstone failed');
+
+          // 14. Month Goals + Motto validation/merge
+          setMonthGoal('2026-12', 22, 'Chạy đà');
+          setMotto('NEVER STOP');
+          const round = mergeStates(state.doc, toPlainJson(state.doc));
+          assert(round.monthGoals['2026-12'].target === 22 && round.motto === 'NEVER STOP', 'MonthGoal & motto round-trip failed');
+
+          // 15. External Calendar (.ics & Google Calendar)
+          const calTask = { id: 'cal_1', text: 'Họp gấp; chốt, đơn', time: '14:30' };
+          const icsStr = buildIcsContent('2026-12-15', calTask);
+          assert(icsStr.includes('BEGIN:VCALENDAR') && icsStr.includes('DTSTART:20261215T143000') && icsStr.includes('BEGIN:VALARM') && icsStr.includes('SUMMARY:Họp gấp\\; chốt\\, đơn'), 'ICS format invalid');
+          const gUrl = buildGoogleCalendarUrl('2026-12-15', calTask);
+          assert(gUrl.includes('calendar.google.com/calendar/render') && gUrl.includes('20261215T143000%2F20261215T150000'), 'Google Calendar URL invalid');
+
+          // 16. 56-Week Heatmap view
+          state.prefs.hmView = 'weeks';
+          renderHeatmap();
+          assert(!el.heatmapWeeksWrap.hidden && el.heatmapWeeks.querySelectorAll('.hm-cell').length === 390, '56-Week heatmap must render all 390 campaign cells');
+
+          // 17. Milestones rank + Weekday analytics + Focus Timer
+          for (let i = 0; i < 7; i += 1) {
+            state.doc.entries[addDays('2026-12-07', i)] = { at: '08:00', note: '', mood: i % 2 ? 'fire' : 'ok', updatedAt: 10 };
+          }
+          const an = computeAnalytics(state.doc, '2026-12-13');
+          assert(an.currentRank === 'SOUNDCHECK' && an.weekdayRates.length === 7, 'Milestone rank & weekday analytics mismatch');
+          const ftTask = addTask('2026-12-13', 'Focus unit', 'lime', '');
+          startFocusTimer('2026-12-13', ftTask.id);
+          assert(focusTimer.active && el.focusTimerBar.classList.contains('visible'), 'Focus timer must activate');
+          closeFocusTimer();
+
+          // 18. Poster Canvas + Prefs Theme/Mute + Two-step undo
+          state.prefs.theme = 'dark';
+          state.prefs.muted = true;
+          applyThemeAndPrefsUI();
+          assert(document.documentElement.dataset.theme === 'dark' && state.prefs.muted === true, 'Dark theme & mute prefs failed');
+          renderPosterCanvas('dark');
+          assert(el.posterCanvas.toDataURL('image/png').startsWith('data:image/png'), 'Poster canvas PNG export failed');
+          handleTwoStepButton(el.heroUndoBtn, 'Hủy hôm nay', 'Bấm lại để hủy?', () => {});
+          assert(el.heroUndoBtn.dataset.armed === '1', 'Two-step confirm arming failed');
+          resetTwoStepButton(el.heroUndoBtn, 'Hủy hôm nay');
+
           state.doc = backupDoc;
           state.todayKey = backupToday;
           state.activeYm = backupYm;
+          state.selectedKey = backupSelected;
+          state.prefs = backupPrefs;
           writeToStorageKey(getStorageKeyForUid(state.activeUid), state.doc);
+          savePrefs();
           renderAll();
 
           document.title = 'SELFTEST:PASS';
           el.selfTestResult.style.display = 'block';
-          el.selfTestResult.textContent = 'SELFTEST:PASS — 10/10 assertions passed.';
+          el.selfTestResult.textContent = 'SELFTEST:PASS — 18/18 assertions passed.';
         } catch (err) {
           document.title = `SELFTEST:FAIL:${err.message}`;
           el.selfTestResult.style.display = 'block';
