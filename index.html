@@ -105,29 +105,15 @@
       background-image:
         radial-gradient(var(--paper-dot) 1px, transparent 1px),
         linear-gradient(180deg, var(--paper-top) 0%, var(--paper-bottom) 100%);
-      background-size: 9px 9px, 100% 100%;
-      background-attachment: fixed;
+      background-size: 10px 10px, 100% 100%;
       border-top: 6px solid var(--crimson);
       padding: calc(16px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom));
     }
 
     .app-shell {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1280px;
       margin: 0 auto;
-    }
-
-    .app-shell.fx-shake {
-      animation: fxRecoilShake 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes fxRecoilShake {
-      0% { transform: translate(0, 0); }
-      18% { transform: translate(-4px, 4px); }
-      38% { transform: translate(4px, -3px); }
-      58% { transform: translate(-3px, 2px); }
-      78% { transform: translate(2px, -1px); }
-      100% { transform: translate(0, 0); }
     }
 
     /* ================= MASTHEAD ================= */
@@ -331,7 +317,8 @@
       display: none !important;
     }
 
-    .app-shell.focus-mode .bottom-grid {
+    .app-shell.focus-mode .bottom-grid,
+    .app-shell.focus-mode .inspector-stack {
       grid-template-columns: minmax(0, 1fr);
     }
 
@@ -982,6 +969,7 @@
       background: var(--neutral);
       border: 1.5px solid var(--border-soft);
       border-radius: 3px;
+      contain: layout style;
     }
 
     .hm-month-group.active-month {
@@ -1305,12 +1293,11 @@
     .hm-legend-item { display: inline-flex; align-items: center; gap: 5px; }
     .hm-swatch { width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--ink); display: inline-block; }
 
-    /* ================= LOWER GOOGLE-CALENDAR + INSPECTOR ================= */
+    /* ================= FULL-WIDTH CALENDAR + 2-COL INSPECTOR ================= */
     .bottom-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      display: flex;
+      flex-direction: column;
       gap: 18px;
-      align-items: start;
     }
 
     .cal-controls {
@@ -1322,11 +1309,11 @@
     .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
+      gap: 7px;
       margin-bottom: 6px;
       text-align: center;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--muted);
     }
@@ -1334,17 +1321,17 @@
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
+      gap: 7px;
     }
 
     .cal-day {
       position: relative;
-      min-height: 94px;
+      min-height: 118px;
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 4px;
-      padding: 5px;
+      gap: 5px;
+      padding: 6px;
       font-family: var(--font-body);
       background: var(--surface-input);
       color: var(--ink);
@@ -1352,11 +1339,12 @@
       border-radius: 4px;
       cursor: pointer;
       min-width: 0;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      contain: layout style;
+      transition: box-shadow 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
     }
 
     .cal-day:hover:not(.out-range):not(.empty) {
-      transform: translate(-1px, -1px);
+      border-color: var(--crimson);
       box-shadow: 3px 3px 0 var(--ink);
     }
 
@@ -1402,8 +1390,8 @@
     }
 
     .cal-day.is-selected {
+      border-color: var(--crimson);
       box-shadow: 4px 4px 0 var(--crimson);
-      transform: translate(-1px, -1px);
     }
 
     .cal-day-top {
@@ -1458,29 +1446,33 @@
     .cal-task-list {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       width: 100%;
       min-width: 0;
     }
 
     .cal-task-pill {
       display: flex;
-      align-items: center;
-      gap: 4px;
+      align-items: flex-start;
+      gap: 5px;
       width: 100%;
-      padding: 2px 5px;
-      border: 1px solid rgba(11, 11, 12, 0.35);
+      padding: 4px 6px;
+      border: 1px solid rgba(11, 11, 12, 0.38);
+      border-left: 3.5px solid rgba(11, 11, 12, 0.78);
       border-radius: 4px;
       background: var(--tag-lime);
       color: var(--tag-ink);
       font-family: var(--font-body);
-      font-size: 0.69rem;
-      font-weight: 600;
-      line-height: 1.2;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.28;
       text-align: left;
       cursor: pointer;
       min-width: 0;
+      transition: filter 0.1s ease;
     }
+
+    .cal-task-pill:hover { filter: brightness(0.96); }
 
     .cal-task-pill[data-color="amber"] { background: var(--tag-amber); }
     .cal-task-pill[data-color="crimson"] { background: var(--tag-crimson); }
@@ -1488,21 +1480,25 @@
 
     .cal-task-pill.done {
       opacity: 0.62;
+    }
+
+    .cal-task-pill.done .cal-task-txt {
       text-decoration: line-through;
     }
 
     .cal-task-circle {
-      width: 11px;
-      height: 11px;
+      width: 13px;
+      height: 13px;
+      margin-top: 2px;
       border-radius: 50%;
       border: 1.5px solid var(--tag-ink);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.55rem;
+      font-size: 0.58rem;
       font-weight: 700;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.65);
       color: var(--tag-ink);
     }
 
@@ -1511,27 +1507,41 @@
       color: #ffffff;
     }
 
-    .cal-task-txt {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .cal-task-body {
       flex: 1;
       min-width: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .cal-task-txt {
+      word-break: break-word;
     }
 
     .cal-task-more {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 1px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: var(--neutral);
+      border: 1px solid var(--border-soft);
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      color: var(--muted);
-      padding-left: 2px;
+      color: var(--ink);
     }
 
-    /* Inspector Stack */
+    /* Inspector Stack: 2 columns below full-width calendar on desktop */
     .inspector-stack {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
       gap: 18px;
+      align-items: start;
     }
 
     .day-badge {
@@ -1664,14 +1674,16 @@
     }
 
     .cal-task-time {
+      display: inline-block;
+      margin-right: 4px;
       font-family: var(--font-mono);
-      font-size: 0.62rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 0 3px;
+      padding: 0 4px;
       border-radius: 2px;
-      background: rgba(11, 11, 12, 0.14);
+      background: rgba(11, 11, 12, 0.16);
       color: var(--tag-ink);
-      flex-shrink: 0;
+      vertical-align: baseline;
     }
 
     .task-time-badge {
@@ -2048,7 +2060,7 @@
     .form-group { margin-bottom: 10px; }
     .form-label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; font-family: var(--font-mono); }
 
-    /* ================= PUNK-MANGA CHECK-IN CELEBRATION STAGE ================= */
+    /* ================= 60FPS ANIME / RED-EYES CELEBRATION STAGE ================= */
     .fx-stage {
       position: fixed;
       inset: 0;
@@ -2057,6 +2069,7 @@
       overflow: hidden;
       opacity: 0;
       visibility: hidden;
+      contain: strict;
       will-change: opacity;
     }
 
@@ -2068,41 +2081,37 @@
     .fx-backdrop {
       position: absolute;
       inset: 0;
-      background-color: rgba(8, 8, 12, 0.78);
-      background-image:
-        radial-gradient(rgba(255, 23, 68, 0.22) 0%, rgba(8, 8, 12, 0.85) 72%),
-        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 100% 100%, 10px 10px;
+      background: radial-gradient(circle at 50% 46%, rgba(45, 6, 24, 0.88) 0%, rgba(5, 4, 10, 0.96) 72%);
       opacity: 0;
       will-change: opacity;
     }
 
     .fx-stage.active .fx-backdrop {
-      animation: fxBackdropFade 2.95s ease-out forwards;
+      animation: fxBackdropFade 3.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes fxBackdropFade {
       0% { opacity: 0; }
-      6% { opacity: 1; }
-      80% { opacity: 0.92; }
+      7% { opacity: 1; }
+      82% { opacity: 0.96; }
       100% { opacity: 0; }
     }
 
     .fx-impact-flash {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #ff1744 0%, #ffffff 50%, #0b0b0c 100%);
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #ff0a43 38%, transparent 78%);
       opacity: 0;
       will-change: opacity;
     }
 
     .fx-stage.active .fx-impact-flash {
-      animation: fxImpactFlash 0.26s ease-out forwards;
+      animation: fxImpactFlash 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes fxImpactFlash {
-      0% { opacity: 0.92; }
-      35% { opacity: 0.35; }
+      0% { opacity: 0.48; }
+      35% { opacity: 0.18; }
       100% { opacity: 0; }
     }
 
@@ -2116,16 +2125,16 @@
 
     .fx-cutin {
       position: absolute;
-      left: -10%;
-      right: -10%;
-      top: 60%;
-      transform: translate3d(-115%, -50%, 0) rotate(-3.5deg) skewX(-6deg);
-      padding: 16px 26px;
-      background: #09090c;
+      left: -6%;
+      right: -6%;
+      top: 82%;
+      transform: translate3d(-110%, -50%, 0) rotate(-1.6deg);
+      padding: 12px 24px;
+      background: linear-gradient(90deg, rgba(5, 4, 10, 0) 0%, rgba(8, 6, 15, 0.94) 16%, rgba(22, 7, 19, 0.96) 50%, rgba(8, 6, 15, 0.94) 84%, rgba(5, 4, 10, 0) 100%);
       color: #ffffff;
-      border-top: 6px solid #ff1744;
-      border-bottom: 6px solid #ff1744;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 23, 68, 0.45);
+      border-top: 2px solid #ff1744;
+      border-bottom: 2px solid #38bdf8;
+      box-shadow: 0 0 32px rgba(255, 10, 67, 0.45);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -2135,100 +2144,86 @@
       will-change: transform, opacity;
     }
 
-    .fx-cutin::before,
-    .fx-cutin::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: repeating-linear-gradient(-45deg, #ff1744 0 10px, #0b0b0c 10px 20px);
-    }
-
-    .fx-cutin::before { top: 0; }
-    .fx-cutin::after { bottom: 0; }
-
     .fx-stage.active .fx-cutin {
-      animation: fxCutinSlash 2.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fxCutinSlash 3.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes fxCutinSlash {
-      0% { transform: translate3d(-115%, -50%, 0) rotate(-3.5deg) skewX(-6deg); opacity: 0; }
-      11% { transform: translate3d(0, -50%, 0) rotate(-3.5deg) skewX(-6deg); opacity: 1; }
-      84% { transform: translate3d(0, -50%, 0) rotate(-3.5deg) skewX(-6deg); opacity: 1; }
-      100% { transform: translate3d(115%, -50%, 0) rotate(-3.5deg) skewX(-6deg); opacity: 0; }
+      0% { transform: translate3d(-110%, -50%, 0) rotate(-1.6deg); opacity: 0; }
+      10% { transform: translate3d(0, -50%, 0) rotate(-1.6deg); opacity: 1; }
+      85% { transform: translate3d(0, -50%, 0) rotate(-1.6deg); opacity: 1; }
+      100% { transform: translate3d(110%, -50%, 0) rotate(-1.6deg); opacity: 0; }
     }
 
     .fx-cutin-tag {
-      padding: 4px 12px;
-      background: #ff1744;
+      padding: 3px 12px;
+      background: linear-gradient(135deg, #ff0a43 0%, #9333ea 100%);
       color: #ffffff;
-      border: 2px solid #ffffff;
-      box-shadow: 3px 3px 0 #22d3ee;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 14px rgba(255, 10, 67, 0.75);
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
     .fx-cutin-text {
       font-family: var(--font-display);
-      font-size: clamp(1.45rem, 4.2vw, 2.4rem);
+      font-size: clamp(1.3rem, 3.6vw, 2.15rem);
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      text-shadow: 2px 0 0 #ff1744, -2px 0 0 #22d3ee;
+      text-shadow: 0 0 16px rgba(255, 23, 68, 0.8), 2px 0 0 #ff1744, -2px 0 0 #38bdf8;
     }
 
     .fx-stamp {
       position: absolute;
       left: 50%;
-      top: 34%;
-      transform: translate3d(-50%, -50%, 0) scale(3.1) rotate(-18deg);
-      padding: 14px 30px;
-      background: #0b0b0c;
+      top: 15%;
+      transform: translate3d(-50%, -50%, 0) scale(2.4);
+      padding: 10px 28px;
+      background: linear-gradient(135deg, rgba(9, 7, 16, 0.92) 0%, rgba(28, 7, 22, 0.92) 100%);
       color: #ffffff;
-      border: 4px solid #ff1744;
-      box-shadow: 9px 9px 0 #ff1744, -5px -5px 0 #22d3ee;
-      clip-path: polygon(2% 0%, 98% 2%, 100% 94%, 96% 100%, 0% 97%, 1% 6%);
+      border: 2px solid #ff1744;
+      box-shadow: 0 0 28px rgba(255, 10, 67, 0.6), inset 0 0 18px rgba(56, 189, 248, 0.25);
       text-align: center;
       opacity: 0;
+      white-space: nowrap;
       will-change: transform, opacity;
     }
 
     .fx-stage.active .fx-stamp {
-      animation: fxStampSlam 2.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fxStampSlam 3.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes fxStampSlam {
-      0% { transform: translate3d(-50%, -50%, 0) scale(3.2) rotate(-18deg); opacity: 0; }
-      10% { transform: translate3d(-50%, -50%, 0) scale(0.86) rotate(-5deg); opacity: 1; }
-      15% { transform: translate3d(-48%, -51%, 0) scale(1.08) rotate(-9deg); opacity: 1; }
-      20% { transform: translate3d(-52%, -49%, 0) scale(0.97) rotate(-6deg); opacity: 1; }
-      26% { transform: translate3d(-50%, -50%, 0) scale(1) rotate(-7.5deg); opacity: 1; }
-      84% { transform: translate3d(-50%, -50%, 0) scale(1) rotate(-7.5deg); opacity: 1; }
-      100% { transform: translate3d(-50%, -66%, 0) scale(0.92) rotate(-7.5deg); opacity: 0; }
+      0% { transform: translate3d(-50%, -50%, 0) scale(2.4); opacity: 0; }
+      9% { transform: translate3d(-50%, -50%, 0) scale(0.94); opacity: 1; }
+      15% { transform: translate3d(-50%, -50%, 0) scale(1.03); opacity: 1; }
+      22% { transform: translate3d(-50%, -50%, 0) scale(1); opacity: 1; }
+      85% { transform: translate3d(-50%, -50%, 0) scale(1); opacity: 1; }
+      100% { transform: translate3d(-50%, -68%, 0) scale(0.95); opacity: 0; }
     }
 
     .fx-stamp-main {
       font-family: var(--font-display);
-      font-size: clamp(1.65rem, 4.8vw, 2.75rem);
+      font-size: clamp(1.35rem, 3.8vw, 2.25rem);
       font-weight: 700;
-      letter-spacing: 0.1em;
-      line-height: 1.02;
+      letter-spacing: 0.12em;
+      line-height: 1.05;
       text-transform: uppercase;
       color: #ffffff;
-      text-shadow: 3px 2px 0 #ff1744, -2px -1px 0 #22d3ee;
+      text-shadow: 0 0 18px rgba(255, 10, 67, 0.9), 2px 1px 0 #ff1744, -2px -1px 0 #38bdf8;
     }
 
     .fx-stamp-sub {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      color: #facc15;
+      color: #fde047;
       letter-spacing: 0.16em;
-      margin-top: 6px;
+      margin-top: 4px;
       text-transform: uppercase;
     }
 
@@ -2251,7 +2246,9 @@
     }
 
     @media (max-width: 920px) {
-      .top-grid, .bottom-grid, .analytics-body { grid-template-columns: minmax(0, 1fr); }
+      .top-grid, .inspector-stack, .analytics-body { grid-template-columns: minmax(0, 1fr); }
+      .cal-day { min-height: 98px; padding: 5px; }
+      .cal-task-pill { font-size: 0.74rem; padding: 3px 5px; }
     }
 
     @media (max-width: 780px) {
@@ -2312,22 +2309,31 @@
       .stat-value { font-size: 1.45rem; margin: 4px 0 2px; }
       .stat-sub { font-size: 0.72rem; }
 
-      /* Mobile Google-Calendar style colored bar indicators inside day cells */
+      /* Mobile readable compact task pills inside day cells */
       .cal-grid, .cal-weekdays { gap: 4px; }
-      .cal-day { min-height: 54px; padding: 4px 3px; gap: 3px; }
+      .cal-day { min-height: 68px; padding: 4px 3px; gap: 3px; }
       .cal-day-num { font-size: 0.74rem; }
       .cal-check-badge { padding: 1px 3px; font-size: 0.58rem; }
       .cal-task-list { gap: 2px; }
       .cal-task-pill {
-        height: 7px;
-        padding: 0;
-        border-radius: 999px;
+        padding: 1.5px 3px;
+        border-radius: 3px;
         border-width: 1px;
+        border-left-width: 2.5px;
+        font-size: 0.61rem;
+        line-height: 1.18;
         overflow: hidden;
         pointer-events: none;
       }
-      .cal-task-circle, .cal-task-time, .cal-task-txt { display: none; }
-      .cal-task-more { font-size: 0.58rem; line-height: 1; padding: 0; text-align: center; }
+      .cal-task-circle, .cal-task-time { display: none; }
+      .cal-task-body, .cal-task-txt {
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .cal-task-more { font-size: 0.56rem; line-height: 1.1; padding: 1px 3px; }
+      .fx-stamp { white-space: normal; width: 88%; padding: 10px 14px; }
     }
 
     @media (max-width: 540px) {
@@ -2711,10 +2717,10 @@
           <label for="fxPinSelect" style="font-size:0.8rem;font-weight:600;">Hiệu ứng điểm danh:</label>
           <select id="fxPinSelect" class="input-ctrl" style="flex:1 1 160px;padding:6px 8px;font-size:0.82rem;">
             <option value="auto">Tự động xoay vòng 4 kiểu</option>
-            <option value="0">1 · BLACK STONES LIVE</option>
-            <option value="1">2 · SHINKANSEN PUNK TURBO</option>
-            <option value="2">3 · PUNK ALL-OUT SLASH</option>
-            <option value="3">4 · ANARCHY ENCORE 2027</option>
+            <option value="0">1 · RED EYES AWAKEN (Đôi mắt Đỏ 60fps)</option>
+            <option value="1">2 · ECLIPSE GLASS PORTAL (Nguyệt Thực &amp; Bỉ Ngạn)</option>
+            <option value="2">3 · PRISM STARLIGHT SLASH (Pha Lê Ánh Sao)</option>
+            <option value="3">4 · BLACK STONES OVERDRIVE (Sân Khấu Punk)</option>
           </select>
         </div>
         <div style="font-size:0.74rem;color:var(--muted);">Phím tắt máy tính: <code>←</code> / <code>→</code> đổi ngày · <code>T</code> về hôm nay · <code>F</code> chế độ Tập trung · <code>Esc</code> đóng hộp thoại.</div>
@@ -2775,7 +2781,7 @@
     </div>
     <div class="fx-stamp">
       <div class="fx-stamp-main">★ ĐÃ ĐIỂM DANH ✓ ★</div>
-      <div class="fx-stamp-sub">DYLAN · PUNK 2027 CAMPAIGN</div>
+      <div class="fx-stamp-sub" id="fxStampSub">DYLAN · PUNK 2027 CAMPAIGN</div>
     </div>
   </div>
 
@@ -4008,12 +4014,12 @@
         closeFocusTimer();
       }
 
-      /* ================= CELEBRATION FX ENGINE (4 PUNK-MANGA 60FPS FINISHERS) ================= */
+      /* ================= CELEBRATION FX ENGINE (4 ANIME / RED-EYES 60FPS FINISHERS) ================= */
       const FX_MODE_NAMES = [
-        'BLACK STONES LIVE',
-        'SHINKANSEN PUNK TURBO',
-        'PUNK ALL-OUT SLASH',
-        'ANARCHY ENCORE 2027',
+        'RED EYES AWAKEN',
+        'ECLIPSE GLASS PORTAL',
+        'PRISM STARLIGHT SLASH',
+        'BLACK STONES OVERDRIVE',
       ];
       let fxCycleIndex = 0;
       let fxTimer = null;
@@ -4037,49 +4043,28 @@
           const ctx = new AudioCtx();
           const now = ctx.currentTime;
 
-          // Punk overdrive bus for crunchy guitar power chords
-          const shaper = ctx.createWaveShaper();
-          shaper.curve = makeDistortionCurve(28);
-          shaper.oversample = '2x';
-          const lp = ctx.createBiquadFilter();
-          lp.type = 'lowpass';
-          lp.frequency.setValueAtTime(2400, now);
           const master = ctx.createGain();
-          master.gain.setValueAtTime(0.14, now);
-          shaper.connect(lp).connect(master).connect(ctx.destination);
+          master.gain.setValueAtTime(0.18, now);
+          master.connect(ctx.destination);
 
-          const playGuitarChord = (rootHz, start, dur) => {
-            [rootHz, rootHz * 1.498, rootHz * 2].forEach((freq) => {
-              const osc = ctx.createOscillator();
-              const g = ctx.createGain();
-              osc.type = 'sawtooth';
-              osc.frequency.setValueAtTime(freq, now + start);
-              g.gain.setValueAtTime(0.28, now + start);
-              g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
-              osc.connect(g).connect(shaper);
-              osc.start(now + start);
-              osc.stop(now + start + dur + 0.02);
-            });
-          };
-
-          const playKick = (start, vol = 0.32) => {
+          const playSubDrop = (start, startHz = 135, endHz = 34, dur = 0.42, vol = 0.75) => {
             const osc = ctx.createOscillator();
             const g = ctx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(175, now + start);
-            osc.frequency.exponentialRampToValueAtTime(38, now + start + 0.16);
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(startHz, now + start);
+            osc.frequency.exponentialRampToValueAtTime(endHz, now + start + dur);
             g.gain.setValueAtTime(vol, now + start);
-            g.gain.exponentialRampToValueAtTime(0.001, now + start + 0.18);
-            osc.connect(g).connect(ctx.destination);
+            g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+            osc.connect(g).connect(master);
             osc.start(now + start);
-            osc.stop(now + start + 0.19);
+            osc.stop(now + start + dur + 0.02);
           };
 
           const playNoiseBurst = (start, dur, hpFreq, vol) => {
             const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
             const buf = ctx.createBuffer(1, len, ctx.sampleRate);
             const data = buf.getChannelData(0);
-            for (let i = 0; i < len; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+            for (let i = 0; i < len; i += 1) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.6);
             const src = ctx.createBufferSource();
             src.buffer = buf;
             const flt = ctx.createBiquadFilter();
@@ -4088,91 +4073,483 @@
             const g = ctx.createGain();
             g.gain.setValueAtTime(vol, now + start);
             g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
-            src.connect(flt).connect(g).connect(ctx.destination);
+            src.connect(flt).connect(g).connect(master);
             src.start(now + start);
           };
 
-          if (mode === 0) {
-            // Punk Guitar Riff: E5 -> G5 -> A5 -> B5 + kick + crash
-            playKick(0.0);
-            playNoiseBurst(0.0, 0.35, 3200, 0.12);
-            playGuitarChord(164.81, 0.0, 0.22);
-            playGuitarChord(196.0, 0.16, 0.22);
-            playGuitarChord(220.0, 0.32, 0.22);
-            playKick(0.46, 0.34);
-            playNoiseBurst(0.46, 0.55, 2600, 0.14);
-            playGuitarChord(246.94, 0.46, 0.65);
-          } else if (mode === 1) {
-            // Shinkansen Punk Turbo: turbine sweep + supersonic bass + power chord
-            const sweep = ctx.createOscillator();
-            const sg = ctx.createGain();
-            sweep.type = 'sawtooth';
-            sweep.frequency.setValueAtTime(110, now);
-            sweep.frequency.exponentialRampToValueAtTime(880, now + 0.32);
-            sg.gain.setValueAtTime(0.08, now);
-            sg.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-            sweep.connect(sg).connect(ctx.destination);
-            sweep.start(now);
-            sweep.stop(now + 0.36);
-            playKick(0.24, 0.38);
-            playNoiseBurst(0.24, 0.45, 1800, 0.14);
-            playGuitarChord(220.0, 0.26, 0.72);
-          } else if (mode === 2) {
-            // Triple Katana All-Out Slash + Punk Power Drop
-            [0.0, 0.13, 0.26].forEach((t, i) => {
+          const playBellNote = (freq, start, dur = 0.55, vol = 0.28) => {
+            [1, 2, 3.01].forEach((mult, idx) => {
               const osc = ctx.createOscillator();
               const g = ctx.createGain();
-              osc.type = 'sawtooth';
-              osc.frequency.setValueAtTime(2400 + i * 350, now + t);
-              osc.frequency.exponentialRampToValueAtTime(420, now + t + 0.15);
-              g.gain.setValueAtTime(0.075, now + t);
-              g.gain.exponentialRampToValueAtTime(0.001, now + t + 0.16);
-              osc.connect(g).connect(ctx.destination);
+              osc.type = idx === 0 ? 'triangle' : 'sine';
+              osc.frequency.setValueAtTime(freq * mult, now + start);
+              const amp = vol * (idx === 0 ? 1 : (idx === 1 ? 0.32 : 0.12));
+              g.gain.setValueAtTime(0.001, now + start);
+              g.gain.linearRampToValueAtTime(amp, now + start + 0.008);
+              g.gain.exponentialRampToValueAtTime(0.0008, now + start + dur * (idx === 0 ? 1 : 0.55));
+              osc.connect(g).connect(master);
+              osc.start(now + start);
+              osc.stop(now + start + dur + 0.03);
+            });
+          };
+
+          if (mode === 0) {
+            // Mode 0 (RED EYES AWAKEN): Dark Synthwave Pad + 808 Sub Drop on Eye Snap (0.18s)
+            const lp = ctx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(280, now);
+            lp.frequency.exponentialRampToValueAtTime(2800, now + 0.22);
+            lp.frequency.exponentialRampToValueAtTime(900, now + 1.35);
+            lp.Q.setValueAtTime(3.2, now);
+            lp.connect(master);
+
+            [138.59, 207.65, 277.18, 329.63, 415.3].forEach((freq, i) => {
+              [-5, 5].forEach((det) => {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(freq, now);
+                osc.detune.setValueAtTime(det + i * 1.5, now);
+                g.gain.setValueAtTime(0.01, now);
+                g.gain.linearRampToValueAtTime(0.11, now + 0.18);
+                g.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
+                osc.connect(g).connect(lp);
+                osc.start(now);
+                osc.stop(now + 1.48);
+              });
+            });
+            playSubDrop(0.18, 150, 34, 0.55, 0.9);
+            playNoiseBurst(0.18, 0.24, 2400, 0.35);
+            playBellNote(830.61, 0.19, 0.7, 0.24);
+          } else if (mode === 1) {
+            // Mode 1 (ECLIPSE GLASS PORTAL): Cascading Anime Crystalline Piano Arpeggio (Video 1 style)
+            const notes = [554.37, 659.25, 830.61, 987.77, 1108.73, 1318.51, 1661.22, 1975.53, 2217.46];
+            notes.forEach((f, idx) => {
+              playBellNote(f, idx * 0.062, 0.68, 0.34);
+              // Gentle stereo-feel echo ghost note
+              playBellNote(f, idx * 0.062 + 0.14, 0.45, 0.11);
+            });
+            playSubDrop(0.02, 110, 42, 0.48, 0.55);
+          } else if (mode === 2) {
+            // Mode 2 (PRISM STARLIGHT SLASH): Triple Prism Whoosh + Crystal Chime Chord
+            [0.0, 0.12, 0.24].forEach((t, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(2200 + i * 420, now + t);
+              osc.frequency.exponentialRampToValueAtTime(360, now + t + 0.13);
+              g.gain.setValueAtTime(0.22, now + t);
+              g.gain.exponentialRampToValueAtTime(0.001, now + t + 0.14);
+              osc.connect(g).connect(master);
               osc.start(now + t);
-              osc.stop(now + t + 0.17);
-              playKick(t + 0.03, 0.24);
+              osc.stop(now + t + 0.15);
+              playNoiseBurst(t, 0.12, 3800, 0.22);
             });
-            playGuitarChord(164.81, 0.3, 0.72);
+            playSubDrop(0.25, 140, 36, 0.5, 0.78);
+            [587.33, 880.0, 1108.73, 1318.51, 1760.0].forEach((f, idx) => {
+              playBellNote(f, 0.25 + idx * 0.03, 0.85, 0.26);
+            });
           } else {
-            // Anarchy Fireworks: whistle + 4 staggered booms + rock chord
-            [0.14, 0.34, 0.56, 0.78].forEach((t) => {
-              playKick(t, 0.28);
-              playNoiseBurst(t, 0.32, 2000, 0.1);
-            });
-            playGuitarChord(196.0, 0.2, 0.4);
-            playGuitarChord(246.94, 0.55, 0.7);
+            // Mode 3 (BLACK STONES OVERDRIVE): Punk Overdrive Power Riff + Stadium Drop
+            const shaper = ctx.createWaveShaper();
+            shaper.curve = makeDistortionCurve(24);
+            shaper.oversample = '2x';
+            const lp = ctx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(2500, now);
+            shaper.connect(lp).connect(master);
+
+            const chord = (root, st, dur) => {
+              [root, root * 1.498, root * 2].forEach((fr) => {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(fr, now + st);
+                g.gain.setValueAtTime(0.22, now + st);
+                g.gain.exponentialRampToValueAtTime(0.001, now + st + dur);
+                osc.connect(g).connect(shaper);
+                osc.start(now + st);
+                osc.stop(now + st + dur + 0.02);
+              });
+            };
+            playSubDrop(0.0, 160, 40, 0.28, 0.72);
+            chord(164.81, 0.0, 0.2);
+            chord(196.0, 0.15, 0.2);
+            chord(220.0, 0.3, 0.2);
+            playSubDrop(0.44, 170, 35, 0.5, 0.85);
+            playNoiseBurst(0.44, 0.48, 2600, 0.32);
+            chord(246.94, 0.44, 0.75);
           }
-          setTimeout(() => ctx.close().catch(() => {}), 1600);
+          setTimeout(() => ctx.close().catch(() => {}), 1850);
         } catch (_) {}
       }
 
-      function drawStar4(ctx, x, y, r) {
+      function drawStar4(ctx, x, y, r, thin = 0.24) {
         ctx.beginPath();
         for (let s = 0; s < 4; s += 1) {
           const a = (s * Math.PI) / 2;
           ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
-          ctx.lineTo(x + Math.cos(a + Math.PI / 4) * (r * 0.32), y + Math.sin(a + Math.PI / 4) * (r * 0.32));
+          ctx.lineTo(x + Math.cos(a + Math.PI / 4) * (r * thin), y + Math.sin(a + Math.PI / 4) * (r * thin));
         }
         ctx.closePath();
       }
 
-      function drawSpikyBurst(ctx, cx, cy, outerR, innerR, points, rot, fill, stroke) {
+      function drawHeartSigil(ctx, x, y, size) {
+        ctx.save();
+        ctx.translate(x, y - size * 0.28);
+        ctx.beginPath();
+        ctx.moveTo(0, size * 0.28);
+        ctx.bezierCurveTo(0, -size * 0.12, -size * 0.55, -size * 0.12, -size * 0.55, size * 0.26);
+        ctx.bezierCurveTo(-size * 0.55, size * 0.58, 0, size * 0.78, 0, size * 0.98);
+        ctx.bezierCurveTo(0, size * 0.78, size * 0.55, size * 0.58, size * 0.55, size * 0.26);
+        ctx.bezierCurveTo(size * 0.55, -size * 0.12, 0, -size * 0.12, 0, size * 0.28);
+        ctx.closePath();
+        ctx.restore();
+      }
+
+      function drawCrescentMoon(ctx, x, y, r, rot, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0.25 * Math.PI, 1.75 * Math.PI, false);
+        ctx.arc(r * 0.36, -r * 0.08, r * 0.84, 1.68 * Math.PI, 0.32 * Math.PI, true);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawGlassPortalRing(ctx, cx, cy, radius, thickness, rot, primaryCol, secondaryCol, alpha) {
+        if (radius <= 2 || alpha <= 0.01) return;
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+
+        // Outer chromatic halo
+        const grad = ctx.createLinearGradient(-radius, -radius, radius, radius);
+        grad.addColorStop(0, primaryCol);
+        grad.addColorStop(0.48, 'rgba(255, 255, 255, 0.92)');
+        grad.addColorStop(1, secondaryCol);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = thickness;
         ctx.beginPath();
-        for (let i = 0; i < points * 2; i += 1) {
-          const r = i % 2 === 0 ? outerR : innerR;
-          const a = (Math.PI * i) / points;
-          const px = Math.cos(a) * r;
-          const py = Math.sin(a) * r;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.stroke(); }
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Glossy crescent specular rim (magnifying-glass lens edge from Video 1)
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(2, thickness * 0.28);
+        ctx.beginPath();
+        ctx.arc(0, 0, radius - thickness * 0.28, -0.75 * Math.PI, 0.18 * Math.PI);
+        ctx.stroke();
+
+        ctx.strokeStyle = secondaryCol;
+        ctx.lineWidth = Math.max(1.5, thickness * 0.2);
+        ctx.beginPath();
+        ctx.arc(0, 0, radius + thickness * 0.32, 0.25 * Math.PI, 1.15 * Math.PI);
+        ctx.stroke();
         ctx.restore();
+      }
+
+      function drawAnimeEyeUnit(ctx, cx, cy, R, openFrac, elapsed, side, theme) {
+        // side: -1 = viewer-left eye, +1 = viewer-right eye (outer winged corner sweeps outward)
+        const isSapphire = theme === 'sapphire';
+        const cBright = isSapphire ? '#e0f2fe' : '#fff1f2';
+        const cMain = isSapphire ? '#38bdf8' : '#ff0a43';
+        const cMid = isSapphire ? '#0284c7' : '#be123c';
+        const cDeep = isSapphire ? '#082f49' : '#4c0519';
+        const cBounce = isSapphire ? 'rgba(125, 211, 252, 0.9)' : 'rgba(255, 160, 190, 0.9)';
+        const cScleraMid = isSapphire ? '#e0f2fe' : '#f5d0fe';
+        const cScleraBot = isSapphire ? '#bae6fd' : '#fbcfe8';
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        const openH = Math.max(0.035, openFrac) * R * 0.64;
+        const eyeW = R * 1.32;
+
+        // Ambient neon cheek / eye-socket glow
+        const aura = ctx.createRadialGradient(0, R * 0.12, R * 0.08, 0, 0, R * 1.95);
+        aura.addColorStop(0, isSapphire ? 'rgba(56, 189, 248, 0.44)' : 'rgba(255, 10, 67, 0.48)');
+        aura.addColorStop(0.5, 'rgba(168, 85, 247, 0.2)');
+        aura.addColorStop(1, 'rgba(5, 3, 12, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(0, 0, R * 1.95, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Mirror almond contour so inner corner faces nose (x -> -side*eyeW) and winged lash sweeps outward (+side*eyeW)
+        ctx.save();
+        ctx.scale(side, 1);
+        ctx.beginPath();
+        ctx.moveTo(-eyeW * 0.92, R * 0.08);
+        ctx.bezierCurveTo(-eyeW * 0.42, -openH * 1.24, eyeW * 0.46, -openH * 1.22, eyeW * 1.04, -R * 0.09);
+        ctx.bezierCurveTo(eyeW * 0.48, openH * 1.14, -eyeW * 0.4, openH * 1.16, -eyeW * 0.92, R * 0.08);
+        ctx.closePath();
+        ctx.clip();
+
+        // Moody shaded anime sclera
+        const scl = ctx.createLinearGradient(0, -openH, 0, openH);
+        scl.addColorStop(0, '#1e0b1e');
+        scl.addColorStop(0.34, cScleraMid);
+        scl.addColorStop(1, cScleraBot);
+        ctx.fillStyle = scl;
+        ctx.fillRect(-eyeW * 1.2, -R, eyeW * 2.4, R * 2);
+
+        // Undo horizontal mirror inside clip for iris sigil & consistent top-left world lighting
+        ctx.scale(side, 1);
+
+        const ir = R * 0.63;
+        const gazeX = -side * R * 0.04;
+        ctx.save();
+        ctx.translate(gazeX, 0);
+
+        const irisGrad = ctx.createRadialGradient(0, ir * 0.24, ir * 0.06, 0, 0, ir);
+        irisGrad.addColorStop(0, cBright);
+        irisGrad.addColorStop(0.28, cMain);
+        irisGrad.addColorStop(0.68, cMid);
+        irisGrad.addColorStop(0.92, cDeep);
+        irisGrad.addColorStop(1, '#07020a');
+        ctx.fillStyle = irisGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, ir, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rotating radial iris fibers
+        ctx.save();
+        ctx.rotate(elapsed * 0.38 * side);
+        for (let f = 0; f < 22; f += 1) {
+          const a = (Math.PI * 2 * f) / 22;
+          ctx.strokeStyle = f % 2 === 0 ? 'rgba(255, 240, 245, 0.45)' : 'rgba(10, 3, 14, 0.58)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * ir * 0.34, Math.sin(a) * ir * 0.34);
+          ctx.lineTo(Math.cos(a) * ir * 0.9, Math.sin(a) * ir * 0.9);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Deep velvet pupil core
+        ctx.fillStyle = '#07010a';
+        ctx.beginPath();
+        ctx.arc(0, 0, ir * 0.43, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Signature Glowing Inner Pupil Sigil: Heart (#redeyes) or Crescent/Star (Portal)
+        const pulse = 1 + Math.sin(elapsed * 11) * 0.09;
+        ctx.save();
+        ctx.scale(pulse, pulse);
+        if (isSapphire) {
+          drawCrescentMoon(ctx, 0, 0, ir * 0.31, -0.4, '#7dd3fc');
+        } else if (theme === 'crimsonStar') {
+          ctx.fillStyle = '#ff2a5f';
+          drawStar4(ctx, 0, 0, ir * 0.44, elapsed * 0.6);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = '#ff2a5f';
+          ctx.strokeStyle = '#ffe4e6';
+          ctx.lineWidth = Math.max(1.5, R * 0.018);
+          drawHeartSigil(ctx, 0, 0, ir * 0.42);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Lower neon crescent bounce light inside iris
+        ctx.strokeStyle = cBounce;
+        ctx.lineWidth = ir * 0.11;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(0, 0, ir * 0.72, 0.22 * Math.PI, 0.78 * Math.PI);
+        ctx.stroke();
+
+        // Specular anime catchlights (main + secondary + 4-point star)
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(-ir * 0.36, -ir * 0.32, ir * 0.165, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(ir * 0.3, ir * 0.26, ir * 0.075, 0, Math.PI * 2);
+        ctx.fill();
+        drawStar4(ctx, ir * 0.38, -ir * 0.28, ir * 0.25, 0.2);
+        ctx.fill();
+        ctx.restore(); // end gazeX
+
+        // Upper eyelid shadow across top of iris
+        ctx.fillStyle = 'rgba(7, 2, 14, 0.45)';
+        ctx.fillRect(-eyeW * 1.2, -openH * 1.25, eyeW * 2.4, openH * 0.64);
+        ctx.restore(); // end almond clip
+
+        // Draw winged lashes & brow in mirrored eye space
+        ctx.save();
+        ctx.scale(side, 1);
+
+        ctx.strokeStyle = '#040108';
+        ctx.lineWidth = Math.max(4.5, R * 0.095);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-eyeW * 0.95, R * 0.09);
+        ctx.bezierCurveTo(-eyeW * 0.42, -openH * 1.28, eyeW * 0.46, -openH * 1.24, eyeW * 1.12, -R * 0.12);
+        ctx.stroke();
+
+        // Neon rim outline along upper eyelid crease
+        ctx.strokeStyle = cMain;
+        ctx.lineWidth = Math.max(1.6, R * 0.024);
+        ctx.beginPath();
+        ctx.moveTo(-eyeW * 0.84, -openH * 0.22);
+        ctx.bezierCurveTo(-eyeW * 0.32, -openH * 1.42, eyeW * 0.42, -openH * 1.38, eyeW * 1.06, -R * 0.2);
+        ctx.stroke();
+
+        // Tapered spiky upper anime eyelashes sweeping outward
+        ctx.fillStyle = '#040108';
+        for (let l = 0; l < 7; l += 1) {
+          const t = (l + 0.6) / 7;
+          const lx = -eyeW * 0.72 + t * eyeW * 1.68;
+          const ly = -openH * Math.sin(t * Math.PI) * 0.96;
+          const ang = -0.35 + t * 0.95;
+          const len = R * (0.2 + t * 0.24);
+          ctx.beginPath();
+          ctx.moveTo(lx - 4, ly);
+          ctx.lineTo(lx + Math.sin(ang) * len, ly - Math.cos(ang) * len - 5);
+          ctx.lineTo(lx + 4.5, ly);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Sharp intense anime eyebrow slashing inward toward nose bridge
+        ctx.strokeStyle = cMain;
+        ctx.lineWidth = Math.max(2, R * 0.032);
+        ctx.beginPath();
+        ctx.moveTo(-eyeW * 0.88, -openH * 0.95 - R * 0.16);
+        ctx.quadraticCurveTo(0, -openH * 1.32 - R * 0.34, eyeW * 0.98, -openH * 1.05 - R * 0.24);
+        ctx.stroke();
+
+        // Lower lash line + Luminous Cyan Tear Sparkle Droplet (Videos 2 & 3 motif)
+        ctx.strokeStyle = isSapphire ? 'rgba(56, 189, 248, 0.75)' : 'rgba(244, 63, 94, 0.75)';
+        ctx.lineWidth = Math.max(1.8, R * 0.025);
+        ctx.beginPath();
+        ctx.moveTo(-eyeW * 0.84, R * 0.08);
+        ctx.bezierCurveTo(-eyeW * 0.3, openH * 1.15, eyeW * 0.38, openH * 1.13, eyeW * 0.95, -R * 0.03);
+        ctx.stroke();
+
+        if (openFrac > 0.45) {
+          const tx = eyeW * 0.28;
+          const ty = openH * 0.88 + Math.sin(elapsed * 5 + side) * 2;
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath();
+          ctx.arc(tx, ty, Math.max(3, R * 0.065), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          drawStar4(ctx, tx, ty, Math.max(6, R * 0.15), 0.2);
+          ctx.fill();
+        }
+
+        ctx.restore(); // end mirrored lashes
+        ctx.restore();
+      }
+
+      function drawTwinAnimeEyesCutIn(ctx, cx, cy, w, eyeR, openFrac, elapsed, heterochromia) {
+        const gap = eyeR * 1.56;
+        const panelH = eyeR * 2.3;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.035);
+
+        // Widescreen Noir Manga Cut-In Band with subtle crimson-violet skin/nose-bridge backlight
+        const bgGrad = ctx.createLinearGradient(0, -panelH * 0.5, 0, panelH * 0.5);
+        bgGrad.addColorStop(0, '#030108');
+        bgGrad.addColorStop(0.5, '#16061a');
+        bgGrad.addColorStop(1, '#040109');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(-w * 0.68, -panelH * 0.5, w * 1.36, panelH);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(-w * 0.68, -panelH * 0.5, w * 1.36, panelH);
+        ctx.clip();
+
+        // Subtle anime nose-bridge & brow rim-light silhouette between the twin eyes
+        ctx.strokeStyle = 'rgba(244, 114, 182, 0.28)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-eyeR * 0.08, -eyeR * 0.25);
+        ctx.lineTo(-eyeR * 0.14, eyeR * 0.52);
+        ctx.stroke();
+
+        // Left & Right Twin Anime Eyes!
+        drawAnimeEyeUnit(
+          ctx,
+          -gap,
+          0,
+          eyeR,
+          openFrac,
+          elapsed,
+          -1,
+          heterochromia ? 'sapphire' : 'crimson'
+        );
+        drawAnimeEyeUnit(
+          ctx,
+          gap,
+          0,
+          eyeR,
+          openFrac,
+          elapsed,
+          1,
+          heterochromia ? 'crimsonStar' : 'crimson'
+        );
+
+        // Sweeping razor-sharp noir anime hair bangs framing & crossing between the twin eyes
+        const bangSpan = gap + eyeR * 1.65;
+        for (let hIdx = 0; hIdx < 13; hIdx += 1) {
+          const t = hIdx / 12;
+          const hx = -bangSpan + t * bangSpan * 2;
+          // Keep iris centers unobstructed while center bridge & outer temples have dramatic long bangs
+          const distToLeft = Math.abs(hx + gap);
+          const distToRight = Math.abs(hx - gap);
+          const overIris = Math.min(distToLeft, distToRight) < eyeR * 0.68;
+          const tipY = overIris ? -eyeR * 0.36 : eyeR * (hIdx === 6 ? 0.95 : 0.72);
+          const sway = Math.sin(elapsed * 2.8 + hIdx * 0.65) * (eyeR * 0.08);
+
+          ctx.fillStyle = '#040108';
+          ctx.beginPath();
+          ctx.moveTo(hx - eyeR * 0.22, -panelH * 0.58);
+          ctx.quadraticCurveTo(hx + sway * 0.6, -eyeR * 0.25, hx + sway * 1.2, tipY);
+          ctx.quadraticCurveTo(hx + eyeR * 0.08 + sway * 0.5, -eyeR * 0.28, hx + eyeR * 0.2, -panelH * 0.58);
+          ctx.closePath();
+          ctx.fill();
+
+          // Neon crimson/cyan hair rim-light edge
+          ctx.strokeStyle = (heterochromia && hx < 0) ? 'rgba(56, 189, 248, 0.45)' : 'rgba(255, 10, 67, 0.48)';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(hx - eyeR * 0.18, -panelH * 0.52);
+          ctx.quadraticCurveTo(hx + sway * 0.6, -eyeR * 0.25, hx + sway * 1.2, tipY);
+          ctx.stroke();
+        }
+
+        ctx.restore(); // end panel clip
+
+        // Glowing neon cut-in slash borders (top crimson, bottom cyan/violet)
+        ctx.strokeStyle = '#ff0a43';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.68, -panelH * 0.5);
+        ctx.lineTo(w * 0.68, -panelH * 0.5);
+        ctx.stroke();
+
+        ctx.strokeStyle = heterochromia ? '#38bdf8' : '#c084fc';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.68, panelH * 0.5);
+        ctx.lineTo(w * 0.68, panelH * 0.5);
+        ctx.stroke();
+
+        ctx.restore();
+        return gap;
       }
 
       function buildLightningPoints(x1, y1, x2, y2, jag, depth) {
@@ -4191,7 +4568,7 @@
         ctx.lineJoin = 'round';
         ctx.strokeStyle = color;
         ctx.lineWidth = width * 2.8;
-        ctx.globalAlpha *= 0.45;
+        ctx.globalAlpha *= 0.48;
         ctx.beginPath();
         pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
         ctx.stroke();
@@ -4202,84 +4579,6 @@
         ctx.beginPath();
         pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
         ctx.stroke();
-        ctx.restore();
-      }
-
-      function drawShinkansen(ctx, x, y, scale, alpha, tint) {
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.translate(x, y);
-        ctx.scale(scale, scale);
-
-        if (!tint) {
-          // Volumetric blazing headlight cone
-          const cone = ctx.createLinearGradient(155, -6, 430, -6);
-          cone.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
-          cone.addColorStop(0.35, 'rgba(255, 23, 68, 0.55)');
-          cone.addColorStop(1, 'rgba(255, 23, 68, 0)');
-          ctx.fillStyle = cone;
-          ctx.beginPath();
-          ctx.moveTo(155, -16);
-          ctx.lineTo(430, -68);
-          ctx.lineTo(430, 38);
-          ctx.lineTo(155, 8);
-          ctx.closePath();
-          ctx.fill();
-
-          // Neon crimson underglow
-          const glow = ctx.createLinearGradient(-380, 22, 165, 22);
-          glow.addColorStop(0, 'rgba(255, 23, 68, 0)');
-          glow.addColorStop(0.6, 'rgba(255, 23, 68, 0.78)');
-          glow.addColorStop(1, 'rgba(250, 204, 21, 0.9)');
-          ctx.fillStyle = glow;
-          ctx.fillRect(-380, 18, 545, 8);
-        }
-
-        // Body silhouette
-        ctx.fillStyle = tint || '#0b0b0c';
-        ctx.strokeStyle = tint || '#ffffff';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(-380, 20);
-        ctx.lineTo(-380, -28);
-        ctx.lineTo(72, -28);
-        ctx.quadraticCurveTo(142, -28, 180, 4);
-        ctx.quadraticCurveTo(188, 13, 172, 20);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        if (!tint) {
-          // Signature NANA crimson speed stripe + cyan accent
-          ctx.fillStyle = '#ff1744';
-          ctx.fillRect(-378, 5, 542, 9);
-          ctx.fillStyle = '#22d3ee';
-          ctx.fillRect(-378, 1, 520, 3);
-
-          // Cockpit visor + glowing passenger windows
-          ctx.fillStyle = '#22d3ee';
-          ctx.beginPath();
-          ctx.moveTo(82, -22);
-          ctx.lineTo(128, -16);
-          ctx.lineTo(136, -6);
-          ctx.lineTo(82, -6);
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.fillStyle = '#facc15';
-          for (let wx = -348; wx <= 48; wx += 34) {
-            ctx.fillRect(wx, -18, 22, 10);
-          }
-
-          // Pantograph arm
-          ctx.strokeStyle = '#e4e4e7';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.moveTo(-40, -28);
-          ctx.lineTo(-65, -46);
-          ctx.lineTo(-22, -58);
-          ctx.stroke();
-        }
         ctx.restore();
       }
 
@@ -4302,23 +4601,18 @@
         if (el.fxStampSub) {
           el.fxStampSub.textContent = milestoneName
             ? `★ MỞ KHÓA CỘT MỐC: ${milestoneName} ★`
-            : 'DYLAN · PUNK 2027 CAMPAIGN';
+            : 'DYLAN · ANIME PUNK 2027';
         }
         el.fxStage.classList.remove('active');
         void el.fxStage.offsetWidth;
         el.fxStage.classList.add('active');
 
         const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!reduced) {
-          el.appShell.classList.remove('fx-shake');
-          void el.appShell.offsetWidth;
-          el.appShell.classList.add('fx-shake');
-        }
         if (withSound) playFxSound(mode);
 
         const canvas = el.fxCanvas;
         const ctx = canvas.getContext && canvas.getContext('2d');
-        const duration = reduced ? 1.0 : 2.95;
+        const duration = reduced ? 1.0 : 3.15;
 
         if (ctx && !reduced) {
           const w = window.innerWidth || 1024;
@@ -4330,102 +4624,113 @@
 
           const startTs = performance.now();
           let lastTs = startTs;
-          const punkPalette = ['#ff1744', '#facc15', '#22d3ee', '#a3e635', '#ffffff', '#ff2e93'];
+          const neonPalette = ['#ff0a43', '#38bdf8', '#c084fc', '#fde047', '#ffffff', '#fb7185'];
 
           const sparks = [];
           const rings = [];
           let boomFired = false;
 
-          // Mode 0: Punk Graffiti Stickers + Electric Picks + Bolts
-          const stickerWords = ['PUNK!', '★ CHECKED', 'NO SKIP!', 'LIVE 2027', '⚡ ROCK', 'BLACK STONES'];
-          const stickers = mode === 0 ? Array.from({ length: 12 }, (_, i) => {
-            const ang = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.2;
-            const spd = 190 + Math.random() * 280;
+          // Pre-allocated particles per mode (zero GC allocations during 60fps loop)
+          const embers = Array.from({ length: 84 }, (_, i) => {
+            const ang = (Math.PI * 2 * i) / 84 + (Math.random() - 0.5) * 0.25;
+            const spd = 75 + Math.random() * 280;
             return {
-              x: w * 0.5,
-              y: h * 0.42,
+              x: w * (0.12 + Math.random() * 0.76),
+              y: h * (0.25 + Math.random() * 0.55),
+              vx: Math.cos(ang) * spd * 0.45,
+              vy: -(55 + Math.random() * 190),
+              size: 2.2 + Math.random() * 5.5,
+              phase: Math.random() * Math.PI * 2,
+              isStar: i % 4 === 0,
+              color: neonPalette[i % neonPalette.length],
+              life: 1.9 + Math.random() * 1.2,
+            };
+          });
+
+          // Mode 1: Swirling Higanbana / Sakura petals + Music Notes
+          const noteGlyphs = ['♪', '♫', '♬', '✦'];
+          const musicNotes = mode === 1 ? Array.from({ length: 14 }, (_, i) => ({
+            tOffset: i / 14,
+            glyph: noteGlyphs[i % noteGlyphs.length],
+            color: i % 2 === 0 ? '#7dd3fc' : '#f472b6',
+            size: 18 + (i % 3) * 6,
+          })) : [];
+
+          const petals = (mode === 1 || mode === 2) ? Array.from({ length: 78 }, (_, i) => {
+            const ang = (Math.PI * 2 * i) / 78 + (Math.random() - 0.5) * 0.3;
+            const spd = 120 + Math.random() * 390;
+            return {
+              x: w * 0.5 + (Math.random() - 0.5) * 120,
+              y: h * 0.48 + (Math.random() - 0.5) * 90,
               vx: Math.cos(ang) * spd,
               vy: Math.sin(ang) * spd - 90,
-              rot: (Math.random() - 0.5) * 0.45,
-              vrot: (Math.random() - 0.5) * 1.6,
-              text: stickerWords[i % stickerWords.length],
-              bg: i % 3 === 0 ? '#ff1744' : (i % 3 === 1 ? '#facc15' : '#ffffff'),
-              fg: i % 3 === 0 ? '#ffffff' : '#0b0b0c',
-              life: 2.3 + Math.random() * 0.5,
+              size: 6 + Math.random() * 8,
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 7,
+              flip: Math.random() * Math.PI * 2,
+              vflip: 5 + Math.random() * 6,
+              color: i % 4 === 0 ? '#fbcfe8' : (i % 3 === 0 ? '#38bdf8' : '#ff0a43'),
+              life: 2.1 + Math.random() * 1.0,
             };
           }) : [];
+
+          // Mode 2: Border Crystal Prism Shards + Triple Katana Slashes + Lightning
+          const crystals = mode === 2 ? Array.from({ length: 16 }, (_, i) => {
+            const a = (Math.PI * 2 * i) / 16;
+            const dist = Math.hypot(w, h) * 0.44;
+            return {
+              x: w * 0.5 + Math.cos(a) * dist,
+              y: h * 0.5 + Math.sin(a) * dist,
+              ang: a + Math.PI,
+              len: 95 + (i % 3) * 48,
+              wid: 34 + (i % 2) * 22,
+              color: i % 3 === 0 ? 'rgba(255, 10, 67, 0.52)' : (i % 3 === 1 ? 'rgba(56, 189, 248, 0.46)' : 'rgba(168, 85, 247, 0.48)'),
+            };
+          }) : [];
+
+          const slashes = mode === 2 ? [
+            { t: 0.0, x1: 0, y1: h * 0.78, x2: w, y2: h * 0.2, color: '#ff0a43', fired: false },
+            { t: 0.12, x1: w, y1: h * 0.76, x2: 0, y2: h * 0.22, color: '#38bdf8', fired: false },
+            { t: 0.24, x1: 0, y1: h * 0.48, x2: w, y2: h * 0.48, color: '#fde047', fired: false },
+          ] : [];
           let boltTimer = 0;
           let activeBolts = [];
 
-          // Mode 1: Speed tunnel streaks
-          const tunnelLines = mode === 1 ? Array.from({ length: 34 }, (_, i) => ({
-            y: (h * (i + 0.5)) / 34 + (Math.random() - 0.5) * 16,
-            x: Math.random() * w,
-            len: 90 + Math.random() * 220,
-            spd: 1400 + Math.random() * 1400,
-            color: i % 4 === 0 ? '#ff1744' : (i % 5 === 0 ? '#22d3ee' : 'rgba(255,255,255,0.4)'),
-          })) : [];
-
-          // Mode 2: 3 Staggered Persona/Punk All-Out Slashes + NANA Rose Petals
-          const slashes = mode === 2 ? [
-            { t: 0.0, x1: 0, y1: h * 0.85, x2: w, y2: h * 0.14, color: '#ff1744', fired: false },
-            { t: 0.13, x1: w, y1: h * 0.82, x2: 0, y2: h * 0.18, color: '#22d3ee', fired: false },
-            { t: 0.26, x1: 0, y1: h * 0.46, x2: w, y2: h * 0.42, color: '#facc15', fired: false },
-          ] : [];
-
-          const petals = mode === 2 ? Array.from({ length: 120 }, (_, i) => {
-            const ang = (Math.PI * 2 * i) / 120 + (Math.random() - 0.5) * 0.35;
-            const spd = 130 + Math.random() * 480;
-            return {
-              x: w * 0.5 + (Math.random() - 0.5) * 140,
-              y: h * 0.45 + (Math.random() - 0.5) * 80,
-              vx: Math.cos(ang) * spd,
-              vy: Math.sin(ang) * spd - 120,
-              size: 6 + Math.random() * 8,
-              rot: Math.random() * Math.PI * 2,
-              vrot: (Math.random() - 0.5) * 9,
-              wobble: Math.random() * 6,
-              color: i % 5 === 0 ? '#facc15' : (i % 4 === 0 ? '#ffffff' : (i % 2 === 0 ? '#ff1744' : '#be123c')),
-              isSpark: i % 4 === 0,
-              life: 1.8 + Math.random() * 1.1,
-            };
-          }) : [];
-
-          // Mode 3: 5 Staggered Anarchy Fireworks + Meteors + 3D Confetti Ribbons
+          // Mode 3: 5 Starlight Bursts + Meteors + Holographic Ribbons
           const fwBursts = mode === 3 ? [
-            { t: 0.14, x: w * 0.22, y: h * 0.26, color: '#ff1744', fired: false },
-            { t: 0.32, x: w * 0.78, y: h * 0.22, color: '#22d3ee', fired: false },
-            { t: 0.52, x: w * 0.5, y: h * 0.18, color: '#facc15', fired: false },
-            { t: 0.74, x: w * 0.32, y: h * 0.38, color: '#a3e635', fired: false },
-            { t: 0.94, x: w * 0.7, y: h * 0.36, color: '#ff2e93', fired: false },
+            { t: 0.12, x: w * 0.24, y: h * 0.32, color: '#ff0a43', fired: false },
+            { t: 0.28, x: w * 0.76, y: h * 0.28, color: '#38bdf8', fired: false },
+            { t: 0.46, x: w * 0.5, y: h * 0.24, color: '#fde047', fired: false },
+            { t: 0.66, x: w * 0.34, y: h * 0.46, color: '#c084fc', fired: false },
+            { t: 0.84, x: w * 0.68, y: h * 0.44, color: '#fb7185', fired: false },
           ] : [];
 
-          const meteors = mode === 3 ? Array.from({ length: 16 }, (_, i) => ({
-            x: w * (0.1 + Math.random() * 1.1),
-            y: -40 - Math.random() * h * 0.35,
-            vx: -(680 + Math.random() * 440),
-            vy: 440 + Math.random() * 300,
-            len: 100 + Math.random() * 130,
-            color: i % 2 === 0 ? '#facc15' : '#ff1744',
-            delay: (i % 6) * 0.1,
+          const meteors = mode === 3 ? Array.from({ length: 14 }, (_, i) => ({
+            x: w * (0.15 + Math.random() * 1.05),
+            y: -40 - Math.random() * h * 0.3,
+            vx: -(720 + Math.random() * 420),
+            vy: 460 + Math.random() * 280,
+            len: 110 + Math.random() * 130,
+            color: i % 2 === 0 ? '#38bdf8' : '#ff0a43',
+            delay: (i % 6) * 0.11,
           })) : [];
 
-          const ribbons = mode === 3 ? Array.from({ length: 110 }, (_, i) => {
-            const ang = (Math.PI * 2 * i) / 110 + (Math.random() - 0.5) * 0.3;
-            const spd = 180 + Math.random() * 540;
+          const ribbons = mode === 3 ? Array.from({ length: 90 }, (_, i) => {
+            const ang = (Math.PI * 2 * i) / 90 + (Math.random() - 0.5) * 0.28;
+            const spd = 190 + Math.random() * 500;
             return {
               x: w * 0.5,
-              y: h * 0.38,
+              y: h * 0.44,
               vx: Math.cos(ang) * spd,
-              vy: Math.sin(ang) * spd - 160,
-              w: 9 + Math.random() * 8,
-              h: 4 + Math.random() * 4,
+              vy: Math.sin(ang) * spd - 140,
+              rw: 10 + Math.random() * 8,
+              rh: 4 + Math.random() * 4,
               rot: Math.random() * Math.PI,
-              vrot: (Math.random() - 0.5) * 11,
+              vrot: (Math.random() - 0.5) * 10,
               flip: Math.random() * Math.PI * 2,
-              vflip: 7 + Math.random() * 10,
-              color: punkPalette[i % punkPalette.length],
-              life: 1.9 + Math.random() * 1.0,
+              vflip: 7 + Math.random() * 9,
+              color: neonPalette[i % neonPalette.length],
+              life: 2.0 + Math.random() * 1.0,
             };
           }) : [];
 
@@ -4433,240 +4738,338 @@
             const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
             lastTs = now;
             const elapsed = (now - startTs) / 1000;
-            const fadeOut = elapsed > duration - 0.45 ? Math.max(0, (duration - elapsed) / 0.45) : 1;
+            const fadeIn = Math.min(1, elapsed / 0.12);
+            const fadeOut = elapsed > duration - 0.48 ? Math.max(0, (duration - elapsed) / 0.48) : 1;
+            const stageAlpha = fadeIn * fadeOut;
 
             ctx.clearRect(0, 0, w, h);
             ctx.save();
-            ctx.globalAlpha = fadeOut;
+            ctx.globalAlpha = stageAlpha;
+
+            // Paint deep velvet-noir backdrop directly on Canvas so additive 'lighter' HDR neon blooms blaze sharply!
+            const noirBg = ctx.createRadialGradient(w * 0.5, h * 0.48, 20, w * 0.5, h * 0.48, Math.hypot(w, h) * 0.65);
+            noirBg.addColorStop(0, mode === 1 ? 'rgba(15, 10, 32, 0.92)' : 'rgba(26, 5, 19, 0.93)');
+            noirBg.addColorStop(1, 'rgba(4, 3, 10, 0.96)');
+            ctx.fillStyle = noirBg;
+            ctx.fillRect(0, 0, w, h);
+
+            // GPU Canvas Camera Shake + Smooth 60fps Micro-Zoom (zero main-DOM repaint!)
+            const shakeTrigger = mode === 0 ? 0.15 : 0.02;
+            const shakeAge = elapsed - shakeTrigger;
+            let shakeX = 0;
+            let shakeY = 0;
+            if (shakeAge >= 0 && shakeAge < 0.36) {
+              const mag = (1 - shakeAge / 0.36) * 11;
+              shakeX = Math.sin(shakeAge * 95) * mag;
+              shakeY = Math.cos(shakeAge * 112) * mag * 0.7;
+            }
+            const camZoom = 1 + Math.min(1, elapsed / duration) * 0.045;
+            ctx.translate(w * 0.5 + shakeX, h * 0.5 + shakeY);
+            ctx.scale(camZoom, camZoom);
+            ctx.translate(-w * 0.5, -h * 0.5);
+
+            const cx = w * 0.5;
+            const cy = h * 0.48;
 
             if (mode === 0) {
-              // === MODE 0: BLACK STONES LIVE (PUNK LIGHTNING + GUITAR WAVE + STICKERS) ===
-              const cx = w * 0.5;
-              const cy = h * 0.36;
+              // === MODE 0: RED EYES AWAKEN (#redeyes 60fps Twin Crimson Heart-Pupil Eyes Cut-In) ===
+              const eyeR = Math.min(w * 0.145, h * 0.165, 134);
 
-              // Rotating jagged punk starburst behind stamp
-              const burstScale = Math.min(1, elapsed / 0.18);
-              drawSpikyBurst(ctx, cx, cy, 220 * burstScale, 130 * burstScale, 16, elapsed * 0.9, 'rgba(255, 23, 68, 0.25)', '#ff1744');
-              drawSpikyBurst(ctx, cx, cy, 155 * burstScale, 92 * burstScale, 12, -elapsed * 1.3, 'rgba(34, 211, 238, 0.14)', '#22d3ee');
-
-              // Live Punk Guitar Equalizer Bars along bottom
-              const barCount = 28;
-              const barW = w / barCount;
-              for (let i = 0; i < barCount; i += 1) {
-                const wave = Math.abs(Math.sin(elapsed * 12 + i * 0.55) * Math.cos(elapsed * 5.2 - i * 0.3));
-                const decay = Math.max(0.18, 1 - elapsed / duration);
-                const bh = (28 + wave * 150) * decay;
-                ctx.fillStyle = i % 3 === 0 ? '#ff1744' : (i % 3 === 1 ? '#facc15' : '#22d3ee');
-                ctx.globalAlpha = 0.72 * fadeOut;
-                ctx.fillRect(i * barW + 3, h - bh, Math.max(4, barW - 6), bh);
+              // Smooth 60fps eyelid curve: narrow slit -> SNAP OPEN at 0.15s -> fierce blink flutter at 1.55s
+              let openFrac;
+              if (elapsed < 0.14) {
+                openFrac = 0.06 + (elapsed / 0.14) * 0.09;
+              } else if (elapsed < 0.3) {
+                const p = (elapsed - 0.14) / 0.16;
+                openFrac = 0.15 + (1 - Math.pow(1 - p, 3)) * 0.92;
+              } else if (elapsed > 1.52 && elapsed < 1.74) {
+                const b = Math.abs((elapsed - 1.63) / 0.11);
+                openFrac = 0.2 + b * 0.85;
+              } else {
+                openFrac = 1.04;
               }
-              ctx.globalAlpha = fadeOut;
 
-              // Vibrating Neon Guitar String across center
-              const amp = Math.max(2, 65 * Math.exp(-elapsed * 1.4));
-              ['#22d3ee', '#ff1744', '#ffffff'].forEach((col, ci) => {
-                ctx.strokeStyle = col;
-                ctx.lineWidth = ci === 2 ? 2.5 : 5;
+              const eyeGap = drawTwinAnimeEyesCutIn(ctx, cx, cy, w, eyeR, openFrac, elapsed, false);
+
+              // Snap-open twin shockwaves from BOTH pupils + horizontal anamorphic crimson lens flare!
+              if (!boomFired && elapsed >= 0.15) {
+                boomFired = true;
+                rings.push({ x: cx - eyeGap, y: cy, r: eyeR * 0.25, maxR: Math.max(w, h) * 0.48, color: '#ff0a43', life: 1 });
+                rings.push({ x: cx + eyeGap, y: cy, r: eyeR * 0.25, maxR: Math.max(w, h) * 0.48, color: '#ff0a43', life: 1 });
+                rings.push({ x: cx, y: cy, r: eyeR * 0.4, maxR: Math.max(w, h) * 0.64, color: '#c084fc', life: 1 });
+                for (let k = 0; k < 60; k += 1) {
+                  const a = (Math.PI * 2 * k) / 60;
+                  const spd = 200 + Math.random() * 430;
+                  const originX = k % 2 === 0 ? cx - eyeGap : cx + eyeGap;
+                  sparks.push({
+                    x: originX,
+                    y: cy,
+                    vx: Math.cos(a) * spd,
+                    vy: Math.sin(a) * spd,
+                    size: k % 3 === 0 ? 7.5 : 3.4,
+                    color: k % 5 === 0 ? '#38bdf8' : (k % 2 === 0 ? '#ff0a43' : '#fda4af'),
+                    isStar: k % 3 === 0,
+                    life: 1.15 + Math.random() * 0.85,
+                  });
+                }
+              }
+
+              if (elapsed >= 0.15 && elapsed < 1.2) {
+                const fa = Math.max(0, 1 - (elapsed - 0.15) / 1.05);
+                ctx.save();
+                ctx.globalCompositeOperation = 'lighter';
+                const flare = ctx.createLinearGradient(0, cy, w, cy);
+                flare.addColorStop(0, 'rgba(255, 10, 67, 0)');
+                flare.addColorStop(0.24, `rgba(255, 10, 67, ${0.65 * fa})`);
+                flare.addColorStop(0.36, `rgba(255, 255, 255, ${0.92 * fa})`);
+                flare.addColorStop(0.5, `rgba(192, 132, 252, ${0.55 * fa})`);
+                flare.addColorStop(0.64, `rgba(255, 255, 255, ${0.92 * fa})`);
+                flare.addColorStop(0.76, `rgba(255, 10, 67, ${0.65 * fa})`);
+                flare.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                ctx.fillStyle = flare;
+                ctx.fillRect(0, cy - 11 * fa, w, 22 * fa);
+                ctx.restore();
+              }
+
+              // Rising crimson-violet slow-mo embers
+              for (const em of embers) {
+                em.x += (em.vx + Math.sin(elapsed * 3.2 + em.phase) * 26) * dt;
+                em.y += em.vy * dt;
+                ctx.save();
+                ctx.globalCompositeOperation = 'lighter';
+                ctx.globalAlpha = 0.82 * stageAlpha;
+                ctx.fillStyle = em.color;
+                if (em.isStar) {
+                  drawStar4(ctx, em.x, em.y, em.size * 1.6);
+                  ctx.fill();
+                } else {
+                  ctx.beginPath();
+                  ctx.arc(em.x, em.y, em.size, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+                ctx.restore();
+              }
+            } else if (mode === 1) {
+              // === MODE 1: ECLIPSE GLASS PORTAL (Video 1 Dual Heterochromia Eyes + Glass Lens + Moon + Higanbana + Music Ribbon) ===
+              const maxPortalR = Math.hypot(w, h) * 0.56;
+              const p1 = Math.min(1, elapsed / 1.45);
+              const ease1 = 1 - Math.pow(1 - p1, 3);
+              const p2 = Math.max(0, Math.min(1, (elapsed - 0.22) / 1.55));
+              const ease2 = 1 - Math.pow(1 - p2, 3);
+
+              // Dual Moonlit Sapphire-Cyan vs Crimson Higanbana aura
+              ctx.save();
+              ctx.globalCompositeOperation = 'lighter';
+              const gLeft = ctx.createRadialGradient(cx - w * 0.18, cy - h * 0.06, 10, cx - w * 0.18, cy - h * 0.06, Math.min(w, h) * 0.48);
+              gLeft.addColorStop(0, 'rgba(56, 189, 248, 0.42)');
+              gLeft.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              ctx.fillStyle = gLeft;
+              ctx.fillRect(0, 0, w, h);
+
+              const gRight = ctx.createRadialGradient(cx + w * 0.18, cy + h * 0.06, 10, cx + w * 0.18, cy + h * 0.06, Math.min(w, h) * 0.48);
+              gRight.addColorStop(0, 'rgba(255, 10, 67, 0.44)');
+              gRight.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              ctx.fillStyle = gRight;
+              ctx.fillRect(0, 0, w, h);
+              ctx.restore();
+
+              // Heterochromia Anime Eyes Cut-In (Left Sapphire Moon Eye + Right Crimson Star Eye — Video 1 montage!)
+              const portalEyeR = Math.min(w * 0.125, h * 0.135, 112);
+              const portalOpen = Math.min(1.02, 0.25 + (1 - Math.pow(1 - Math.min(1, elapsed / 0.28), 3)) * 0.77);
+              drawTwinAnimeEyesCutIn(ctx, cx, cy, w, portalEyeR, portalOpen, elapsed, true);
+
+              // Glowing Moonlit Crescent + Crimson Counter-Crescent flanking top/bottom of portal
+              const moonR = Math.min(w, h) * 0.115;
+              drawCrescentMoon(ctx, cx - w * 0.26, cy - portalEyeR * 1.35, moonR, -0.35 + elapsed * 0.12, '#7dd3fc');
+              drawCrescentMoon(ctx, cx + w * 0.26, cy + portalEyeR * 1.32, moonR * 0.82, 2.7 - elapsed * 0.15, '#ff1744');
+
+              // Blooming Crimson Red Spider Lily (Higanbana) curved filaments from center
+              const bloom = Math.min(1, elapsed / 0.55);
+              const stamenLen = Math.min(w, h) * 0.26 * (1 - Math.pow(1 - bloom, 3));
+              ctx.save();
+              ctx.translate(cx, cy);
+              for (let s = 0; s < 14; s += 1) {
+                const a = (Math.PI * 2 * s) / 14 + Math.sin(elapsed * 1.5 + s) * 0.04;
+                const ex = Math.cos(a) * stamenLen;
+                const ey = Math.sin(a) * stamenLen;
+                const cpx = Math.cos(a + 0.38) * stamenLen * 0.68;
+                const cpy = Math.sin(a + 0.38) * stamenLen * 0.68;
+                ctx.strokeStyle = s % 3 === 0 ? '#fb7185' : '#ff0a43';
+                ctx.lineWidth = 2.4;
                 ctx.beginPath();
-                for (let x = 0; x <= w; x += 24) {
-                  const env = Math.sin((x / w) * Math.PI);
-                  const y = h * 0.74 + Math.sin(x * 0.025 + elapsed * 38 + ci) * amp * env;
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(cpx, cpy, ex, ey);
+                ctx.stroke();
+
+                ctx.fillStyle = '#fde047';
+                ctx.beginPath();
+                ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.restore();
+
+              // Flowing 5-Line Luminous Musical Staff Ribbon + Floating Notes (Video 1 motif!)
+              ctx.save();
+              for (let line = 0; line < 5; line += 1) {
+                ctx.strokeStyle = line % 2 === 0 ? 'rgba(125, 211, 252, 0.52)' : 'rgba(244, 114, 182, 0.45)';
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                for (let x = 0; x <= w; x += 28) {
+                  const nx = x / w;
+                  const y = cy + (nx - 0.5) * -h * 0.28 + Math.sin(nx * 6.5 - elapsed * 3.8) * 34 + (line - 2) * 8;
                   if (x === 0) ctx.moveTo(x, y);
                   else ctx.lineTo(x, y);
                 }
                 ctx.stroke();
-              });
-
-              // Crackling forked lightning bolts
-              boltTimer -= dt;
-              if (boltTimer <= 0 && elapsed < 2.2) {
-                boltTimer = 0.11;
-                activeBolts = [
-                  { pts: buildLightningPoints(w * 0.08, 0, cx - 50, cy, 75, 4), color: '#ff1744' },
-                  { pts: buildLightningPoints(w * 0.92, 0, cx + 50, cy, 75, 4), color: '#22d3ee' },
-                ];
               }
-              if (elapsed < 2.3) {
-                for (const b of activeBolts) drawLightning(ctx, b.pts, b.color, 3.2);
+              ctx.font = '700 22px "Be Vietnam Pro", sans-serif';
+              for (const mn of musicNotes) {
+                const nx = (mn.tOffset + elapsed * 0.24) % 1;
+                const mx = nx * w;
+                const my = cy + (nx - 0.5) * -h * 0.28 + Math.sin(nx * 6.5 - elapsed * 3.8) * 34 - 12;
+                ctx.fillStyle = mn.color;
+                ctx.fillText(mn.glyph, mx, my);
               }
+              ctx.restore();
 
-              if (!boomFired) {
-                boomFired = true;
-                rings.push({ x: cx, y: cy, r: 20, maxR: Math.max(w, h) * 0.6, color: '#ff1744', life: 1 });
-                rings.push({ x: cx, y: cy, r: 10, maxR: Math.max(w, h) * 0.44, color: '#22d3ee', life: 1 });
-                for (let k = 0; k < 72; k += 1) {
-                  const ang = (Math.PI * 2 * k) / 72 + (Math.random() - 0.5) * 0.2;
-                  const spd = 220 + Math.random() * 520;
-                  sparks.push({
-                    x: cx,
-                    y: cy,
-                    vx: Math.cos(ang) * spd,
-                    vy: Math.sin(ang) * spd - 80,
-                    size: k % 3 === 0 ? 9 : 4,
-                    color: punkPalette[k % punkPalette.length],
-                    isStar: k % 3 === 0,
-                    life: 1.2 + Math.random() * 1.1,
-                  });
-                }
-              }
-
-              // Flying Punk Zine Stickers
-              for (const st of stickers) {
-                st.life -= dt;
-                if (st.life <= 0) continue;
-                st.x += st.vx * dt;
-                st.y += st.vy * dt;
-                st.vy += 260 * dt;
-                st.vx *= 0.985;
-                st.rot += st.vrot * dt;
+              // Swirling 3D Higanbana & Sakura petals
+              for (const pt of petals) {
+                pt.life -= dt;
+                if (pt.life <= 0) continue;
+                pt.x += (pt.vx + Math.sin(elapsed * 4 + pt.rot) * 45) * dt;
+                pt.y += pt.vy * dt;
+                pt.vy += 85 * dt;
+                pt.vx *= 0.986;
+                pt.rot += pt.vrot * dt;
+                pt.flip += pt.vflip * dt;
                 ctx.save();
-                ctx.globalAlpha = Math.min(1, st.life) * fadeOut;
-                ctx.translate(st.x, st.y);
-                ctx.rotate(st.rot);
-                ctx.font = '700 13px "JetBrains Mono", monospace';
-                const tw = ctx.measureText(st.text).width + 16;
-                ctx.fillStyle = '#0b0b0c';
-                ctx.fillRect(-tw / 2 + 4, -12 + 4, tw, 24);
-                ctx.fillStyle = st.bg;
-                ctx.strokeStyle = '#0b0b0c';
-                ctx.lineWidth = 2;
-                ctx.fillRect(-tw / 2, -12, tw, 24);
-                ctx.strokeRect(-tw / 2, -12, tw, 24);
-                ctx.fillStyle = st.fg;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(st.text, 0, 1);
-                ctx.restore();
-              }
-            } else if (mode === 1) {
-              // === MODE 1: SHINKANSEN PUNK TURBO ===
-              const trackY = h * 0.55;
-              const scale = w < 600 ? 0.85 : 1.32;
-
-              // Full-screen anime speed lines
-              for (const ln of tunnelLines) {
-                ln.x -= ln.spd * dt;
-                if (ln.x + ln.len < 0) ln.x = w + Math.random() * 160;
-                ctx.strokeStyle = ln.color;
-                ctx.lineWidth = 2.5;
+                ctx.globalAlpha = Math.min(1, pt.life) * fadeOut;
+                ctx.translate(pt.x, pt.y);
+                ctx.rotate(pt.rot);
+                ctx.scale(1, Math.max(0.2, Math.abs(Math.cos(pt.flip))));
+                ctx.fillStyle = pt.color;
                 ctx.beginPath();
-                ctx.moveTo(ln.x, ln.y);
-                ctx.lineTo(ln.x + ln.len, ln.y);
-                ctx.stroke();
-              }
-
-              // Overhead electrified wire + glowing crimson rail
-              ctx.strokeStyle = 'rgba(34, 211, 238, 0.7)';
-              ctx.lineWidth = 2;
-              ctx.beginPath();
-              ctx.moveTo(0, trackY - 58 * scale);
-              ctx.lineTo(w, trackY - 58 * scale);
-              ctx.stroke();
-
-              ctx.strokeStyle = '#ff1744';
-              ctx.lineWidth = 5;
-              ctx.beginPath();
-              ctx.moveTo(0, trackY + 22 * scale);
-              ctx.lineTo(w, trackY + 22 * scale);
-              ctx.stroke();
-
-              const progress = Math.min(1, elapsed / 1.05);
-              const eased = progress < 0.45 ? 2.4 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-              const trainX = -460 + eased * (w + 1120);
-
-              if (elapsed < 1.35) {
-                // RGB Chromatic Ghost Trails + Main Punk Train
-                drawShinkansen(ctx, trainX - 88, trackY, scale, 0.24, '#22d3ee');
-                drawShinkansen(ctx, trainX - 44, trackY, scale, 0.38, '#ff1744');
-                drawShinkansen(ctx, trainX, trackY, scale, 1, null);
-
-                // Overhead electric arc from pantograph
-                if (Math.random() < 0.65) {
-                  const arcPts = buildLightningPoints(trainX - 22 * scale, trackY - 58 * scale, trainX - 110 * scale, trackY - 58 * scale + (Math.random() - 0.5) * 28, 18, 3);
-                  drawLightning(ctx, arcPts, '#22d3ee', 2);
-                }
-
-                // Roaring rail sparks
-                for (let s = 0; s < 8; s += 1) {
-                  sparks.push({
-                    x: trainX + (Math.random() - 0.5) * 240 * scale,
-                    y: trackY + 20 * scale,
-                    vx: -(320 + Math.random() * 580),
-                    vy: -(90 + Math.random() * 280),
-                    size: 3 + Math.random() * 4,
-                    color: s % 3 === 0 ? '#ffffff' : (s % 2 === 0 ? '#facc15' : '#ff1744'),
-                    life: 0.55 + Math.random() * 0.45,
-                  });
-                }
-              }
-
-              if (!boomFired && trainX >= w * 0.42) {
-                boomFired = true;
-                rings.push({ x: w * 0.5, y: trackY, r: 18, maxR: Math.max(w, h) * 0.62, color: '#ff1744', life: 1 });
-                rings.push({ x: w * 0.5, y: trackY, r: 10, maxR: Math.max(w, h) * 0.46, color: '#22d3ee', life: 1 });
-                rings.push({ x: w * 0.5, y: trackY, r: 6, maxR: Math.max(w, h) * 0.32, color: '#facc15', life: 1 });
-                for (let k = 0; k < 76; k += 1) {
-                  const ang = (Math.PI * 2 * k) / 76;
-                  const spd = 240 + Math.random() * 540;
-                  sparks.push({
-                    x: w * 0.5,
-                    y: trackY,
-                    vx: Math.cos(ang) * spd,
-                    vy: Math.sin(ang) * spd,
-                    size: k % 3 === 0 ? 8 : 4,
-                    color: punkPalette[k % punkPalette.length],
-                    isStar: k % 3 === 0,
-                    life: 1.0 + Math.random() * 0.9,
-                  });
-                }
-              }
-
-              if (boomFired && elapsed < 1.9) {
-                const ba = Math.max(0, 1 - (elapsed - 0.45) / 1.45);
-                ctx.save();
-                ctx.globalAlpha = ba * 0.4 * fadeOut;
-                drawSpikyBurst(ctx, w * 0.5, trackY, 260, 150, 18, elapsed * 1.1, '#ff1744', '#ffffff');
+                ctx.moveTo(-pt.size, 0);
+                ctx.quadraticCurveTo(0, -pt.size * 0.85, pt.size, 0);
+                ctx.quadraticCurveTo(0, pt.size * 0.75, -pt.size, 0);
+                ctx.fill();
                 ctx.restore();
+              }
+
+              // Giant Refracting Circular Glass Portal Rings sweeping outward!
+              drawGlassPortalRing(ctx, cx, cy, 36 + ease1 * maxPortalR, 22 * (1 - p1 * 0.55), elapsed * 0.8, '#38bdf8', '#ff0a43', (1 - p1 * 0.4) * fadeOut);
+              if (p2 > 0) {
+                drawGlassPortalRing(ctx, cx, cy, 24 + ease2 * maxPortalR * 0.76, 15 * (1 - p2 * 0.5), -elapsed * 1.1, '#fde047', '#c084fc', (1 - p2 * 0.35) * fadeOut);
               }
             } else if (mode === 2) {
-              // === MODE 2: PUNK ALL-OUT SLASH (TRIPLE RAZOR + NANA ROSE PETALS) ===
-              const cx = w * 0.5;
-              const cy = h * 0.44;
+              // === MODE 2: PRISM STARLIGHT SLASH (Crystal Vignette + Sacred Starlight + Katana Slashes) ===
+              const starR = Math.min(w, h) * 0.24;
 
-              // Central punk starburst flash
-              if (elapsed < 1.8) {
-                const sa = Math.max(0, 1 - elapsed / 1.8);
+              // Border Shattered Crystal Prism Shards sliding in
+              const shardIn = Math.min(1, elapsed / 0.28);
+              const shardEase = 1 - Math.pow(1 - shardIn, 3);
+              for (const cr of crystals) {
                 ctx.save();
-                ctx.globalAlpha = sa * 0.42 * fadeOut;
-                drawSpikyBurst(ctx, cx, cy, 290, 140, 16, elapsed * 0.7, '#ff1744', '#ffffff');
+                ctx.translate(cr.x, cr.y);
+                ctx.rotate(cr.ang);
+                const reach = cr.len * shardEase;
+                ctx.fillStyle = cr.color;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.82)';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.moveTo(-20, -cr.wid);
+                ctx.lineTo(reach, 0);
+                ctx.lineTo(-20, cr.wid);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
                 ctx.restore();
               }
 
-              // Triple staggered neon slashes
+              // Rotating Sacred Geometry Ring + Blazing 4-Point Anime Starlight Crest
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(elapsed * 0.45);
+              ctx.strokeStyle = 'rgba(253, 224, 71, 0.65)';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.arc(0, 0, starR * 0.92, 0, Math.PI * 2);
+              ctx.stroke();
+              for (let rIdx = 0; rIdx < 8; rIdx += 1) {
+                const ra = (Math.PI * 2 * rIdx) / 8;
+                const rx = Math.cos(ra) * starR * 0.92;
+                const ry = Math.sin(ra) * starR * 0.92;
+                ctx.fillStyle = rIdx % 2 === 0 ? '#38bdf8' : '#ff0a43';
+                drawStar4(ctx, rx, ry, 11, 0.35);
+                ctx.fill();
+              }
+              ctx.restore();
+
+              // Central Blazing Starlight Nova
+              const pulseR = starR * (0.88 + Math.sin(elapsed * 12) * 0.08);
+              ctx.save();
+              ctx.globalCompositeOperation = 'lighter';
+              const nova = ctx.createRadialGradient(cx, cy, 4, cx, cy, pulseR * 1.4);
+              nova.addColorStop(0, '#ffffff');
+              nova.addColorStop(0.3, 'rgba(255, 10, 67, 0.75)');
+              nova.addColorStop(0.65, 'rgba(168, 85, 247, 0.38)');
+              nova.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              ctx.fillStyle = nova;
+              ctx.beginPath();
+              ctx.arc(cx, cy, pulseR * 1.4, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.fillStyle = '#38bdf8';
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(Math.PI / 4 - elapsed * 0.3);
+              drawStar4(ctx, 0, 0, pulseR * 0.85, 0.18);
+              ctx.fill();
+              ctx.restore();
+
+              ctx.fillStyle = '#ffffff';
+              drawStar4(ctx, cx, cy, pulseR * 1.12, 0.16);
+              ctx.fill();
+              ctx.restore();
+
+              // Forked Violet-Cyan Lightning Arcs
+              boltTimer -= dt;
+              if (boltTimer <= 0 && elapsed < 2.3) {
+                boltTimer = 0.1;
+                activeBolts = [
+                  { pts: buildLightningPoints(w * 0.1, h * 0.22, cx, cy, 70, 4), color: '#c084fc' },
+                  { pts: buildLightningPoints(w * 0.9, h * 0.74, cx, cy, 70, 4), color: '#38bdf8' },
+                ];
+              }
+              if (elapsed < 2.35) {
+                for (const b of activeBolts) drawLightning(ctx, b.pts, b.color, 2.6);
+              }
+
+              // Triple Supersonic Prism Katana Slashes
               for (const sl of slashes) {
                 const st = elapsed - sl.t;
                 if (st < 0) continue;
                 if (!sl.fired) {
                   sl.fired = true;
-                  rings.push({ x: cx, y: cy, r: 14, maxR: Math.max(w, h) * 0.58, color: sl.color, life: 1 });
+                  rings.push({ x: cx, y: cy, r: 16, maxR: Math.max(w, h) * 0.54, color: sl.color, life: 1 });
                 }
-                if (st < 0.55) {
-                  const prog = Math.min(1, st / 0.08);
-                  const alpha = Math.max(0, 1 - st / 0.55);
+                if (st < 0.5) {
+                  const prog = Math.min(1, st / 0.07);
+                  const alpha = Math.max(0, 1 - st / 0.5);
                   const ex = sl.x1 + (sl.x2 - sl.x1) * prog;
                   const ey = sl.y1 + (sl.y2 - sl.y1) * prog;
                   ctx.save();
+                  ctx.globalCompositeOperation = 'lighter';
                   ctx.globalAlpha = alpha * fadeOut;
                   ctx.lineCap = 'round';
                   ctx.strokeStyle = sl.color;
-                  ctx.lineWidth = 34 * alpha;
+                  ctx.lineWidth = 30 * alpha;
                   ctx.beginPath();
                   ctx.moveTo(sl.x1, sl.y1);
                   ctx.lineTo(ex, ey);
                   ctx.stroke();
-
                   ctx.strokeStyle = '#ffffff';
-                  ctx.lineWidth = 11 * alpha;
+                  ctx.lineWidth = 9 * alpha;
                   ctx.beginPath();
                   ctx.moveTo(sl.x1, sl.y1);
                   ctx.lineTo(ex, ey);
@@ -4675,65 +5078,59 @@
                 }
               }
 
-              // Swirling NANA crimson rose petals + metallic shards
-              for (const p of petals) {
-                p.life -= dt;
-                if (p.life <= 0) continue;
-                p.x += (p.vx + Math.sin(elapsed * 5.5 + p.wobble) * 70) * dt;
-                p.y += p.vy * dt;
-                p.vy += (p.isSpark ? 440 : 140) * dt;
-                p.vx *= 0.984;
-                p.rot += p.vrot * dt;
-
+              // Rising Diamond Crystal Dust
+              for (const em of embers) {
+                em.y += em.vy * 0.9 * dt;
+                em.x += Math.sin(elapsed * 2.5 + em.phase) * 22 * dt;
                 ctx.save();
-                ctx.globalAlpha = Math.min(1, p.life) * fadeOut;
-                ctx.translate(p.x, p.y);
-                ctx.rotate(p.rot);
-                ctx.fillStyle = p.color;
-                ctx.strokeStyle = '#0b0b0c';
-                ctx.lineWidth = 1.2;
-                if (p.isSpark) {
-                  drawStar4(ctx, 0, 0, p.size);
-                  ctx.fill();
-                  ctx.stroke();
-                } else {
-                  ctx.beginPath();
-                  ctx.moveTo(-p.size, 0);
-                  ctx.quadraticCurveTo(0, -p.size * 0.95, p.size, 0);
-                  ctx.quadraticCurveTo(0, p.size * 0.8, -p.size, 0);
-                  ctx.closePath();
-                  ctx.fill();
-                  ctx.stroke();
-                }
+                ctx.globalCompositeOperation = 'lighter';
+                ctx.fillStyle = em.color;
+                drawStar4(ctx, em.x, em.y, em.size * 1.5, 0.25);
+                ctx.fill();
                 ctx.restore();
               }
             } else {
-              // === MODE 3: ANARCHY ENCORE 2027 (5 FIREWORKS + QUAD BEAMS + METEORS + 3D RIBBONS) ===
+              // === MODE 3: BLACK STONES OVERDRIVE (Concert Lasers + Soundwave + Starlight Bursts) ===
               ctx.save();
               ctx.globalCompositeOperation = 'lighter';
-              const sweep = Math.sin(elapsed * 3.6) * 0.36;
-              [0.12, 0.36, 0.64, 0.88].forEach((bx, idx) => {
+              const sweep = Math.sin(elapsed * 3.4) * 0.34;
+              [0.14, 0.38, 0.62, 0.86].forEach((bx, idx) => {
                 const originX = w * bx;
                 const dir = idx < 2 ? 1 : -1;
-                const ang = dir * 0.42 + (idx % 2 === 0 ? sweep : -sweep);
+                const ang = dir * 0.4 + (idx % 2 === 0 ? sweep : -sweep);
                 const grad = ctx.createLinearGradient(originX, 0, originX + Math.sin(ang) * h, h);
-                grad.addColorStop(0, idx % 2 === 0 ? 'rgba(255, 23, 68, 0.28)' : 'rgba(34, 211, 238, 0.22)');
+                grad.addColorStop(0, idx % 2 === 0 ? 'rgba(255, 10, 67, 0.34)' : 'rgba(56, 189, 248, 0.28)');
                 grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
                 ctx.fillStyle = grad;
                 ctx.beginPath();
-                ctx.moveTo(originX - 20, 0);
-                ctx.lineTo(originX + 20, 0);
-                ctx.lineTo(originX + Math.sin(ang) * h + 140, h);
-                ctx.lineTo(originX + Math.sin(ang) * h - 140, h);
+                ctx.moveTo(originX - 22, 0);
+                ctx.lineTo(originX + 22, 0);
+                ctx.lineTo(originX + Math.sin(ang) * h + 150, h);
+                ctx.lineTo(originX + Math.sin(ang) * h - 150, h);
                 ctx.closePath();
                 ctx.fill();
               });
+
+              // Neon Guitar Soundwave Strings across center
+              const amp = Math.max(4, 72 * Math.exp(-elapsed * 0.95));
+              ['#ff0a43', '#38bdf8', '#ffffff'].forEach((col, ci) => {
+                ctx.strokeStyle = col;
+                ctx.lineWidth = ci === 2 ? 2.2 : 4.5;
+                ctx.beginPath();
+                for (let x = 0; x <= w; x += 24) {
+                  const env = Math.sin((x / w) * Math.PI);
+                  const y = cy + Math.sin(x * 0.022 + elapsed * 34 + ci * 1.1) * amp * env;
+                  if (x === 0) ctx.moveTo(x, y);
+                  else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+              });
               ctx.restore();
 
-              // Diagonal meteors
+              // Diagonal Shooting Star Meteors
               for (const m of meteors) {
                 const mt = elapsed - m.delay;
-                if (mt <= 0 || mt > 1.25) continue;
+                if (mt <= 0 || mt > 1.2) continue;
                 const mx = m.x + m.vx * mt;
                 const my = m.y + m.vy * mt;
                 const mag = Math.hypot(m.vx, m.vy) || 1;
@@ -4741,10 +5138,10 @@
                 const ty = my - (m.vy / mag) * m.len;
                 const grad = ctx.createLinearGradient(mx, my, tx, ty);
                 grad.addColorStop(0, '#ffffff');
-                grad.addColorStop(0.25, m.color);
+                grad.addColorStop(0.28, m.color);
                 grad.addColorStop(1, 'rgba(255,255,255,0)');
                 ctx.strokeStyle = grad;
-                ctx.lineWidth = 4.5;
+                ctx.lineWidth = 4;
                 ctx.lineCap = 'round';
                 ctx.beginPath();
                 ctx.moveTo(mx, my);
@@ -4752,46 +5149,37 @@
                 ctx.stroke();
               }
 
-              // 5 Staggered multi-ring punk fireworks
+              // 5 Staggered Starlight Fireworks + Glass Rings
               for (const b of fwBursts) {
-                if (elapsed < b.t) {
-                  const frac = Math.max(0, elapsed / b.t);
-                  const ry = h - frac * (h - b.y);
-                  ctx.strokeStyle = b.color;
-                  ctx.lineWidth = 3.5;
-                  ctx.beginPath();
-                  ctx.moveTo(b.x, ry);
-                  ctx.lineTo(b.x, ry + 56);
-                  ctx.stroke();
-                } else if (!b.fired) {
+                if (elapsed >= b.t && !b.fired) {
                   b.fired = true;
-                  rings.push({ x: b.x, y: b.y, r: 10, maxR: 260, color: b.color, life: 1 });
-                  for (let k = 0; k < 64; k += 1) {
-                    const ang = (Math.PI * 2 * k) / 64 + (Math.random() - 0.5) * 0.14;
-                    const spd = (k % 2 === 0 ? 340 : 190) + Math.random() * 170;
+                  rings.push({ x: b.x, y: b.y, r: 10, maxR: 250, color: b.color, life: 1 });
+                  for (let k = 0; k < 52; k += 1) {
+                    const ang = (Math.PI * 2 * k) / 52 + (Math.random() - 0.5) * 0.12;
+                    const spd = (k % 2 === 0 ? 330 : 185) + Math.random() * 160;
                     sparks.push({
                       x: b.x,
                       y: b.y,
                       vx: Math.cos(ang) * spd,
                       vy: Math.sin(ang) * spd,
-                      size: k % 4 === 0 ? 8 : 3.8,
+                      size: k % 4 === 0 ? 8 : 3.6,
                       color: k % 5 === 0 ? '#ffffff' : b.color,
                       isStar: k % 4 === 0,
-                      life: 1.15 + Math.random() * 0.85,
+                      life: 1.1 + Math.random() * 0.8,
                     });
                   }
                 }
               }
 
-              // 3D tumbling metallic confetti ribbons
-              if (elapsed >= 0.16) {
+              // Holographic Tumbling Ribbons
+              if (elapsed >= 0.12) {
                 for (const rb of ribbons) {
                   rb.life -= dt;
                   if (rb.life <= 0) continue;
                   rb.x += rb.vx * dt;
                   rb.y += rb.vy * dt;
-                  rb.vy += 440 * dt;
-                  rb.vx *= 0.983;
+                  rb.vy += 410 * dt;
+                  rb.vx *= 0.984;
                   rb.rot += rb.vrot * dt;
                   rb.flip += rb.vflip * dt;
                   const sy = Math.cos(rb.flip);
@@ -4799,34 +5187,24 @@
                   ctx.globalAlpha = Math.min(1, rb.life) * fadeOut;
                   ctx.translate(rb.x, rb.y);
                   ctx.rotate(rb.rot);
-                  ctx.scale(1, Math.abs(sy) < 0.15 ? 0.15 : sy);
+                  ctx.scale(1, Math.abs(sy) < 0.18 ? 0.18 : sy);
                   ctx.fillStyle = rb.color;
-                  ctx.strokeStyle = '#0b0b0c';
-                  ctx.lineWidth = 1;
-                  ctx.fillRect(-rb.w / 2, -rb.h / 2, rb.w, rb.h);
-                  ctx.strokeRect(-rb.w / 2, -rb.h / 2, rb.w, rb.h);
+                  ctx.fillRect(-rb.rw / 2, -rb.rh / 2, rb.rw, rb.rh);
                   ctx.restore();
                 }
               }
             }
 
-            // Shared shockwave rings
+            // Shared Refracting Shockwave Rings
             for (const rg of rings) {
-              rg.life -= dt * 1.35;
+              rg.life -= dt * 1.28;
               if (rg.life <= 0) continue;
               const p = 1 - rg.life;
               const curR = rg.r + (rg.maxR - rg.r) * (1 - Math.pow(1 - p, 3));
-              ctx.save();
-              ctx.globalAlpha = rg.life * 0.9 * fadeOut;
-              ctx.strokeStyle = rg.color;
-              ctx.lineWidth = 2.5 + rg.life * 8;
-              ctx.beginPath();
-              ctx.arc(rg.x, rg.y, curR, 0, Math.PI * 2);
-              ctx.stroke();
-              ctx.restore();
+              drawGlassPortalRing(ctx, rg.x, rg.y, curR, 2 + rg.life * 9, elapsed, rg.color, '#38bdf8', rg.life * 0.88 * fadeOut);
             }
 
-            // Shared high-speed sparks & stars
+            // Shared High-Speed Sparks & 4-Point Anime Stars
             for (const sp of sparks) {
               sp.life -= dt;
               if (sp.life <= 0) continue;
@@ -4834,18 +5212,16 @@
               const prevY = sp.y;
               sp.x += sp.vx * dt;
               sp.y += sp.vy * dt;
-              sp.vy += 420 * dt;
-              sp.vx *= 0.98;
+              sp.vy += 360 * dt;
+              sp.vx *= 0.982;
 
               ctx.save();
-              ctx.globalAlpha = Math.min(1, sp.life * 1.4) * fadeOut;
+              ctx.globalCompositeOperation = 'lighter';
+              ctx.globalAlpha = Math.min(1, sp.life * 1.35) * fadeOut;
               if (sp.isStar) {
                 ctx.fillStyle = sp.color;
-                ctx.strokeStyle = '#0b0b0c';
-                ctx.lineWidth = 1.2;
-                drawStar4(ctx, sp.x, sp.y, sp.size);
+                drawStar4(ctx, sp.x, sp.y, sp.size * 1.25);
                 ctx.fill();
-                ctx.stroke();
               } else {
                 ctx.strokeStyle = sp.color;
                 ctx.lineWidth = sp.size;
@@ -4857,6 +5233,16 @@
               }
               ctx.restore();
             }
+
+            // Cinematic Anime Widescreen Letterbox Bars (top & bottom)
+            const barH = Math.round(h * 0.052);
+            ctx.fillStyle = '#030207';
+            ctx.fillRect(-30, -30, w + 60, barH + 30);
+            ctx.fillRect(-30, h - barH, w + 60, barH + 30);
+            ctx.fillStyle = '#ff0a43';
+            ctx.fillRect(-30, barH, w + 60, 1.5);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(-30, h - barH - 1.5, w + 60, 1.5);
 
             ctx.restore();
 
@@ -4873,7 +5259,6 @@
 
         fxTimer = setTimeout(() => {
           el.fxStage.classList.remove('active');
-          el.appShell.classList.remove('fx-shake');
           if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
           if (fxAnimFrame) { cancelAnimationFrame(fxAnimFrame); fxAnimFrame = null; }
         }, Math.round(duration * 1000) + 80);
@@ -5145,34 +5530,81 @@
         });
       }
 
-      function makeHmCell(d) {
-        const cell = document.createElement('button');
-        cell.type = 'button';
-        cell.className = 'hm-cell';
+      // Cached DOM structures & Event Delegation for sub-millisecond 60fps UI updates
+      const MONTH_DATES_MAP = createMap();
+      for (const m of MONTHS) {
+        MONTH_DATES_MAP[m.ym] = ALL_DATES.filter((d) => d.startsWith(m.ym));
+      }
+      const hmCache = {
+        tabsBuilt: false,
+        monthsBuilt: false,
+        weeksBuilt: false,
+        tabsByYm: createMap(),
+        tabCountByYm: createMap(),
+        groupsByYm: createMap(),
+        monthCells: createMap(),
+        weekCells: createMap(),
+        lastScrolledYm: '',
+      };
+
+      function computeHmCellClass(d) {
         const checked = Object.hasOwn(state.doc.entries, d);
         const frozen = !checked && Object.hasOwn(state.doc.freezes, d);
         const hasNote = checked && Boolean(state.doc.entries[d].note);
         const hasTasks = Object.hasOwn(state.doc.tasks, d) && state.doc.tasks[d].length > 0;
-        if (checked) cell.classList.add('checked');
-        if (frozen) cell.classList.add('frozen');
-        if (hasNote) cell.classList.add('has-note');
-        if (hasTasks) cell.classList.add('has-tasks');
-        if (!checked && !frozen && d < state.todayKey) cell.classList.add('missed');
-        if (!checked && !frozen && d > state.todayKey) cell.classList.add('future');
-        if (d === state.todayKey) cell.classList.add('is-today');
-        if (d === state.selectedKey) cell.classList.add('is-selected');
-        cell.title = `${d}${checked ? ' · Đã điểm danh' : (frozen ? ' · Vé bảo vệ chuỗi' : '')}${hasTasks ? ` · ${state.doc.tasks[d].length} việc` : ''}`;
-        cell.setAttribute('aria-label', cell.title);
-        cell.addEventListener('click', () => {
-          state.activeYm = d.slice(0, 7);
-          state.selectedKey = d;
-          state.editingTaskId = null;
-          state.calMenuTaskId = null;
-          renderAll();
-          scrollToInspectorOnMobile();
-        });
-        return cell;
+        let cls = 'hm-cell';
+        if (checked) cls += ' checked';
+        if (frozen) cls += ' frozen';
+        if (hasNote) cls += ' has-note';
+        if (hasTasks) cls += ' has-tasks';
+        if (!checked && !frozen && d < state.todayKey) cls += ' missed';
+        if (!checked && !frozen && d > state.todayKey) cls += ' future';
+        if (d === state.todayKey) cls += ' is-today';
+        if (d === state.selectedKey) cls += ' is-selected';
+        return cls;
       }
+
+      function computeHmCellTitle(d) {
+        const checked = Object.hasOwn(state.doc.entries, d);
+        const frozen = !checked && Object.hasOwn(state.doc.freezes, d);
+        const hasTasks = Object.hasOwn(state.doc.tasks, d) && state.doc.tasks[d].length > 0;
+        return `${d}${checked ? ' · Đã điểm danh' : (frozen ? ' · Vé bảo vệ chuỗi' : '')}${hasTasks ? ` · ${state.doc.tasks[d].length} việc` : ''}`;
+      }
+
+      function patchHmCell(cell, d) {
+        const cls = computeHmCellClass(d);
+        if (cell.className !== cls) cell.className = cls;
+        const ttl = computeHmCellTitle(d);
+        if (cell.title !== ttl) {
+          cell.title = ttl;
+          cell.setAttribute('aria-label', ttl);
+        }
+      }
+
+      function onDelegatedHmClick(e) {
+        const btn = e.target.closest('.hm-cell');
+        if (!btn || !btn.dataset.date) return;
+        const d = btn.dataset.date;
+        state.activeYm = d.slice(0, 7);
+        state.selectedKey = d;
+        state.editingTaskId = null;
+        state.calMenuTaskId = null;
+        renderAll();
+        scrollToInspectorOnMobile();
+      }
+      el.heatmapMonths.addEventListener('click', onDelegatedHmClick);
+      el.heatmapWeeks.addEventListener('click', onDelegatedHmClick);
+      el.monthTabs.addEventListener('click', (e) => {
+        const tab = e.target.closest('.month-tab');
+        if (!tab || !tab.dataset.ym) return;
+        const ym = tab.dataset.ym;
+        const mDates = MONTH_DATES_MAP[ym] || [];
+        state.activeYm = ym;
+        if (!state.selectedKey.startsWith(ym) && mDates[0]) state.selectedKey = mDates[0];
+        state.editingTaskId = null;
+        state.calMenuTaskId = null;
+        renderAll();
+      });
 
       function renderHeroAndStats(stats, analytics) {
         const today = state.todayKey;
@@ -5233,42 +5665,55 @@
       }
 
       function renderHeatmapWeeks() {
-        el.heatmapWeeks.textContent = '';
-        const startDt = parseKey(START_DATE);
-        const mondayOffset = (startDt.getDay() + 6) % 7;
-        let cur = addDays(START_DATE, -mondayOffset);
-        let prevLabelYm = '';
+        if (!hmCache.weeksBuilt) {
+          el.heatmapWeeks.textContent = '';
+          const frag = document.createDocumentFragment();
+          const startDt = parseKey(START_DATE);
+          const mondayOffset = (startDt.getDay() + 6) % 7;
+          let cur = addDays(START_DATE, -mondayOffset);
+          let prevLabelYm = '';
 
-        for (let w = 0; w < 57; w += 1) {
-          if (!cur || cur > END_DATE) break;
-          const col = document.createElement('div');
-          col.className = 'hm-week-col';
-          const lbl = document.createElement('div');
-          lbl.className = 'hm-week-label';
-          let colLabel = '';
-          const cellsWrap = document.createElement('div');
-          cellsWrap.className = 'hm-week-cells';
+          for (let w = 0; w < 57; w += 1) {
+            if (!cur || cur > END_DATE) break;
+            const col = document.createElement('div');
+            col.className = 'hm-week-col';
+            const lbl = document.createElement('div');
+            lbl.className = 'hm-week-label';
+            let colLabel = '';
+            const cellsWrap = document.createElement('div');
+            cellsWrap.className = 'hm-week-cells';
 
-          for (let dow = 0; dow < 7; dow += 1) {
-            if (cur && isInRange(cur)) {
-              const ym = cur.slice(0, 7);
-              if (cur.slice(8, 10) === '01' || (w === 0 && dow === 0)) {
-                if (ym !== prevLabelYm) {
-                  colLabel = `${cur.slice(5, 7)}/${cur.slice(2, 4)}`;
-                  prevLabelYm = ym;
+            for (let dow = 0; dow < 7; dow += 1) {
+              if (cur && isInRange(cur)) {
+                const ym = cur.slice(0, 7);
+                if (cur.slice(8, 10) === '01' || (w === 0 && dow === 0)) {
+                  if (ym !== prevLabelYm) {
+                    colLabel = `${cur.slice(5, 7)}/${cur.slice(2, 4)}`;
+                    prevLabelYm = ym;
+                  }
                 }
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.dataset.date = cur;
+                hmCache.weekCells[cur] = cell;
+                cellsWrap.appendChild(cell);
+              } else {
+                const pad = document.createElement('div');
+                pad.className = 'hm-cell-pad';
+                cellsWrap.appendChild(pad);
               }
-              cellsWrap.appendChild(makeHmCell(cur));
-            } else {
-              const pad = document.createElement('div');
-              pad.className = 'hm-cell-pad';
-              cellsWrap.appendChild(pad);
+              cur = addDays(cur, 1);
             }
-            cur = addDays(cur, 1);
+            lbl.textContent = colLabel;
+            col.append(lbl, cellsWrap);
+            frag.appendChild(col);
           }
-          lbl.textContent = colLabel;
-          col.append(lbl, cellsWrap);
-          el.heatmapWeeks.appendChild(col);
+          el.heatmapWeeks.appendChild(frag);
+          hmCache.weeksBuilt = true;
+        }
+        for (const d of ALL_DATES) {
+          const cell = hmCache.weekCells[d];
+          if (cell) patchHmCell(cell, d);
         }
       }
 
@@ -5280,60 +5725,99 @@
         el.heatmapWeeksWrap.hidden = !isWeeks;
         if (el.hmMobileHint) el.hmMobileHint.style.display = isWeeks ? 'none' : '';
 
-        el.monthTabs.textContent = '';
-        el.heatmapMonths.textContent = '';
+        if (!hmCache.tabsBuilt) {
+          el.monthTabs.textContent = '';
+          const tFrag = document.createDocumentFragment();
+          for (const m of MONTHS) {
+            const tab = document.createElement('button');
+            tab.type = 'button';
+            tab.dataset.ym = m.ym;
+            tab.setAttribute('role', 'tab');
+            const tabLabel = document.createTextNode(`${m.label} `);
+            const tabCount = document.createElement('span');
+            tabCount.className = 'mt-count';
+            tab.append(tabLabel, tabCount);
+            hmCache.tabsByYm[m.ym] = tab;
+            hmCache.tabCountByYm[m.ym] = tabCount;
+            tFrag.appendChild(tab);
+          }
+          el.monthTabs.appendChild(tFrag);
+          hmCache.tabsBuilt = true;
+        }
 
-        for (const m of MONTHS) {
-          const mDates = ALL_DATES.filter((d) => d.startsWith(m.ym));
-          const done = mDates.filter((d) => Object.hasOwn(state.doc.entries, d)).length;
-
-          const tab = document.createElement('button');
-          tab.type = 'button';
-          tab.className = `month-tab${m.ym === state.activeYm ? ' active' : ''}`;
-          tab.setAttribute('role', 'tab');
-          tab.setAttribute('aria-selected', String(m.ym === state.activeYm));
-          const tabLabel = document.createTextNode(`${m.label} `);
-          const tabCount = document.createElement('span');
-          tabCount.className = 'mt-count';
-          tabCount.textContent = `${done}/${mDates.length}`;
-          tab.append(tabLabel, tabCount);
-          tab.addEventListener('click', () => {
-            state.activeYm = m.ym;
-            if (!state.selectedKey.startsWith(m.ym)) state.selectedKey = mDates[0];
-            state.editingTaskId = null;
-            state.calMenuTaskId = null;
-            renderAll();
-          });
-          el.monthTabs.appendChild(tab);
-
-          if (!isWeeks) {
+        if (!isWeeks && !hmCache.monthsBuilt) {
+          el.heatmapMonths.textContent = '';
+          const mFrag = document.createDocumentFragment();
+          for (const m of MONTHS) {
+            const mDates = MONTH_DATES_MAP[m.ym];
             const group = document.createElement('div');
-            group.className = `hm-month-group${m.ym === state.activeYm ? ' active-month' : ''}`;
             const label = document.createElement('div');
             label.className = 'hm-month-label';
             label.textContent = m.label;
             const cells = document.createElement('div');
             cells.className = 'hm-cells';
-            for (const d of mDates) cells.appendChild(makeHmCell(d));
+            for (const d of mDates) {
+              const cell = document.createElement('button');
+              cell.type = 'button';
+              cell.dataset.date = d;
+              hmCache.monthCells[d] = cell;
+              cells.appendChild(cell);
+            }
             group.append(label, cells);
-            el.heatmapMonths.appendChild(group);
+            hmCache.groupsByYm[m.ym] = group;
+            mFrag.appendChild(group);
+          }
+          el.heatmapMonths.appendChild(mFrag);
+          hmCache.monthsBuilt = true;
+        }
+
+        for (const m of MONTHS) {
+          const mDates = MONTH_DATES_MAP[m.ym];
+          let done = 0;
+          for (let i = 0; i < mDates.length; i += 1) {
+            if (Object.hasOwn(state.doc.entries, mDates[i])) done += 1;
+          }
+          const isAct = m.ym === state.activeYm;
+          const tab = hmCache.tabsByYm[m.ym];
+          const tabCls = `month-tab${isAct ? ' active' : ''}`;
+          if (tab.className !== tabCls) {
+            tab.className = tabCls;
+            tab.setAttribute('aria-selected', String(isAct));
+          }
+          const countTxt = `${done}/${mDates.length}`;
+          if (hmCache.tabCountByYm[m.ym].textContent !== countTxt) {
+            hmCache.tabCountByYm[m.ym].textContent = countTxt;
+          }
+
+          if (!isWeeks) {
+            const grp = hmCache.groupsByYm[m.ym];
+            const grpCls = `hm-month-group${isAct ? ' active-month' : ''}`;
+            if (grp.className !== grpCls) grp.className = grpCls;
+            for (let i = 0; i < mDates.length; i += 1) {
+              const d = mDates[i];
+              patchHmCell(hmCache.monthCells[d], d);
+            }
           }
         }
 
         if (isWeeks) {
           renderHeatmapWeeks();
-        } else {
-          const activeCard = el.heatmapMonths.querySelector('.hm-month-group.active-month');
+        } else if (hmCache.lastScrolledYm !== state.activeYm) {
+          hmCache.lastScrolledYm = state.activeYm;
+          const activeCard = hmCache.groupsByYm[state.activeYm];
           if (activeCard && el.heatmapMonths.scrollWidth > el.heatmapMonths.clientWidth + 4) {
             el.heatmapMonths.scrollLeft = Math.max(0, activeCard.offsetLeft - 8);
           }
         }
       }
 
+      let lastCachedAnalytics = null;
       function renderAnalyticsDrawer(analytics) {
+        lastCachedAnalytics = analytics;
         const { stats, unlocked, currentRank, nextMilestone, weekdayRates, moodCounts } = analytics;
         el.drawerRankBadge.textContent = `Cấp bậc: ${currentRank}`;
         el.drawerFreezeBadge.textContent = `❄ Vé bảo vệ: ${stats.availableFreezes} (đã dùng ${stats.usedFreezes}/${stats.earnedFreezes})`;
+        if (!el.analyticsDrawer.open) return;
 
         el.milestoneGrid.textContent = '';
         for (const m of unlocked) {
@@ -5399,6 +5883,36 @@
           : 'Nhịp trạng thái: Chưa gắn nhãn tâm trạng khi điểm danh.';
       }
 
+      // Delegated click & keyboard handler on #calGrid (zero per-cell listener allocation!)
+      el.calGrid.addEventListener('click', (e) => {
+        const pill = e.target.closest('.cal-task-pill');
+        if (pill && pill.dataset.dateKey && pill.dataset.taskId) {
+          e.stopPropagation();
+          state.selectedKey = pill.dataset.dateKey;
+          toggleTask(pill.dataset.dateKey, pill.dataset.taskId);
+          renderAll();
+          return;
+        }
+        const cell = e.target.closest('.cal-day[data-date-key]');
+        if (!cell) return;
+        state.selectedKey = cell.dataset.dateKey;
+        state.editingTaskId = null;
+        state.calMenuTaskId = null;
+        renderAll();
+        scrollToInspectorOnMobile();
+      });
+
+      el.calGrid.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('cal-day') && e.target.dataset.dateKey) {
+          e.preventDefault();
+          state.selectedKey = e.target.dataset.dateKey;
+          state.editingTaskId = null;
+          state.calMenuTaskId = null;
+          renderAll();
+          scrollToInspectorOnMobile();
+        }
+      });
+
       function renderCalendar() {
         const idx = MONTHS.findIndex((m) => m.ym === state.activeYm);
         const cur = MONTHS[idx >= 0 ? idx : 0];
@@ -5407,8 +5921,11 @@
         el.nextMonthBtn.disabled = idx >= MONTHS.length - 1;
         el.todayBtn.disabled = !isInRange(state.todayKey);
 
-        const mDates = ALL_DATES.filter((d) => d.startsWith(cur.ym));
-        const mChecked = mDates.filter((d) => Object.hasOwn(state.doc.entries, d)).length;
+        const mDates = MONTH_DATES_MAP[cur.ym] || [];
+        let mChecked = 0;
+        for (let i = 0; i < mDates.length; i += 1) {
+          if (Object.hasOwn(state.doc.entries, mDates[i])) mChecked += 1;
+        }
         const savedGoal = Object.hasOwn(state.doc.monthGoals, cur.ym) ? state.doc.monthGoals[cur.ym] : null;
         const target = savedGoal ? Math.min(mDates.length, savedGoal.target) : mDates.length;
         const goalPct = target > 0 ? Math.min(100, Math.round((mChecked / target) * 100)) : 0;
@@ -5421,6 +5938,7 @@
         }
 
         el.calGrid.textContent = '';
+        const frag = document.createDocumentFragment();
         const firstDay = new Date(cur.year, cur.month - 1, 1);
         const offset = (firstDay.getDay() + 6) % 7;
         const daysInMonth = new Date(cur.year, cur.month, 0).getDate();
@@ -5428,7 +5946,7 @@
         for (let i = 0; i < offset; i += 1) {
           const blank = document.createElement('div');
           blank.className = 'cal-day empty';
-          el.calGrid.appendChild(blank);
+          frag.appendChild(blank);
         }
 
         for (let day = 1; day <= daysInMonth; day += 1) {
@@ -5446,10 +5964,11 @@
           if (!isInRange(key)) {
             cell.classList.add('out-range');
             cell.appendChild(top);
-            el.calGrid.appendChild(cell);
+            frag.appendChild(cell);
             continue;
           }
 
+          cell.dataset.dateKey = key;
           cell.setAttribute('role', 'button');
           cell.tabIndex = 0;
 
@@ -5458,9 +5977,7 @@
           if (checked) {
             cell.classList.add('checked');
             const badgeWrap = document.createElement('span');
-            badgeWrap.style.display = 'inline-flex';
-            badgeWrap.style.alignItems = 'center';
-            badgeWrap.style.gap = '3px';
+            badgeWrap.style.cssText = 'display:inline-flex;align-items:center;gap:3px;';
             if (state.doc.entries[key].note) {
               const dot = document.createElement('span');
               dot.className = 'cal-note-dot';
@@ -5491,61 +6008,49 @@
           if (dayTasks.length > 0) {
             const listEl = document.createElement('div');
             listEl.className = 'cal-task-list';
-            for (const task of dayTasks.slice(0, 3)) {
+            const visibleLimit = 4;
+            for (const task of dayTasks.slice(0, visibleLimit)) {
               const pill = document.createElement('button');
               pill.type = 'button';
               pill.className = `cal-task-pill${task.done ? ' done' : ''}`;
               pill.dataset.color = task.color;
+              pill.dataset.dateKey = key;
+              pill.dataset.taskId = task.id;
 
               const circle = document.createElement('span');
               circle.className = 'cal-task-circle';
               circle.textContent = task.done ? '✓' : '';
               pill.appendChild(circle);
+
+              const body = document.createElement('span');
+              body.className = 'cal-task-body';
               if (task.time) {
                 const timeEl = document.createElement('span');
                 timeEl.className = 'cal-task-time';
                 timeEl.textContent = task.time;
-                pill.appendChild(timeEl);
+                body.appendChild(timeEl);
               }
               const txt = document.createElement('span');
               txt.className = 'cal-task-txt';
               txt.textContent = task.text;
-              pill.appendChild(txt);
+              body.appendChild(txt);
+              pill.appendChild(body);
               pill.title = task.time ? `${task.time} · ${task.text}` : task.text;
-
-              pill.addEventListener('click', (e) => {
-                e.stopPropagation();
-                state.selectedKey = key;
-                toggleTask(key, task.id);
-                renderAll();
-              });
               listEl.appendChild(pill);
             }
-            if (dayTasks.length > 3) {
+            if (dayTasks.length > visibleLimit) {
               const more = document.createElement('div');
               more.className = 'cal-task-more';
-              more.textContent = `+${dayTasks.length - 3} khác`;
+              more.textContent = `+${dayTasks.length - visibleLimit} việc nữa`;
+              more.title = dayTasks.slice(visibleLimit).map((t) => `${t.time ? `${t.time} ` : ''}${t.text}`).join('\n');
               listEl.appendChild(more);
             }
             cell.appendChild(listEl);
           }
 
-          const selectDay = () => {
-            state.selectedKey = key;
-            state.editingTaskId = null;
-            state.calMenuTaskId = null;
-            renderAll();
-            scrollToInspectorOnMobile();
-          };
-          cell.addEventListener('click', selectDay);
-          cell.addEventListener('keydown', (e) => {
-            if (e.target === cell && (e.key === 'Enter' || e.key === ' ')) {
-              e.preventDefault();
-              selectDay();
-            }
-          });
-          el.calGrid.appendChild(cell);
+          frag.appendChild(cell);
         }
+        el.calGrid.appendChild(frag);
       }
 
       function renderTemplatesBar() {
@@ -6193,14 +6698,33 @@
       el.ftDoneBtn.addEventListener('click', completeFocusTask);
       el.ftCloseBtn.addEventListener('click', closeFocusTimer);
 
-      // Hero foil parallax + motto edit + mood chips
+      // Hero foil parallax (rAF-throttled + cached rect for zero layout thrashing)
+      let heroRectCache = null;
+      let heroFoilRaf = 0;
+      let heroLastX = 0;
+      let heroLastY = 0;
+      el.heroTicket.addEventListener('pointerenter', () => {
+        heroRectCache = el.heroTicket.getBoundingClientRect();
+      }, { passive: true });
       el.heroTicket.addEventListener('pointermove', (e) => {
-        const r = el.heroTicket.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        const px = Math.round(((e.clientX - r.left) / r.width) * 100);
-        const py = Math.round(((e.clientY - r.top) / r.height) * 100);
-        el.heroTicket.style.setProperty('--mx', `${px}%`);
-        el.heroTicket.style.setProperty('--my', `${py}%`);
+        heroLastX = e.clientX;
+        heroLastY = e.clientY;
+        if (heroFoilRaf) return;
+        heroFoilRaf = requestAnimationFrame(() => {
+          heroFoilRaf = 0;
+          const r = heroRectCache || el.heroTicket.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          const px = Math.round(((heroLastX - r.left) / r.width) * 100);
+          const py = Math.round(((heroLastY - r.top) / r.height) * 100);
+          el.heroTicket.style.setProperty('--mx', `${px}%`);
+          el.heroTicket.style.setProperty('--my', `${py}%`);
+        });
+      }, { passive: true });
+
+      el.analyticsDrawer.addEventListener('toggle', () => {
+        if (el.analyticsDrawer.open && lastCachedAnalytics) {
+          renderAnalyticsDrawer(lastCachedAnalytics);
+        }
       });
 
       el.heroMottoEditBtn.addEventListener('click', () => {
@@ -6363,9 +6887,13 @@
         });
       });
 
+      let logSearchTimer = null;
       el.logSearchInput.addEventListener('input', () => {
         state.logQuery = el.logSearchInput.value;
-        renderInspectorAndLog(computeStats(state.doc.entries, state.todayKey, state.doc.freezes));
+        if (logSearchTimer) clearTimeout(logSearchTimer);
+        logSearchTimer = setTimeout(() => {
+          renderInspectorAndLog(computeStats(state.doc.entries, state.todayKey, state.doc.freezes));
+        }, 90);
       });
 
       el.prevMonthBtn.addEventListener('click', () => {
@@ -6729,7 +7257,15 @@
           if (fxTimer) { clearTimeout(fxTimer); fxTimer = null; }
           if (fxAnimFrame) { cancelAnimationFrame(fxAnimFrame); fxAnimFrame = null; }
           el.fxStage.classList.remove('active');
-          el.appShell.classList.remove('fx-shake');
+
+          // 10b. Verify in-place heatmap DOM reuse & 4-pill readable calendar task body
+          state.prefs.hmView = 'months';
+          renderHeatmap();
+          const cellRef1 = el.heatmapMonths.querySelector('.hm-cell[data-date="2026-12-07"]');
+          renderHeatmap();
+          const cellRef2 = el.heatmapMonths.querySelector('.hm-cell[data-date="2026-12-07"]');
+          assert(cellRef1 && cellRef1 === cellRef2, 'Heatmap must patch cells in-place without recreating DOM');
+          assert(el.calGrid.querySelectorAll('.cal-task-body').length > 0, 'Calendar must use 2-line .cal-task-body layout');
 
           // 11. Freeze tickets bridge missed day streak + auto-refund on check-in
           const fEntries = createMap();
