@@ -2427,27 +2427,36 @@ body {
   display: none !important;
 }
 
-/* ================= 3-COLUMN PAGE STAGE WITH ALL 16 MANGA WING POSTERS ================= */
+/* ================= 3-COLUMN PAGE STAGE WITH ALL 16 FULL-HEIGHT MANGA WING POSTERS ================= */
 .csm-page-stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 22px;
-  max-width: 1520px;
+  gap: 24px;
+  max-width: 1680px;
   margin: 0 auto;
-  align-items: start;
+  align-items: stretch;
 }
 .csm-wing-col {
   display: none;
   flex-direction: column;
-  gap: 22px;
-  padding-top: 12px;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0 4px;
+  height: 100%;
+  min-height: 0;
 }
-@media (min-width: 1380px) {
+@media (min-width: 1360px) {
   .csm-page-stage {
-    grid-template-columns: 174px minmax(0, 1080px) 174px;
+    grid-template-columns: 205px minmax(0, 1040px) 205px;
     justify-content: center;
   }
   .csm-wing-col { display: flex; }
+}
+@media (min-width: 1620px) {
+  .csm-page-stage {
+    grid-template-columns: 242px minmax(0, 1080px) 242px;
+    gap: 28px;
+  }
 }
 .app-shell {
   max-width: 1080px !important;
@@ -2459,10 +2468,14 @@ body {
 
 .csm-wing-card {
   position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
   background: var(--card-bg);
   border: 2.5px solid #111111;
   box-shadow: 5px 5px 0 #111111;
-  padding: 6px 6px 0;
+  padding: 7px 7px 0;
+  min-height: 0;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -2495,8 +2508,10 @@ body {
 .csm-wing-tape.tape-black { background: #18181F; border-color: #FF5A1F; }
 .csm-wing-card img {
   display: block;
+  flex: 1 1 auto;
   width: 100%;
-  height: 192px;
+  min-height: 0;
+  height: 100%;
   object-fit: cover;
   border: 1.5px solid #111111;
 }
