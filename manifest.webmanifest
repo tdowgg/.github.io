@@ -1,0 +1,24 @@
+{
+  "name": "Dylan松阳 — Điểm Danh PSB-04",
+  "short_name": "Điểm Danh",
+  "description": "Khế ước điểm danh, giữ chuỗi, lịch công việc & Pomodoro phong cách Chainsaw Man PSB-04.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
+  "icons": [
+    {
+      "src": "./assets/icon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
