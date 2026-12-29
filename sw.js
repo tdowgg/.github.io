@@ -1,9 +1,14 @@
-const CACHE_NAME = 'dylan-diemdanh-pwa-v2.1';
+const CACHE_NAME = 'dylan-diemdanh-pwa-v3.0';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './css/base.v3.min.css',
+  './css/csm-theme.v3.min.css',
+  './js/01-app-core.v3.min.js',
+  './js/02-csm-fx.v3.min.js',
+  './js/03-v3-pro.v3.min.js',
   './assets/icon-64.png',
   './assets/icon-180.png',
   './assets/hero-banner.webp',
@@ -50,7 +55,6 @@ self.addEventListener('fetch', (event) => {
   let url;
   try { url = new URL(req.url); } catch (_) { return; }
   if (url.origin !== self.location.origin) return;
-  // Let browser natively stream Range video assets (reze-checkin.mp4)
   if (req.headers.has('range') || /\.(mp4|webm|ogg)$/i.test(url.pathname)) return;
 
   const isHtmlNav = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
@@ -69,7 +73,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.pathname.includes('/assets/') || url.pathname.endsWith('/manifest.webmanifest')) {
+  if (
+    url.pathname.includes('/assets/') ||
+    url.pathname.includes('/css/') ||
+    url.pathname.includes('/js/') ||
+    url.pathname.endsWith('/manifest.webmanifest')
+  ) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match(req).then((cached) => {
